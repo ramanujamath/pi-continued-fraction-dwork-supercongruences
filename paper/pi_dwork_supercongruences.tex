@@ -47,7 +47,7 @@ where $E_k$ are the Euler numbers. Our main result is a family of Dwork-type sup
 \[
 U_{mp^r-1}\equiv(-1)^{\frac{p-1}2}\,8^{m(p^r-p^{r-1})}\,U_{mp^{r-1}-1}\pmod{p^{2r}} .
 \]
-A companion result for $N_m$ shows that $(-1)^{r(p-1)/2}p^r\pi_{p^r-1}$ converges $p$-adically as $r\to\infty$. We determine the limit modulo $p^4$, where an alternating double harmonic sum appears, and we show that the step from $p^{r-1}$ to $p^r$ changes the approximation by $-(-1)^{r(p-1)/2}p^{2r}E_{p-3}$ modulo $p^{2r+1}$. The proofs go through $q$-analogues modulo $\Phi_n(q)^2$, valid for every odd $n$, where $\Phi_n$ is the $n$th cyclotomic polynomial. An averaging over $q\leftrightarrow q^{-1}$ turns these into congruences modulo $p^{2r}$.
+A companion result for $N_m$ shows that $(-1)^{r(p-1)/2}p^r\pi_{p^r-1}$ converges $p$-adically as $r\to\infty$. We determine the limit modulo $p^4$, where an alternating double harmonic sum over half a period appears. We prove that modulo $p$ this sum can be replaced by $\sum_{k\le p/4}H_k/k^2$ and a Bernoulli number. We also show that the step from $p^{r-1}$ to $p^r$ changes the approximation by $-(-1)^{r(p-1)/2}p^{2r}E_{p-3}$ modulo $p^{2r+1}$. The proofs go through $q$-analogues modulo $\Phi_n(q)^2$, valid for every odd $n$, where $\Phi_n$ is the $n$th cyclotomic polynomial. An averaging over $q\leftrightarrow q^{-1}$ turns these into congruences modulo $p^{2r}$.
 \end{abstract}
 \maketitle
 \setcounter{tocdepth}{1}
@@ -178,7 +178,7 @@ L_p=\lim_{r\to\infty}\chi^r\,p^r\,\pi_{p^r-1}
 exists in the ring $\Z_p$ of $p$-adic integers. If $p>3$, then $L_p\equiv3-\chi p^2E_{p-3}\pmod{p^3}$.
 \end{corollary}
 
-In Section \ref{sec:p4} we determine $L_p$ modulo $p^4$ (Theorem \ref{thm:p4}). Besides Euler and Bernoulli numbers, the result involves the double sum $\sum_{k\le(p-1)/2}(-1)^kH_k/k^2$, where $H_k=1+\frac12+\dots+\frac1k$.
+In Section \ref{sec:p4} we determine $L_p$ modulo $p^4$ (Theorem \ref{thm:p4}). Besides Euler and Bernoulli numbers, the result involves the double sum $\sum_{k\le(p-1)/2}(-1)^kH_k/k^2$, where $H_k=1+\frac12+\dots+\frac1k$. In Section \ref{sec:dsum} we prove that this sum is congruent to $\frac98B_{p-3}+\frac13\sum_{k\le p/4}H_k/k^2$ modulo $p$ (Theorem \ref{thm:W}).
 
 Congruences between rational numbers are understood $p$-adically; see Section \ref{sec:conv}.
 
@@ -211,7 +211,7 @@ with $q^{n^2}$ on the right and not $q^n$. For the step from $r-1$ to $r$ one ne
 \emph{Denominators.} To set $q=1$ in a congruence modulo a product of cyclotomic polynomials, one must know that the denominators do not interfere. For $S_q$ they contain only $\Phi_d(q)$ with $d$ even, which give powers of $2$. For the $q$-analogue of $N_m$ they also contain $\Phi_d(q)$ with $d$ odd. This is the reason for the condition $m<p/2$ in Theorem \ref{thm:dwork}(b). Section \ref{sec:deduce} treats this in detail, and Remark \ref{rem:sharp} shows that the condition cannot simply be dropped.
 
 \subsection{Organisation}
-Section \ref{sec:conv} fixes conventions and contains a list of symbols. Sections \ref{sec:closed} and \ref{sec:int} prove Theorems \ref{thm:closed} and \ref{thm:int}. Section \ref{sec:aux} collects auxiliary sums, and Section \ref{sec:p3} proves Theorem \ref{thm:p3}. Section \ref{sec:q} states the $q$-congruences (Theorem \ref{thm:q}), Section \ref{sec:deduce} deduces Theorem \ref{thm:dwork} from them, and Section \ref{sec:qproof} proves them. Section \ref{sec:p4} refines the computation of $L_p$, and Section \ref{sec:step} determines the leading term of every step (Theorem \ref{thm:step}). Section \ref{sec:num} contains numerical data and open problems. The argument is self-contained apart from standard textbook facts and the classical congruences of Wolstenholme, Morley and Lehmer, together with their refinements by one power of $p$ in Section \ref{sec:p4}.
+Section \ref{sec:conv} fixes conventions and contains a list of symbols. Sections \ref{sec:closed} and \ref{sec:int} prove Theorems \ref{thm:closed} and \ref{thm:int}. Section \ref{sec:aux} collects auxiliary sums, and Section \ref{sec:p3} proves Theorem \ref{thm:p3}. Section \ref{sec:q} states the $q$-congruences (Theorem \ref{thm:q}), Section \ref{sec:deduce} deduces Theorem \ref{thm:dwork} from them, and Section \ref{sec:qproof} proves them. Section \ref{sec:p4} refines the computation of $L_p$, and Section \ref{sec:step} determines the leading term of every step (Theorem \ref{thm:step}). Section \ref{sec:dsum} relates the double sum in $L_p$ to a sum over a quarter period. Section \ref{sec:num} contains numerical data and open problems. The argument is self-contained apart from standard textbook facts and the classical congruences of Wolstenholme, Morley and Lehmer, together with their refinements by one power of $p$ in Section \ref{sec:p4}.
 
 \section{Conventions and symbols}\label{sec:conv}
 
@@ -261,6 +261,7 @@ $\zeta$, $\varepsilon$&a primitive $n$th root of unity, and the local parameter 
 $g(s)$, $G_b$, $K_b$, $G$&logarithmic derivatives at $\zeta$ and their sums, \eqref{gdef}, \eqref{GK}\\
 $L_p$&the $p$-adic limit \eqref{Lp}\\
 $\mathcal B,\mathcal T,\mathcal R$&$B_{p-3}$, $H^{(2)}_{\lfloor p/4\rfloor}$ and an alternating double sum, \eqref{TR}\\
+$\mathcal W$&$\sum_{k\le p/4}H_k/k^2$, Section \ref{sec:dsum}\\
 \end{longtable}}
 
 \section{Closed forms: proof of Theorem \ref{thm:closed}}\label{sec:closed}
@@ -1131,7 +1132,7 @@ L_p\equiv3-\theta-p^3\mathcal B .
 \end{corollary}
 
 \begin{remark}\label{rem:R}
-As $s\to\infty$, the numbers $E_{p^s(p-1)-2}$ converge $p$-adically to a value that is closely related to a $p$-adic $L$-function of the character modulo $4$. The Bernoulli number $\mathcal B$ plays the role of $\zeta(3)$. The new ingredient is $\mathcal R$, an alternating \emph{double} harmonic sum over half a period. A lattice search over the primes $11\le p<330$ found no linear relation with small integer coefficients, even allowing a factor $\chi$, between the corresponding quarter-period sum $\mathcal W=\sum_{k\le p/4}H_k/k^2$ and the numbers $\mathcal B$, $\kappa^3$ and $\kappa\chi E_{p-3}$. Numerically $\mathcal R\equiv\frac98\mathcal B+\frac13\mathcal W\pmod p$. This suggests that $L_p$ is not a polynomial in $p$-adic logarithms and $L$-values, and that its natural home is the theory of $p$-adic multiple polylogarithms at fourth roots of unity.
+As $s\to\infty$, the numbers $E_{p^s(p-1)-2}$ converge $p$-adically to a value that is closely related to a $p$-adic $L$-function of the character modulo $4$. The Bernoulli number $\mathcal B$ plays the role of $\zeta(3)$. The new ingredient is $\mathcal R$, an alternating \emph{double} harmonic sum over half a period. A lattice search over the primes $11\le p<330$ found no linear relation with small integer coefficients, even allowing a factor $\chi$, between the corresponding quarter-period sum $\mathcal W=\sum_{k\le p/4}H_k/k^2$ and the numbers $\mathcal B$, $\kappa^3$ and $\kappa\chi E_{p-3}$. By Theorem \ref{thm:W} below, $\mathcal R\equiv\frac98\mathcal B+\frac13\mathcal W\pmod p$, so the same applies to $\mathcal R$. This suggests that $L_p$ is not a polynomial in $p$-adic logarithms and $L$-values, and that its natural home is the theory of $p$-adic multiple polylogarithms at fourth roots of unity.
 \end{remark}
 
 \begin{proof}[Proof of Lemma \ref{lem:T}]
@@ -1590,6 +1591,293 @@ Let $\ell_p$ be the $p$-adic limit of the Euler numbers $E_{p^s(p-1)-2}$ as $s\t
 This is $\ell_p$ with the Euler factor at $p$ restored. By Coleman's work \cite{Coleman}, it is this completed value, and not $\ell_p$, that is given by $p$-adic dilogarithms at fourth roots of unity. This supports the expectation that $L_p$ has an expansion $3+\sum_{w\ge2}z_w$, in which $z_w$ is a combination, with rational coefficients independent of $p$, of $p$-adic multiple polylogarithms of weight $w$ at fourth roots of unity.
 \end{remark}
 
+\section{The double sum over a quarter period}\label{sec:dsum}
+
+The double sum $\mathcal R$ in Theorem \ref{thm:p4} runs over half a period and has alternating signs. We now show that it can be replaced by a sum over a quarter period without signs. Throughout, $p>3$ is a prime, and $\mathcal B$, $\mathcal T$ and $\mathcal R$ are as in Section \ref{sec:p4}. Put
+\[
+\mathcal W=\sum_{k=1}^{\lfloor p/4\rfloor}\frac{H_k}{k^2} .
+\]
+
+\begin{theorem}\label{thm:W}
+For every prime $p>3$,
+\[
+\sum_{k=1}^{(p-1)/2}\frac{(-1)^kH_k}{k^2}\equiv\frac98\,B_{p-3}+\frac13\sum_{k=1}^{\lfloor p/4\rfloor}\frac{H_k}{k^2}\pmod p .
+\]
+\end{theorem}
+
+Inserting $\mathcal R\equiv\frac98\mathcal B+\frac13\mathcal W$ in Theorem \ref{thm:p4} simplifies the constants.
+
+\begin{corollary}\label{cor:W}
+For every prime $p>3$, modulo $p^4$,
+\begin{gather*}
+\chi\,\frac{U_{p-1}}{8^{p-1}}\equiv1-\frac54p^2\mathcal T+p^3\Big(\frac92\mathcal B-\frac53\mathcal W\Big),\qquad
+\frac{p\,N_{p-1}}{8^{p-1}}\equiv3-4p^2\mathcal T+p^3\Big(\frac{40}3\mathcal B-\frac{16}3\mathcal W\Big),\\
+L_p\equiv3-\frac14p^2\mathcal T-\frac{p^3}6\big(\mathcal B+2\mathcal W\big) .
+\end{gather*}
+\end{corollary}
+
+\subsection{Plan of the proof}
+Separating even and odd $k$ expresses $\mathcal W$ by alternating double sums up to $h$. Two of these, called $P$ and $Q$ below, are not known in advance, and we need linear relations for them. Most of the relations come from a simple principle: if $F$ is a polynomial with $p$-integral coefficients, then the coefficient of $t^p$ in $t\,F'(t)$ is divisible by $p$. We apply it to products of truncated logarithms. These relations alone are not sufficient. The missing one comes from the substitution $t=\frac{1-u}{1+u}$, which permutes the points $0,1,\infty,-1$ and fixes the pair $\{i,-i\}$. We use it through the residue theorem for a rational differential form in characteristic $p$.
+
+\subsection{Nested sums}
+For $N\ge0$ put
+\begin{gather*}
+\bar H_N=\sum_{k=1}^N\frac{(-1)^k}k,\qquad P_N^*=\sum_{k=1}^N\frac{\bar H_k}{k^2},\qquad Q_N^*=\sum_{k=1}^N\frac{(-1)^k\bar H_k}{k^2},\\
+Y_N^*=\sum_{k=1}^N\frac{\bar H_k}k,\qquad V_N^*=\sum_{k=1}^N\frac{Y_k^*}k,\qquad \bar V_N^*=\sum_{k=1}^N\frac{(-1)^kY_k^*}k .
+\end{gather*}
+The sums $H^{(3)}_N$, $\bar H_N^{(2)}$, $\bar H_N^{(3)}$, $A_N$ and $R_N$ were defined in Section \ref{sec:p4}. In the next lemma all sums run over $1\le k\le N$. We write $\epsilon=(-1)^k$ and $n=N-k$, and we omit the index $N$ on the right-hand sides.
+
+\begin{lemma}\label{lem:conv}
+For every $N\ge1$ we have, in weight $2$,
+\begin{gather*}
+\sum\frac{H_n}k=H^2-H^{(2)},\qquad
+\sum\frac{\bar H_n}k=\sum\frac{\epsilon H_n}k=Y^*-\bar H^{(2)}+\hf\bar H^2-\hf H^{(2)},\\
+\sum\frac{\epsilon\bar H_n}k=2\big(H\bar H-Y^*\big),\qquad
+\sum\frac{\epsilon H_k}k=H\bar H+\bar H^{(2)}-Y^*,\qquad
+\sum\frac{\epsilon\bar H_k}k=\hf\big(\bar H^2+H^{(2)}\big),
+\end{gather*}
+and, in weight $3$,
+\begin{align*}
+\sum\tfrac{\epsilon H_n}{k^2}&=-H^{(3)}-\bar H^{(3)}-R+P^*+Q^*+H\bar H^{(2)},\\
+\sum\tfrac{H_n^2}k&=A-2HH^{(2)}+H^3,\\
+\sum\tfrac{H_k\bar H_n}k&=-\bar H^{(3)}+R+V^*-\bar V^*-\hf HH^{(2)}-H\bar H^{(2)}+\bar H\bar H^{(2)}+\hf H\bar H^2,\\
+\sum\tfrac{H_n\bar H_n}k&=-\hf H^{(3)}+\tfrac13\bar H^{(3)}+\hf A+\hf Q^*+\hf\bar V^*-\hf(H+\bar H)H^{(2)}-(H+\bar H)\bar H^{(2)}\\
+&\quad+\tfrac16\bar H^3+Y^*H+\hf Y^*\bar H,\\
+\sum\tfrac{H_n\bar H_k}k&=-\hf H^{(3)}-\bar H^{(3)}+\hf A+R-P^*+\hf Q^*+2V^*-\hf\bar V^*-\hf HH^{(2)}-H\bar H^{(2)}+\hf Y^*\bar H,\\
+\sum\tfrac{\epsilon H_n\bar H_k}k&=-\hf H^{(3)}+\hf A+\hf Q^*-\tfrac32\bar V^*+\hf HH^{(2)}+H\bar H^2-\hf Y^*\bar H,\\
+\sum\tfrac{\epsilon H_kH_n}k&=-H^{(3)}+\tfrac13\bar H^{(3)}-2R+2P^*+Q^*-2V^*+\bar V^*+H\bar H^{(2)}-\hf\bar HH^{(2)}-\bar H\bar H^{(2)}\\
+&\quad+\tfrac16\bar H^3+Y^*H,\\
+\sum\tfrac{\epsilon H_n^2}k&=H^{(3)}-\bar H^{(3)}+2R-P^*+2V^*-2\bar V^*-HH^{(2)}-2H\bar H^{(2)}+\bar H\bar H^{(2)}+H\bar H^2,\\
+\sum\tfrac{\bar H_n^2}k&=H^{(3)}+Q^*-3\bar V^*+2H\bar H^2-Y^*\bar H,\\
+\sum\tfrac{\epsilon\bar H_n^2}k&=-H^{(3)}-\tfrac13\bar H^{(3)}+P^*+4\bar V^*-\bar HH^{(2)}-3\bar H\bar H^{(2)}+\tfrac13\bar H^3 .
+\end{align*}
+\end{lemma}
+\begin{proof}
+Let $\mathcal S_w$ be the rational vector space spanned by the functions
+\[
+N\mapsto\sum_{N\ge k_1>k_2>\dots>k_d\ge1}\frac{\epsilon_1^{k_1}\cdots\epsilon_d^{k_d}}{k_1^{s_1}\cdots k_d^{s_d}},\qquad\epsilon_i=\pm1,\quad s_i\ge1,\quad s_1+\dots+s_d=w ,
+\]
+with $\mathcal S_0=\Q$. Replacing some of the strict inequalities by weak ones does not lead out of $\mathcal S_w$. Multiplying two nested sums and sorting the indices by size shows that $\mathcal S_v\mathcal S_w\subset\mathcal S_{v+w}$.
+
+We claim that for $f\in\mathcal S_v$, $g\in\mathcal S_w$, $s\ge1$ and $\epsilon_0=\pm1$ the function $C(N)=\sum_{k=1}^N\epsilon_0^kk^{-s}f(k)\,g(N-k)$ lies in $\mathcal S_{v+w+s}$. For $w=0$ this is clear. Let $w>0$. We may assume that $g$ is a single nested sum with weak inequalities $k_1\ge k_2\ge\cdots$, so that $g(0)=0$ and $g(n)-g(n-1)=\delta^nn^{-s'}g'(n)$ with $\delta=\pm1$ and $g'\in\mathcal S_{w-s'}$. Then
+\[
+C(N)-C(N-1)=\delta^N\sum_{k=1}^{N-1}\frac{(\epsilon_0\delta)^kf(k)\,g'(N-k)}{k^s(N-k)^{s'}} .
+\]
+Partial fractions turn $k^{-s}(N-k)^{-s'}$ into a linear combination of terms $N^{-a}k^{-b}$ and $N^{-a}(N-k)^{-b}$ with $a,b\ge1$ and $a+b=s+s'$. In the second kind of term we replace $k$ by $N-k$. Up to a term with $k=N$, which is of the required form, each resulting sum is of the same type as $C$, and its total weight is smaller. So the claim follows by induction on the total weight, after summation over $N$.
+
+All left-hand sides of the lemma are sums of the type $C(N)$, possibly after multiplying two factors with the same argument. Hence both sides of each formula lie in $\mathcal S_2$ or in $\mathcal S_3$. These spaces are spanned by $6$ and $18$ functions, respectively. The $6$ functions $H^{(2)},\bar H^{(2)},H^2,H\bar H,\bar H^2,Y^*$ and the $18$ functions
+\begin{gather*}
+H^{(3)},\ \bar H^{(3)},\ A,\ R,\ P^*,\ Q^*,\ V^*,\ \bar V^*,\ HH^{(2)},\ H\bar H^{(2)},\ \bar HH^{(2)},\ \bar H\bar H^{(2)},\\
+H^3,\ H^2\bar H,\ H\bar H^2,\ \bar H^3,\ Y^*H,\ Y^*\bar H
+\end{gather*}
+have nonsingular matrices of values at $N=1,\dots,6$ and at $N=1,\dots,18$. So they are bases, and an element of $\mathcal S_3$ that vanishes at $N=1,\dots,18$ is zero. It therefore suffices to compare the two sides for these finitely many $N$. We did this in exact rational arithmetic. The recursion in the proof of the claim also produces each formula directly.
+\end{proof}
+
+From now on $N=h$, so that $n=h-k$, and all sums over $k$ run from $1$ to $h$. All congruences are modulo $p$. Put $\alpha_k=\sum_{j=0}^{k-1}\frac{(-1)^j}{2j+1}$. Since $2j+1\equiv-2(h-j)$,
+\begin{equation}\label{refl}
+O_k\equiv\kappa+\hf H_n,\qquad O_n\equiv\kappa+\hf H_k,\qquad \alpha_k\equiv\frac\chi2\big(\kappa+\bar H_n\big),\qquad\alpha_n\equiv\frac\chi2\big(\kappa+\bar H_k\big).
+\end{equation}
+Here we used $\bar H_h\equiv-\kappa$. This follows from $\bar H_h=H_{\lfloor p/4\rfloor}-H_h$ and Lehmer's congruence $H_{\lfloor p/4\rfloor}\equiv-3\kappa$ \cite{Lehmer}. By Lemma \ref{lem:w3} and its proof we also know
+\begin{equation}\label{known}
+H_h\equiv-2\kappa,\quad H_h^{(2)}\equiv0,\quad\bar H^{(2)}_h\equiv\hf\mathcal T,\quad H^{(3)}_h\equiv-2\mathcal B,\quad\bar H_h^{(3)}\equiv-\tfrac14\mathcal B,\quad A_h\equiv-\hf\mathcal B .
+\end{equation}
+We write $P,Q,Y,V,\bar V$ for the values of $P^*_N,\dots,\bar V_N^*$ at $N=h$, reduced modulo $p$. These letters are used in this section only.
+
+Finally, $\lfloor h/2\rfloor=\lfloor p/4\rfloor$. The factor $1+(-1)^k$ selects the even numbers $k=2l$, and $H_{2l}+\bar H_{2l}=H_l$. Hence
+\begin{equation}\label{WPQ}
+\mathcal W=4\sum_{l\le h/2}\frac{H_{2l}+\bar H_{2l}}{(2l)^2}=2\sum_{k=1}^h\frac{(1+(-1)^k)(H_k+\bar H_k)}{k^2}=2\big(A_h+R_h+P+Q\big).
+\end{equation}
+So Theorem \ref{thm:W} will follow once we know $P$ and $Q$.
+
+\subsection{Truncated logarithms}
+Let $\mathcal L(x)=\sum_{k=1}^{p-1}x^k/k$. Modulo $p$ this is Kontsevich's $1\frac12$-logarithm \cite{Kontsevich,EVG}. Let $i$ be a square root of $-1$, and consider the polynomials
+\begin{align*}
+L_-(t)&=\mathcal L(t)-\mathcal L(-t)=\sum_{j=0}^{h-1}\frac{2t^{2j+1}}{2j+1},&L_+(t)&=\mathcal L(t)+\mathcal L(-t)=\sum_{j=1}^h\frac{t^{2j}}j,\\
+a(t)&=\frac{\mathcal L(it)-\mathcal L(-it)}{2i}=\sum_{j=0}^{h-1}\frac{(-1)^jt^{2j+1}}{2j+1},&g(t)&=\mathcal L(it)+\mathcal L(-it)=\sum_{j=1}^h\frac{(-1)^jt^{2j}}j .
+\end{align*}
+We write $[t^m]F$ for the coefficient of $t^m$ in $F$, and $\vartheta=t\frac d{dt}$. Below degree $p$,
+\[
+\vartheta L_-=\frac{2t}{1-t^2},\qquad\vartheta L_+=\frac{2t^2}{1-t^2},\qquad\vartheta a=\frac t{1+t^2},\qquad\vartheta g=\frac{-2t^2}{1+t^2} .
+\]
+By partial fractions, $\frac1{xy}=\frac1{x+y}\big(\frac1x+\frac1y\big)$, the coefficients of $t^{2k}$ with $1\le k\le h$ in the products of two of these polynomials are
+\begin{equation}\label{pairs}
+[t^{2k}]L_-^2=\frac{4O_k}k,\qquad[t^{2k}]L_-a=\frac{(1-\epsilon)\alpha_k}k,\qquad[t^{2k}]a^2=-\frac{\epsilon O_k}k,\qquad[t^{2k}]L_+^2=\frac{2H_{k-1}}k .
+\end{equation}
+For the second one, let $x+y=2k$ with $x,y$ odd. The sign $(-1)^{(y-1)/2}$ equals $-\epsilon(-1)^{(x-1)/2}$, so that the sums of $\frac1y$ and $\frac1x$ with this sign are $\alpha_k$ and $-\epsilon\alpha_k$. The third one is similar. The complementary factor contributes its coefficient of $t^{p-2k}=t^{2n+1}$. For the products that we need, these coefficients are
+\begin{equation}\label{compl}
+\begin{array}{c|cccccccc}
+F&\vartheta L_-&\vartheta a&L_+\vartheta L_-&g\,\vartheta L_-&L_+\vartheta a&g\,\vartheta a&L_-\vartheta g&a\,\vartheta L_+\ \big|\ a\,\vartheta g\\[2pt]\hline
+[t^{2n+1}]F\rule{0pt}{13pt}&2&\chi\epsilon&2H_n&2\bar H_n&\chi\epsilon\bar H_n&\chi\epsilon H_n&4\chi\epsilon\alpha_n&2\alpha_n\ \big|\ 2\chi\epsilon O_n
+\end{array}
+\end{equation}
+where $(-1)^n=\chi\epsilon$.
+
+\begin{lemma}\label{lem:theta}
+Modulo $p$,
+\begin{align}
+4Y&\equiv6\kappa^2+\mathcal T,\label{rY}\\
+8Q&\equiv-11\mathcal B-4\kappa\mathcal T,\label{rQ}\\
+4V&\equiv-\tfrac{10}3\mathcal B-\tfrac{14}3\kappa^3-3\kappa\mathcal T-2\mathcal R+2P-2Q,\label{rV}\\
+16\bar V&\equiv-\tfrac{47}6\mathcal B-\tfrac83\kappa^3-2\kappa\mathcal T+4Q .\label{rVb}
+\end{align}
+\end{lemma}
+\begin{proof}
+Let $F$ be a product of three or four of the polynomials $L_\pm,a,g$. Its coefficients are $p$-integral, so $[t^p]\vartheta F=p\,[t^p]F\equiv0$. We compute $[t^p]\vartheta F$ by the product rule, \eqref{pairs} and \eqref{compl}.
+
+\emph{$F=L_-a^2$.} Here $\vartheta F=a^2\,\vartheta L_-+2(L_-a)\,\vartheta a$. With \eqref{refl} and $(1-\epsilon)\epsilon=\epsilon-1$ we get
+\[
+0\equiv\sum_k\frac{-2\epsilon O_k+2\chi(\epsilon-1)\alpha_k}k\equiv\sum_k\frac{-2\kappa\epsilon-\epsilon H_n+(\epsilon-1)(\kappa+\bar H_n)}k .
+\]
+By Lemma \ref{lem:conv} and \eqref{known} this is $6\kappa^2+\mathcal T-4Y$, which proves \eqref{rY}. The sums of weight $2$ are now known:
+\begin{equation}\label{w2}
+\begin{gathered}
+\sum_k\frac{H_n}k\equiv4\kappa^2,\qquad\sum_k\frac{\bar H_n}k=\sum_k\frac{\epsilon H_n}k\equiv2\kappa^2-\tfrac14\mathcal T,\qquad\sum_k\frac{\epsilon\bar H_n}k\equiv\kappa^2-\hf\mathcal T,\\
+\sum_k\frac{\epsilon H_k}k\equiv\hf\kappa^2+\tfrac14\mathcal T,\qquad\sum_k\frac{\epsilon\bar H_k}k\equiv\hf\kappa^2,\qquad\sum_k\frac{H_k}k\equiv2\kappa^2 .
+\end{gathered}
+\end{equation}
+
+\emph{$F=L_-^3g$.} Here $\vartheta F=3L_-^2(g\,\vartheta L_-)+L_-^2(L_-\vartheta g)$. After division by $8$,
+\[
+0\equiv\sum_k\frac{O_k\big(3\bar H_n+2\chi\epsilon\alpha_n\big)}k\equiv\sum_k\frac{\big(\kappa+\hf H_n\big)\big(3\bar H_n+\epsilon\kappa+\epsilon\bar H_k\big)}k .
+\]
+By \eqref{w2}, the terms containing an explicit factor $\kappa$ contribute $\frac{13}2\kappa^3-\frac78\kappa\mathcal T$. The remaining terms are $\frac32\sum\frac{H_n\bar H_n}k+\frac12\sum\frac{\epsilon H_n\bar H_k}k$, which is $\frac{11}8\mathcal B-\frac{13}2\kappa^3+\frac{11}8\kappa\mathcal T+Q$ by Lemma \ref{lem:conv}. The sum is $\frac{11}8\mathcal B+\frac12\kappa\mathcal T+Q\equiv0$.
+
+\emph{$F=L_-^2\,a\,L_+$.} Here $\vartheta F=2(L_-a)(L_+\vartheta L_-)+L_-^2(L_+\vartheta a)+L_-^2(a\,\vartheta L_+)$. After division by $2\chi$ and an application of \eqref{refl}, the terms with $\epsilon H_n\bar H_n$ cancel. What remains is
+\[
+0\equiv\sum_k\frac{H_n\bar H_n+H_n\bar H_k+\kappa\big(2H_n-\epsilon H_n+2\epsilon\bar H_n+2\bar H_k\big)+2\kappa^2}k .
+\]
+By \eqref{w2}, the part with the factor $\kappa$ is $7\kappa^3-\frac14\kappa\mathcal T$. The first two sums add up to $\frac53\mathcal B-\frac{14}3\kappa^3+\frac74\kappa\mathcal T+\mathcal R-P+Q+2V$. This gives \eqref{rV}.
+
+\emph{$F=L_-^2\,a\,g$.} Here $\vartheta F=2(L_-a)(g\,\vartheta L_-)+L_-^2(g\,\vartheta a)+L_-^2(a\,\vartheta g)$. After division by $2\chi$,
+\[
+0\equiv\sum_k\frac{(1-\epsilon)\bar H_n^2+\epsilon H_n^2+\epsilon H_kH_n+\kappa\big((1-\epsilon)\bar H_n+4\epsilon H_n+2\epsilon H_k\big)+4\epsilon\kappa^2}k .
+\]
+By \eqref{w2}, the part with the factor $\kappa$ is $6\kappa^3-\frac14\kappa\mathcal T$. The other terms add up to $-\frac{47}{12}\mathcal B-\frac{22}3\kappa^3-\frac34\kappa\mathcal T+2Q-8\bar V$. This gives \eqref{rVb}.
+\end{proof}
+
+\subsection{The substitution \texorpdfstring{$t=\frac{1-u}{1+u}$}{t=(1-u)/(1+u)}}
+Lemma \ref{lem:theta} determines $Q$, $V$ and $\bar V$ in terms of $P$ and $\mathcal R$. We need one more relation. For an even polynomial $f(u)$ let $I(f)$ be the sum of its coefficients of $u^0,u^2,\dots,u^{p-1}$. In other words, $I(f)=[u^{p-1}]\frac{f(u)}{1-u^2}$.
+
+\begin{proposition}\label{prop:res}
+Modulo $p$,
+\[
+[t^p]\big(L_+^2-L_-^2\big)a\equiv2\,I\big(L_-(L_++2\kappa)(2a-\chi L_-)\big).
+\]
+\end{proposition}
+\begin{proof}
+We work over the algebraic closure of the field with $p$ elements. There $(x+y)^p=x^p+y^p$, and $i^p=\chi i$. For $x\in\{1,-1,i,-i\}$ consider the rational function
+\[
+\Lambda_x(t)=\frac{\mathcal L(xt)}{1-x^pt^p} .
+\]
+Its only pole is $t=x^{-1}$. It is regular at infinity and vanishes there. Let
+\[
+\omega=t^{-p}\,\Lambda_1\Lambda_{-1}\big(\Lambda_i-\Lambda_{-i}\big)\frac{dt}t .
+\]
+The poles of $\omega$ are among $0$, $\pm1$ and $\pm i$. The substitution $t\mapsto-t$ exchanges $\Lambda_1$ with $\Lambda_{-1}$ and $\Lambda_i$ with $\Lambda_{-i}$. It therefore changes the sign of the last factor and of $t^{-p}$, and it leaves $\omega$ invariant. So the residue theorem gives
+\begin{equation}\label{resthm}
+\operatorname{Res}_{t=0}\omega+2\operatorname{Res}_{t=1}\omega+2\operatorname{Res}_{t=i}\omega=0 .
+\end{equation}
+
+\emph{The residue at $0$.} The product $\Lambda_1\Lambda_{-1}(\Lambda_i-\Lambda_{-i})$ vanishes at $t=0$ to order $3$, and the denominators are $1+O(t^p)$. Hence
+\begin{equation}\label{res0}
+\operatorname{Res}_{t=0}\omega=[t^p]\,\mathcal L(t)\mathcal L(-t)\cdot2i\,a(t)=\frac i2\,[t^p]\big(L_+^2-L_-^2\big)a .
+\end{equation}
+
+\emph{Local expansions.} Put $t=\frac{1-u}{1+u}$, so that $t=1$ corresponds to $u=0$, and $\frac{dt}t=-\frac{2\,du}{1-u^2}$. In characteristic zero, the binomial theorem gives
+\begin{equation}\label{binp}
+(1-x)^p\equiv1-x^p-p\,\mathcal L(x)\pmod{p^2},
+\end{equation}
+because $\frac1p\binom pk\equiv\frac{(-1)^{k-1}}k\pmod p$ for $0<k<p$. Moreover $2^p=2+2p\kappa$. We multiply $p\,\mathcal L(x)\equiv1-x^p-(1-x)^p$ by $(1+u)^p$ for $x=t$ and $x=-t$. Since $1-t=\frac{2u}{1+u}$ and $1+t=\frac2{1+u}$, this gives
+\begin{align*}
+(1+u)^p\,p\,\mathcal L(t)&\equiv(1+u)^p-(1-u)^p-2^pu^p\equiv p\big(L_-(u)-2\kappa u^p\big),\\
+(1+u)^p\,p\,\mathcal L(-t)&\equiv(1+u)^p+(1-u)^p-2^p\equiv-p\big(L_+(u)+2\kappa\big)
+\end{align*}
+modulo $p^2$. In characteristic $p$ we have $1-t^p=\frac{2u^p}{1+u^p}$ and $1+t^p=\frac2{1+u^p}$. So
+\begin{equation}\label{L1}
+\Lambda_1=\frac{L_-(u)}{2u^p}-\kappa,\qquad\Lambda_{-1}=-\hf L_+(u)-\kappa .
+\end{equation}
+
+Next let $x=it$ and $j=i^p=\chi i$. Here $1-it=\frac{(1-i)(1+iu)}{1+u}$. By \eqref{binp}, $(1-i)^p\equiv1-j-p\,\mathcal L(i)$ and $(1+iu)^p\equiv1+ju^p-p\,\mathcal L(-iu)$. As above, we find in characteristic $p$
+\[
+(1+u^p)\,\mathcal L(it)=j\mathcal L(u)-\mathcal L(-u)+(1-j)\mathcal L(-iu)+(1+ju^p)\mathcal L(i).
+\]
+Squaring the formula for $(1-i)^p$ and comparing with $(1-i)^{2p}=(-2i)^p=-2^pj$ gives $(1-j)\mathcal L(i)=\kappa j$, that is, $\mathcal L(i)=-\frac\kappa2(1-j)$. Also $1-jt^p=\frac{(1-j)(1+ju^p)}{1+u^p}$. Since $\frac1{1-j}=\frac{1+j}2$, we obtain
+\begin{equation}\label{Li}
+\Lambda_i=\hf\big(jL_-(u)-L_+(u)\big)+\mathcal L(-iu)-\frac\kappa2+O(u^p).
+\end{equation}
+The formula for $\Lambda_{-i}$ follows on replacing $i$ by $-i$ and $j$ by $-j$. Therefore
+\begin{equation}\label{Lid}
+\Lambda_i-\Lambda_{-i}=i\big(\chi L_--2a\big)+O(u^p),\qquad\Lambda_i+\Lambda_{-i}=g-L_+-\kappa+O(u^p),
+\end{equation}
+with all polynomials evaluated at $u$.
+
+\emph{The residue at $1$.} The function $\Lambda_1$ has the pole part $\frac{L_-}{2u^p}$, and $L_-$ is divisible by $u$. All other factors are regular at $u=0$. We have $t^{-p}=1+O(u^p)$, so the terms $O(u^p)$ do not matter. Hence
+\begin{equation}\label{res1}
+\operatorname{Res}_{t=1}\omega=[u^{p-1}]\,\frac{L_-}2\Big(-\frac{L_+}2-\kappa\Big)\,i\big(\chi L_--2a\big)\frac{-2}{1-u^2}=-\frac i2\,I\big(L_-(L_++2\kappa)(2a-\chi L_-)\big).
+\end{equation}
+
+\emph{The residue at $i$.} Put $t=is$ with $s=\frac{1-u}{1+u}$. Then $\Lambda_{-i}(t)=\Lambda_1(s)$, $\Lambda_i(t)=\Lambda_{-1}(s)$, $\Lambda_1(t)=\Lambda_i(s)$ and $\Lambda_{-1}(t)=\Lambda_{-i}(s)$. Only $\Lambda_{-i}(t)$ has a pole at $u=0$. So, up to a constant factor, the residue is
+\[
+[u^{p-1}]\,L_-(u)\,\frac{\Lambda_i(s)\Lambda_{-i}(s)}{1-u^2} .
+\]
+By \eqref{Lid}, $4\Lambda_i\Lambda_{-i}=(g-L_+-\kappa)^2+(\chi L_--2a)^2+O(u^p)$. Up to $O(u^p)$ this is an even function of $u$, whereas $L_-$ is odd. Since $p-1$ is even, the residue is $0$.
+
+Inserting \eqref{res0} and \eqref{res1} in \eqref{resthm} proves the proposition.
+\end{proof}
+
+\begin{lemma}\label{lem:star}
+Modulo $p$, $\;P+2Q\equiv-\frac{11}6\mathcal B-\frac{13}6\kappa^3-\frac34\kappa\mathcal T-2V+\bar V$.
+\end{lemma}
+\begin{proof}
+We evaluate both sides of Proposition \ref{prop:res}. On the left, the coefficient of $t^{p-2k}=t^{2n+1}$ in $a$ is $\frac{\chi\epsilon}{p-2k}\equiv-\frac{\chi\epsilon}{2k}$. With \eqref{pairs} and \eqref{refl} the left side is
+\begin{equation}\label{lhs}
+-\chi\sum_k\frac{\epsilon(H_{k-1}-2O_k)}{k^2}\equiv-\chi\sum_k\frac{\epsilon}{k^2}\Big(H_k-H_n-2\kappa-\frac1k\Big).
+\end{equation}
+
+For the right side we need four values of $I$. By \eqref{pairs} and \eqref{w2}, $I(L_-^2)=\sum_k\frac{4O_k}k\equiv-8\kappa^2+8\kappa^2=0$. The sum of the coefficients of $L_+$ up to $u^{2n}$ is $H_n$. Hence, by Lemma \ref{lem:conv},
+\[
+I(L_-^2L_+)=\sum_k\frac{4O_kH_n}k\equiv4\kappa\sum_k\frac{H_n}k+2\sum_k\frac{H_n^2}k\equiv16\kappa^3+2\Big(-\hf\mathcal B-8\kappa^3\Big)=-\mathcal B .
+\]
+Next, $[u^{2m+1}]L_-L_+=\frac{4H_{2m}}{2m+1}$, again by partial fractions. The sum of the coefficients of $a$ up to $u^{p-1-(2m+1)}$ is $\alpha_{h-m}$. With $k=h-m$ we have $2m+1\equiv-2k$ and $H_{2m}=H_{p-1-2k}\equiv H_{2k}=O_k+\hf H_k$. So
+\[
+I(L_-L_+a)\equiv-2\sum_k\frac{H_{2k}\alpha_k}k\equiv-\chi\sum_k\frac{\big(\kappa+\hf H_k+\hf H_n\big)\big(\kappa+\bar H_n\big)}k .
+\]
+In the same way $I(L_-a)\equiv-\sum_k\frac{\alpha_k}k\equiv-\frac\chi2\sum_k\frac{\kappa+\bar H_n}k$. Hence the right side of Proposition \ref{prop:res}, which is $4I(L_-L_+a)-2\chi I(L_-^2L_+)+8\kappa I(L_-a)-4\kappa\chi I(L_-^2)$, is congruent to
+\[
+-2\chi\bigg(\sum_k\frac{(H_k+H_n+4\kappa)(\kappa+\bar H_n)}k-\mathcal B\bigg).
+\]
+Comparing with \eqref{lhs}, we obtain
+\begin{equation}\label{star}
+\hf\sum_k\frac\epsilon{k^2}\Big(H_k-H_n-2\kappa-\frac1k\Big)\equiv\sum_k\frac{(H_k+H_n+4\kappa)(\kappa+\bar H_n)}k-\mathcal B .
+\end{equation}
+By Lemma \ref{lem:conv} and \eqref{known}, $\sum_k\frac{\epsilon H_n}{k^2}\equiv\frac94\mathcal B-\kappa\mathcal T-\mathcal R+P+Q$. So the left side of \eqref{star} is $\mathcal R-\mathcal B-\frac12(P+Q)$. On the right, \eqref{w2} shows that the terms with an explicit factor $\kappa$ give $6\kappa^3-\kappa\mathcal T$. The remaining terms are
+\[
+\sum_k\frac{H_k\bar H_n+H_n\bar H_n}k\equiv\tfrac{11}{12}\mathcal B-\tfrac{59}{12}\kappa^3+\tfrac{11}8\kappa\mathcal T+\mathcal R+\hf Q+V-\hf\bar V .
+\]
+Here $\mathcal R$ and $-\mathcal B$ cancel on both sides. Multiplication by $-2$ gives the lemma.
+\end{proof}
+
+\subsection{Conclusion}
+\begin{proof}[Proof of Theorem \ref{thm:W}]
+By \eqref{rV} and \eqref{rVb},
+\[
+-2V+\bar V\equiv\Big(\tfrac53-\tfrac{47}{96}\Big)\mathcal B+\Big(\tfrac73-\tfrac16\Big)\kappa^3+\Big(\tfrac32-\tfrac18\Big)\kappa\mathcal T+\mathcal R-P+\tfrac54Q .
+\]
+We insert this in Lemma \ref{lem:star}. The terms with $\kappa^3$ cancel, and we get
+\[
+2P\equiv\mathcal R-\tfrac{21}{32}\mathcal B+\tfrac58\kappa\mathcal T-\tfrac34Q .
+\]
+By \eqref{rQ}, $Q\equiv-\frac{11}8\mathcal B-\frac12\kappa\mathcal T$. Therefore $2P\equiv\mathcal R+\frac38\mathcal B+\kappa\mathcal T$ and $2(P+Q)\equiv\mathcal R-\frac{19}8\mathcal B$. The terms with $\kappa\mathcal T$ have cancelled as well. Finally, \eqref{WPQ} and $A_h\equiv-\frac12\mathcal B$ give
+\[
+\mathcal W\equiv-\mathcal B+2\mathcal R+\mathcal R-\tfrac{19}8\mathcal B=3\mathcal R-\tfrac{27}8\mathcal B ,
+\]
+which is the assertion.
+\end{proof}
+
+\begin{remark}
+Formula \eqref{rQ} is equivalent to Tauraso's congruence $\sum_{0<l<k<p}\frac{(-1)^{k+l}}{l\,k^2}\equiv-\frac34B_{p-3}\pmod p$ \cite{Tauraso2}. To see this, split that sum at $h$ and use $\bar H_{p-k}\equiv-2\kappa-\bar H_{k-1}$. Congruences for alternating multiple harmonic sums over a full period are studied systematically in \cite{TZ}. The sums $\mathcal R$ and $P$ belong to fourth roots of unity and are not covered by these results.
+\end{remark}
+
 \section{Numerical data and open problems}\label{sec:num}
 
 \subsection{The limits \texorpdfstring{$L_p$}{L\_p}}
@@ -1633,10 +1921,6 @@ In other words, formula \eqref{I} remains true $p$-adically if $\pi$ is replaced
 
 \emph{No simple closed form.} For $p=3,5,7$ we computed $L_p$ to $28$, $20$ and $16$ $p$-adic digits. Lattice reduction finds no polynomial relation of degree at most $3$ for $L_p$, and no linear relation between $L_p$, $1$, $\ell_p$ (see Remark \ref{rem:eulerfactor}) and $\zeta_p(3)$, with coefficients noticeably smaller than those expected for random numbers.
 
-\begin{problem}
-Prove that $\sum_{k\le h}(-1)^kH_k/k^2\equiv\frac98B_{p-3}+\frac13\sum_{k\le p/4}H_k/k^2\pmod p$ for every prime $p>3$.
-\end{problem}
-
 \subsection{Further questions}
 \begin{problem}
 Theorem \ref{thm:step} gives the next term in \eqref{D1} for $m=1$. Is there a similar formula modulo $p^{2r+1}$ for general $m$?
@@ -1672,6 +1956,7 @@ Find a conceptual reason for the two cancellations of $G$ in Section \ref{sec:qp
 \bibitem{DBZ} R.~Dougherty-Bliss and D.~Zeilberger, \emph{Automatic conjecturing and proving of exact values of some infinite families of infinite continued fractions}, Ramanujan J. \textbf{61} (2023), 31--47.
 \bibitem{Dwork} B.~Dwork, \emph{$p$-adic cycles}, Inst. Hautes \'Etudes Sci. Publ. Math. \textbf{37} (1969), 27--115.
 \bibitem{Elimelech} R.~Elimelech, O.~David, C.~De la Cruz Mengual, R.~Kalisch, W.~Berndt, M.~Shalyt, M.~Silberstein, Y.~Hadad and I.~Kaminer, \emph{Algorithm-assisted discovery of an intrinsic order among mathematical constants}, Proc. Natl. Acad. Sci. USA \textbf{121} (2024), no.~25, e2321440121.
+\bibitem{EVG} P.~Elbaz-Vincent and H.~Gangl, \emph{On poly(ana)logs I}, Compositio Math. \textbf{130} (2002), 161--210.
 \bibitem{GR} G.~Gasper and M.~Rahman, \emph{Basic Hypergeometric Series}, 2nd ed., Encyclopedia Math. Appl. 96, Cambridge Univ. Press, Cambridge, 2004.
 \bibitem{Gessel} I.~Gessel, \emph{Some congruences for Ap\'ery numbers}, J. Number Theory \textbf{14} (1982), 362--368.
 \bibitem{Gor} O.~Gorodetsky, \emph{$q$-congruences, with applications to supercongruences and the cyclic sieving phenomenon}, Int. J. Number Theory \textbf{15} (2019), 1919--1968.
@@ -1681,6 +1966,7 @@ Find a conceptual reason for the two cancellations of $G$ in Section \ref{sec:qp
 \bibitem{GZ1} V.~J.~W.~Guo and W.~Zudilin, \emph{A $q$-microscope for supercongruences}, Adv. Math. \textbf{346} (2019), 329--358.
 \bibitem{GZ2} V.~J.~W.~Guo and W.~Zudilin, \emph{Dwork-type supercongruences through a creative $q$-microscope}, J. Combin. Theory Ser. A \textbf{178} (2021), 105362.
 \bibitem{Hata} M.~Hata, \emph{Rational approximations to $\pi$ and some other numbers}, Acta Arith. \textbf{63} (1993), 335--349.
+\bibitem{Kontsevich} M.~Kontsevich, \emph{The $1\frac12$-logarithm}, appendix to \cite{EVG}, Compositio Math. \textbf{130} (2002), 211--214.
 \bibitem{Lehmer} E.~Lehmer, \emph{On congruences involving Bernoulli numbers and the quotients of Fermat and Wilson}, Ann. of Math. (2) \textbf{39} (1938), 350--360.
 \bibitem{Lucas} S.~K.~Lucas, \emph{Approximations to $\pi$ derived from integrals with nonnegative integrands}, Amer. Math. Monthly \textbf{116} (2009), 166--172.
 \bibitem{Morley} F.~Morley, \emph{Note on the congruence $2^{4n}\equiv(-)^n(2n)!/(n!)^2$, where $2n+1$ is a prime}, Ann. of Math. \textbf{9} (1894/95), 168--170.
@@ -1705,6 +1991,8 @@ Find a conceptual reason for the two cancellations of $G$ in Section \ref{sec:qp
 \bibitem{Sun} Z.-W.~Sun, \emph{Super congruences and Euler numbers}, Sci. China Math. \textbf{54} (2011), 2509--2535.
 \bibitem{Swisher} H.~Swisher, \emph{On the supercongruence conjectures of van Hamme}, Res. Math. Sci. \textbf{2} (2015), Art.~18.
 \bibitem{Tauraso} R.~Tauraso, \emph{More congruences for central binomial coefficients}, J. Number Theory \textbf{130} (2010), 2639--2649.
+\bibitem{Tauraso2} R.~Tauraso, \emph{Congruences involving alternating multiple harmonic sums}, Electron. J. Combin. \textbf{17} (2010), no.~1, R16.
+\bibitem{TZ} R.~Tauraso and J.~Zhao, \emph{Congruences of alternating multiple harmonic sums}, J. Comb. Number Theory \textbf{2} (2010), 129--159.
 \bibitem{VH} L.~Van Hamme, \emph{Some conjectures concerning partial sums of generalized hypergeometric series}, in: $p$-adic Functional Analysis (Nijmegen, 1996), Lecture Notes in Pure and Appl. Math. 192, Dekker, New York, 1997, pp.~223--236.
 \bibitem{Wol} J.~Wolstenholme, \emph{On certain properties of prime numbers}, Quart. J. Pure Appl. Math. \textbf{5} (1862), 35--39.
 \bibitem{Yamamoto} S.~Yamamoto, \emph{Proof and generalization of conjectures of Ramanujan Machine}, preprint, 2024, \href{https://arxiv.org/abs/2403.09729}{arXiv:2403.09729}.

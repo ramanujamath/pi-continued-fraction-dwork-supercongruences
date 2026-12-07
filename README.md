@@ -26,6 +26,7 @@ Write χ = (−1)^((p−1)/2), and let E_k be the Euler numbers.
    - As a consequence of this and a companion result for N_m, χ^r·p^r·π_{p^r−1} converges p-adically as r → ∞.
 5. **The limit modulo p⁴, for every prime p > 3.** Write L_p for the limit, B = B_{p−3}, and θ = χp²E_{p(p−1)−2} + p³(R_p − 19B/24), where R_p = Σ_{k≤(p−1)/2} (−1)^k H_k/k². Then L_p ≡ 3 − θ − p³B (mod p⁴).
 6. **The step law, for every prime p > 3 and r ≥ 1.** χ^r·p^r·π_{p^r−1} ≡ χ^(r−1)·p^(r−1)·π_{p^(r−1)−1} − χ^r·p^(2r)·E_{p−3} (mod p^(2r+1)).
+7. **The double sum, for every prime p > 3.** R_p ≡ (9/8)·B_{p−3} + (1/3)·Σ_{k≤p/4} H_k/k² (mod p).
 
 The Dwork-type congruences are proved through q-analogues modulo Φ_n(q)², valid for every odd n.
 
