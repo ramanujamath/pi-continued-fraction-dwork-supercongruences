@@ -47,7 +47,7 @@ where $E_k$ are the Euler numbers. Our main result is a family of Dwork-type sup
 \[
 U_{mp^r-1}\equiv(-1)^{\frac{p-1}2}\,8^{m(p^r-p^{r-1})}\,U_{mp^{r-1}-1}\pmod{p^{2r}} .
 \]
-A companion result for $N_m$ shows that $(-1)^{r(p-1)/2}p^r\pi_{p^r-1}$ converges $p$-adically as $r\to\infty$. We determine the limit modulo $p^4$, where an alternating double harmonic sum appears. The proofs go through $q$-analogues modulo $\Phi_n(q)^2$, valid for every odd $n$, where $\Phi_n$ is the $n$th cyclotomic polynomial. An averaging over $q\leftrightarrow q^{-1}$ turns these into congruences modulo $p^{2r}$.
+A companion result for $N_m$ shows that $(-1)^{r(p-1)/2}p^r\pi_{p^r-1}$ converges $p$-adically as $r\to\infty$. We determine the limit modulo $p^4$, where an alternating double harmonic sum appears, and we show that the step from $p^{r-1}$ to $p^r$ changes the approximation by $-(-1)^{r(p-1)/2}p^{2r}E_{p-3}$ modulo $p^{2r+1}$. The proofs go through $q$-analogues modulo $\Phi_n(q)^2$, valid for every odd $n$, where $\Phi_n$ is the $n$th cyclotomic polynomial. An averaging over $q\leftrightarrow q^{-1}$ turns these into congruences modulo $p^{2r}$.
 \end{abstract}
 \maketitle
 \setcounter{tocdepth}{1}
@@ -211,7 +211,7 @@ with $q^{n^2}$ on the right and not $q^n$. For the step from $r-1$ to $r$ one ne
 \emph{Denominators.} To set $q=1$ in a congruence modulo a product of cyclotomic polynomials, one must know that the denominators do not interfere. For $S_q$ they contain only $\Phi_d(q)$ with $d$ even, which give powers of $2$. For the $q$-analogue of $N_m$ they also contain $\Phi_d(q)$ with $d$ odd. This is the reason for the condition $m<p/2$ in Theorem \ref{thm:dwork}(b). Section \ref{sec:deduce} treats this in detail, and Remark \ref{rem:sharp} shows that the condition cannot simply be dropped.
 
 \subsection{Organisation}
-Section \ref{sec:conv} fixes conventions and contains a list of symbols. Sections \ref{sec:closed} and \ref{sec:int} prove Theorems \ref{thm:closed} and \ref{thm:int}. Section \ref{sec:aux} collects auxiliary sums, and Section \ref{sec:p3} proves Theorem \ref{thm:p3}. Section \ref{sec:q} states the $q$-congruences (Theorem \ref{thm:q}), Section \ref{sec:deduce} deduces Theorem \ref{thm:dwork} from them, and Section \ref{sec:qproof} proves them. Section \ref{sec:p4} refines the computation of $L_p$. Section \ref{sec:num} contains numerical data and open problems. The argument is self-contained apart from standard textbook facts and the classical congruences of Wolstenholme, Morley and Lehmer, together with their refinements by one power of $p$ in Section \ref{sec:p4}.
+Section \ref{sec:conv} fixes conventions and contains a list of symbols. Sections \ref{sec:closed} and \ref{sec:int} prove Theorems \ref{thm:closed} and \ref{thm:int}. Section \ref{sec:aux} collects auxiliary sums, and Section \ref{sec:p3} proves Theorem \ref{thm:p3}. Section \ref{sec:q} states the $q$-congruences (Theorem \ref{thm:q}), Section \ref{sec:deduce} deduces Theorem \ref{thm:dwork} from them, and Section \ref{sec:qproof} proves them. Section \ref{sec:p4} refines the computation of $L_p$, and Section \ref{sec:step} determines the leading term of every step (Theorem \ref{thm:step}). Section \ref{sec:num} contains numerical data and open problems. The argument is self-contained apart from standard textbook facts and the classical congruences of Wolstenholme, Morley and Lehmer, together with their refinements by one power of $p$ in Section \ref{sec:p4}.
 
 \section{Conventions and symbols}\label{sec:conv}
 
@@ -1257,7 +1257,7 @@ $H_{h-l}/l$&$4\kappa^3+2\kappa T+\frac{11}4\mathcal B+2\mathcal R$&$H_{h-l}$&$\D
 \end{table}
 
 \subsection{Proof of \texorpdfstring{\eqref{p4N}}{the congruence for N}}
-By \eqref{Sdef} and \eqref{S2}, $pN_{p-1}/8^{p-1}=\Sigma/\binom{2p-1}{p-1}$, with $\Sigma$ as in \eqref{NSig}. We treat the parts of $\Sigma$ as in Section \ref{sec:p3}. The terms $k=0$ and $k=p$ give exactly $1+2\cdot4^{p-1}$.
+By \eqref{Sdef} and \eqref{S2}, $pN_{p-1}/8^{p-1}=\Sigma/\binom{2p-1}{p-1}$, with $\Sigma$ as in \eqref{NSig}. We treat the parts of $\Sigma$ as in Section \ref{sec:p3}. The expansions are elementary. Their terms were collected with a computer algebra system, here and in the next subsection. The terms $k=0$ and $k=p$ give exactly $1+2\cdot4^{p-1}$.
 
 \emph{Terms $1\le k\le h$.} By \eqref{ppk} and $(\frac12-p)_k/(\frac12)_k\equiv1-2pO_k$, they give $-p^2\sum_{k\le h}\frac{1-2pO_k}{k^2c_k}$ modulo $p^4$. By \eqref{bin}, $\frac1{c_k}\equiv\frac{(-1)^k}{\binom hk}(1-pO_k)$. Since $O_k\equiv\kappa+\frac12H_{h-k}$, they contribute
 \[
@@ -1338,16 +1338,259 @@ By \eqref{Up1} this equals $\chi U_{p-1}/2^{p-1}$. Dividing by $4^{p-1}$ proves 
 \subsection{End of the proof}
 By Corollary \ref{cor:limit} and its proof, $L_p\equiv\chi p\pi_{p-1}\pmod{p^4}$. Dividing \eqref{p4N} by \eqref{p4U}, the coefficient of $p^2$ is $-4\mathcal T+\frac{15}4\mathcal T=-\frac14\mathcal T$. The coefficient of $p^3$ is $\big(\frac{94}3-\frac{243}8\big)\mathcal B+(-16+15)\mathcal R=\frac{23}{24}\mathcal B-\mathcal R$. This proves \eqref{p4L} and Theorem \ref{thm:p4}. \qed
 
-\section{Numerical data and open problems}\label{sec:num}
+\section{The step law}\label{sec:step}
 
-\subsection{Numerical checks}
-The proofs do not depend on computation beyond the polynomial identities \eqref{poly1} and \eqref{poly2} and the collection of terms in Section \ref{sec:p4}, which was done with a computer algebra system. As a safeguard, the statements were also tested by computer in exact rational arithmetic:
-\begin{itemize}
-\item Theorem \ref{thm:closed} for $m\le79$, and Theorem \ref{thm:p3} with Corollary \ref{cor:pi} for all primes $5\le p\le199$;
-\item Theorem \ref{thm:p4} for all primes $5\le p<330$, and Lemma \ref{lem:DE} for $N\le25$;
-\item Theorem \ref{thm:dwork} and Corollary \ref{cor:limit} for primes $3\le p<380$ and indices up to $760$ (for $r=1$ only with $m\le60$);
-\item the congruence \eqref{q1} at a primitive $n$th root of unity in a suitable finite field, for $n\in\{3,5,7,9,11,15,21\}$ and $m\le6$, and \eqref{q2} for $n\in\{3,5,7,9,15\}$ and $m\le4$.
-\end{itemize}
+\subsection{Statement and strategy}
+By Theorem \ref{thm:dwork}, passing from $p^{r-1}$ to $p^r$ changes $\chi^rS(p^r)$ and $\Ss(p^r)$ only modulo $p^{2r}$. The next theorem determines the first nonzero term of this change. It is governed by the same Euler number at every level.
+
+\begin{theorem}\label{thm:step}
+Let $p>3$ be a prime and $r\ge1$. Then, modulo $p^{2r+1}$,
+\begin{align}
+\chi^rS(p^r)&\equiv\chi^{r-1}S(p^{r-1})-5\,\chi^rp^{2r}E_{p-3},\label{st1}\\
+\Ss(p^r)&\equiv\Ss(p^{r-1})-16\,\chi^rp^{2r}E_{p-3},\label{st2}\\
+\chi^rp^r\pi_{p^r-1}&\equiv\chi^{r-1}p^{r-1}\pi_{p^{r-1}-1}-\chi^rp^{2r}E_{p-3}.\label{st3}
+\end{align}
+\end{theorem}
+
+For $r=1$ this is the content of Theorem \ref{thm:p3} and Corollary \ref{cor:pi} after division by $8^{p-1}$. The idea for general $r$ is as follows. In Section \ref{sec:deduce} we wrote the difference in question as $F(1)$, where $F=\Psi\cdot G$ with $\Psi=\prod_{j\le r}\Phi_{p^j}^2$, and concluded that $F(1)=p^{2r}G(1)$. We now need $G(1)$ modulo $p$. Let $\xi$ be a primitive $p^r$th root of unity. Since $\xi\equiv1$ modulo the prime $1-\xi$ above $p$, we have $G(1)\equiv G(\xi)$ modulo $1-\xi$. And $G(\xi)$ is a quotient of second-order Taylor coefficients, because both $F$ and $\Psi$ have a double zero at $\xi$. So we need the second-order term of $S_q(n)$ and $\Ss_q(n)$ at primitive $n$th roots of unity, for $n=p^r$ and for $n=p^{r-1}$. This is provided by a refinement of Theorem \ref{thm:q} for $m=1$.
+
+\begin{theorem}\label{thm:q3}
+Let $n\ge3$ be odd, $\nu=(n-1)/2$, and let $\zeta$ be a primitive $n$th root of unity. Put $q=\zeta e^\varepsilon$, $\delta=n\varepsilon$ and $R_0=\zeta^2$. For $R\ne0$ let
+\begin{equation}\label{Gamma}
+a_j(R)=\frac{R^j}{(1-R^j)^2},\qquad\Gamma_N(R)=\sum_{j=1}^N(-1)^{j-1}a_j(R)\Big(R^{\frac{j(j+1)}2}+R^{\frac{j(j-1)}2}\Big) .
+\end{equation}
+Then, modulo $\varepsilon^3$,
+\begin{align}
+S_q(n)&\equiv(-1)^\nu q^{\frac{n^2-1}4-n(n-1)}\Big(1+\delta^2\Big(5\,\Gamma_\nu(R_0^{-1})+\frac{n^2-1}{24}\Big)\Big),\label{q31}\\
+\Ss_q(n)&\equiv3-4n\delta+\delta^2\Big(16\,\Gamma_\nu(R_0)+\frac{16n^2-7}6\Big).\label{q32}
+\end{align}
+\end{theorem}
+
+The same function $\Gamma_\nu$ occurs in both formulas, with the coefficients $5$ and $16$.
+
+\subsection{Finite \texorpdfstring{$q$}{q}-identities}
+In this subsection $R$ is a variable. Put
+\[
+b_j=\frac{R^j}{1-R^j},\ \, p_j=\frac1{1-R^j}=1+b_j,\ \, B_N=\sum_{j=1}^Nb_j,\ \, P_N=\sum_{j=1}^Np_j=N+B_N,\ \,\alpha_N=\sum_{j=1}^Na_j(R) ,
+\]
+so that $b_jp_j=a_j(R)$. (These $B_N$ are not Bernoulli numbers.) Let $\binom Nl=\binom Nl_R$ be the Gaussian binomial coefficient, and for a function $f$ put
+\[
+v_l=v_l^{(N)}=(-1)^{l-1}\binom Nl\frac{R^{l(l+1)/2}}{1-R^l},\qquad D[f]=D_N[f]=\sum_{l=1}^Nv_l\,f(l) .
+\]
+
+\begin{lemma}\label{lem:qD}
+For every $N\ge1$,
+\begin{gather*}
+D[1]=B_N,\qquad D[p_l]=\hf\big(B_N^2+B_N+\alpha_N\big),\qquad D[P_l]=\alpha_N,\\
+D[B_{N-l}]=B_N^2+\alpha_N-\Gamma_N(R),\qquad
+V_N:=\sum_{l=1}^N(-1)^l\frac{a_l(R)\,R^{Nl-l(l-1)/2}}{\binom Nl}=\alpha_N-\Gamma_N(R) .
+\end{gather*}
+\end{lemma}
+\begin{proof}
+The first identity is \eqref{VHid}. For the next three put $\langle f\rangle=\sum_{l=1}^N(-1)^{l-1}\binom NlR^{l(l-1)/2}f(l)$. As in the proof of \eqref{VHid}, if $f$ does not depend on $N$ then $D_N[f]-D_{N-1}[f]=b_N\langle f\rangle$. By the $q$-binomial theorem $\langle1\rangle=1$. Since $R^{l(l-1)/2}p_l=R^{l(l-1)/2}+R^{l(l+1)/2}/(1-R^l)$, we get
+\begin{equation}\label{avp}
+\langle p_l\rangle=1+B_N .
+\end{equation}
+Hence $D[p_l]=\sum_jb_j(1+B_j)$. As $2\sum_jb_jB_j=B_N^2+\sum_jb_j^2$ and $\sum_j(b_j+b_j^2)=\alpha_N$, this is the second identity.
+
+For functions $f$ on $\{0,1,\dots,N\}$, the recursion $\binom Nl=R^l\binom{N-1}l+\binom{N-1}{l-1}$ gives
+\begin{align}
+\sum_{l=0}^N(-1)^l\binom NlR^{\frac{l(l-1)}2}f(l)&=\sum_{l=0}^{N-1}(-1)^l\binom{N-1}lR^{\frac{l(l+1)}2}\big(f(l)-f(l+1)\big),\label{pas}
+\end{align}
+and the same with $f(l)$ replaced by $f(N-l)$. Take $f=P$ in \eqref{pas}. Then $f(l)-f(l+1)=-p_{l+1}$ and $\binom{N-1}lp_{l+1}=\binom N{l+1}p_N$. By the $q$-binomial theorem, $\langle P_l\rangle=p_N$. So $D[P_l]=\sum_jb_jp_j=\alpha_N$. Next take $f(l)=B_{N-l}$ in \eqref{pas}. Then $f(l)-f(l+1)=b_{N-l}$ and $\binom{N-1}lb_{N-l}=R^{N-l}\binom Nlp_N$. The sum is
+\[
+R^Np_N\sum_{l=0}^{N-1}(-1)^l\binom NlR^{l(l-1)/2}=(-1)^{N-1}p_NR^{N(N+1)/2} ,
+\]
+so that $\langle B_{N-l}\rangle=B_N-(-1)^{N-1}p_NR^{N(N+1)/2}$. The function $B_{N-l}$ itself depends on $N$. Using $B_{N-1-l}=B_{N-l}-b_{N-l}$ and $\binom{N-1}lb_{N-l}=R^{N-l}\binom Nlp_N$,
+\[
+D_N[B_{N-l}]-D_{N-1}[B_{N-1-l}]=b_N\Big(\langle B_{N-l}\rangle+\langle p_l\rangle-(-1)^{N-1}R^{N(N-1)/2}p_N\Big) .
+\]
+With \eqref{avp} the right side is $b_N(1+2B_N)-(-1)^{N-1}a_N(R)\big(R^{N(N+1)/2}+R^{N(N-1)/2}\big)$. Summing gives the fourth identity.
+
+For the last one let $w_j=R^{Nj-j(j-1)/2}$. From $1/\binom{N-1}j=\frac{1-R^N}{1-R^{N-j}}/\binom Nj$ one finds
+\[
+V_N-V_{N-1}=(-1)^Na_N(R)R^{N(N+1)/2}-\sum_{j=1}^{N-1}\frac{(-1)^jw_j}{(1-R^j)(1-R^{N-j})\binom Nj} .
+\]
+The denominator in the sum equals $(1-R^N)(1-R^{N-1})\binom{N-2}{j-1}$. With $j=i+1$ and $e_i=N(i+1)-\frac{i(i+1)}2$ the terms are $(-1)^{i+1}R^{e_i}/\binom{N-2}i$, for $0\le i\le N-2$. Since
+\[
+\frac{1-R^N}{\binom{N-2}i}=(1-R^{N-1})\bigg(\frac1{\binom{N-1}i}+\frac{R^{N-1-i}}{\binom{N-1}{i+1}}\bigg)\qquad\text{and}\qquad e_i+N-1-i=e_{i+1},
+\]
+the sum telescopes, and only $R^{e_0}=R^N$ and $R^{e_{N-1}}=R^{N(N+1)/2}$ remain. The result is
+\[
+V_N-V_{N-1}=a_N(R)+(-1)^Na_N(R)\big(R^{N(N+1)/2}+R^{N(N-1)/2}\big),
+\]
+and summation completes the proof.
+\end{proof}
+
+We also need the behaviour under $R\mapsto R^{-1}$. We denote this substitution by a bar. Then $\bar a_j=a_j$, $\bar\alpha_N=\alpha_N$ and $\bar b_j=-p_j$. From $\binom Nl_{R^{-1}}=R^{-l(N-l)}\binom Nl_R$ one checks that
+\begin{equation}\label{bars}
+\bar v_l=-R^{-Nl}v_l,\qquad\bar V_N=\sum_{l=1}^N\frac{(-1)^lR^{-l(l-1)/2}}{(1-R^l)^2\binom Nl} .
+\end{equation}
+
+\subsection{Two variables}
+Let $q=\zeta e^\varepsilon$. We express everything in terms of
+\[
+R=q^2\qquad\text{and}\qquad y=q^n=e^\delta .
+\]
+These are related by $R^n=y^2$, and $q=yR^{-\nu}$. We use these relations to write every factor $1-q^e$ that occurs in the form $1-y^cR^u$ with $|u|\le\nu$. After that we treat $R$ and $y$ as independent and expand at $y=1$. For $u\ne0$,
+\begin{equation}\label{logy}
+\log\frac{1-y^cR^u}{1-R^u}=c\,\delta\,g_u-\hf c^2\delta^2a_u(R)+O(\delta^3),\qquad g_u=\frac{R^u}{R^u-1},
+\end{equation}
+and $g_u=-b_u$, $g_{-u}=p_u$ for $u>0$, $a_{-u}=a_u$. In both cases below, the terms of order $0$ and $1$ in $\delta$ will turn out to be constants, independent of $R$. Therefore in the term of order $\delta^2$ we may finally replace $R=\zeta^2e^{2\varepsilon}$ by $R_0=\zeta^2$, with an error $O(\varepsilon^3)$. At $R_0$ we have
+\begin{equation}\label{alpha0}
+\alpha_\nu=\hf\sum_{j=1}^{n-1}\frac{\zeta^j}{(1-\zeta^j)^2}=-\frac{n^2-1}{24} .
+\end{equation}
+We write $B=B_\nu$, $\alpha=\alpha_\nu$, $\Gamma=\Gamma_\nu(R)$, $\bar\Gamma=\Gamma_\nu(R^{-1})$ and $\bar B=\bar B_\nu=-P_\nu$.
+
+\subsection{Proof of \texorpdfstring{\eqref{q32}}{the second formula}}
+Recall that $\Ss_q(n)=2B_q(n)\sum_{k=0}^n\Ts_q(n,k)$, see \eqref{Ssq}.
+
+\emph{The factor $2B_q(n)$.} The factor with $i=n$ in \eqref{Bq} is $\frac{1-y^2}{1-y^4}=\frac1{1+y^2}$. Pair $i=u$ and $i=n-u$ for $1\le u\le\nu$, with $q^{2(n-u)}=y^2R^{-u}$. Then \eqref{logy} gives
+\[
+2B_q(n)=\frac2{1+y^2}\prod_{u=1}^\nu\frac{(1-R^u)(1-y^2R^{-u})}{(1-y^2R^u)(1-y^4R^{-u})}=\exp\Big(-n\delta+\big(8\alpha-\hf\big)\delta^2+O(\delta^3)\Big) .
+\]
+Here the coefficient of $\delta$ is $-1-2\sum_u(p_u-b_u)=-1-2\nu=-n$.
+
+\emph{The term $k=n$.} Direct simplification gives
+\[
+\mathcal L:=2B_q(n)\,\Ts_q(n,n)=2y^{1-2n}\,\frac{1+y}{1+y^2}\,C^{-1},\qquad C=\prod_{u=1}^\nu\frac{(1-yR^u)(1-yR^{-u})}{(1-R^u)(1-y^2R^{-u})},
+\]
+where $C$ is the quotient from Lemma \ref{lem:C}. By \eqref{logy}, $\log C=-(2B+\nu)\delta+\alpha\delta^2+O(\delta^3)$. As $\log\frac{1+y}{1+y^2}=-\frac12\delta-\frac38\delta^2+O(\delta^3)$,
+\[
+\mathcal L=2\exp\Big(\lambda\delta-\big(\alpha+\tfrac38\big)\delta^2+O(\delta^3)\Big),\qquad\lambda=\hf-2n+2B+\nu=2B-\frac{3n}2 .
+\]
+
+\emph{The terms $1\le k\le\nu$.} They contain $(1-y^{-2})(1-y^2)\equiv-4\delta^2$. At $y=1$ the other factors are $\frac{R^k}{(1-R^k)^2}\cdot\frac{(R;R)_k}{(R^{-\nu};R)_k}$, which is the $k$th term of $V_\nu$. The contribution of these terms to $\Ss_q(n)$ is $-4V_\nu\cdot2B_q(n)\delta^2\big|_{y=1}=-4\delta^2V_\nu$.
+
+\emph{The terms $\nu<k<n$.} Put $k=n-l$ with $1\le l\le\nu$, and compare with the term $k=n$. From the quotient of consecutive terms,
+\begin{multline*}
+\frac{\Ts_q(n,n-l)}{\Ts_q(n,n)}=W_l:=(1-y^2)\,R^{-l}\prod_{s=1}^{l-1}(1-y^2R^{-s})\\
+\times\prod_{s=1}^l\frac{(1-yR^{\nu+1-s})^2}{(1-R^{-s})(1-y^4R^{-s})(1-y^{-1}R^{\nu+1-s})} .
+\end{multline*}
+Apart from the factor $1-y^2=-2\delta-2\delta^2+O(\delta^3)$, its value at $y=1$ is $v_l$, with $N=\nu$. By \eqref{logy} the logarithmic derivative at $y=1$ is
+\[
+2\sum_{s<l}p_s-4\sum_{s\le l}p_s-3\sum_{t=\nu+1-l}^\nu b_t=-2P_l-2p_l-3B+3B_{\nu-l} .
+\]
+By Lemma \ref{lem:qD} with $N=\nu$,
+\[
+D[-2P_l-2p_l-3B+3B_{\nu-l}]=-2\alpha-(B^2+B+\alpha)-3B^2+3(B^2+\alpha-\Gamma)=-B^2-B-3\Gamma .
+\]
+Hence $\sum_lW_l=-(2\delta+2\delta^2)B+2\delta^2(B^2+B+3\Gamma)=-2B\delta+2(B^2+3\Gamma)\delta^2+O(\delta^3)$.
+
+\emph{Summary.} Adding up,
+\[
+\Ss_q(n)=2B_q(n)-4\delta^2(\alpha-\Gamma)+\mathcal L\Big(1-2B\delta+2(B^2+3\Gamma)\delta^2\Big)+O(\delta^3) .
+\]
+The constant term is $1+2=3$. The coefficient of $\delta$ is $-n+2\lambda-4B=-4n$. The coefficient of $\delta^2$ is
+\[
+\frac{n^2}2+8\alpha-\hf-4\alpha+4\Gamma+2\Big(\frac{\lambda^2}2-\alpha-\frac38-2B\lambda+2B^2+6\Gamma\Big)=\frac{11n^2}4-\frac54+2\alpha+16\Gamma ,
+\]
+because $\lambda^2-4B\lambda+4B^2=(\lambda-2B)^2=\frac{9n^2}4$. All terms with $B$ have cancelled. At $R=R_0$, \eqref{alpha0} gives \eqref{q32}. \qed
+
+\subsection{Proof of \texorpdfstring{\eqref{q31}}{the first formula}}
+We first transform $S_q(n)$. For every $x\ge1$,
+\begin{equation}\label{Stil}
+S_q(x)=\frac{(q^{1-2x};q^2)_{x-1}\,q^{(1-2x)(x-1)}}{(q^{2-4x};q^2)_{x-1}}\sum_{k=0}^{x-1}\frac{(q^{2-2x},q^{1-2x},q^{1+2x};q^2)_k}{(q^2;q^2)_k^2\,(q^3;q^2)_k}\,q^{(1+2x)k} .
+\end{equation}
+This is one of the standard transformations of terminating ${}_3\phi_2$ series \cite[(III.9)--(III.13)]{GR}, with base $q^2$. It is the $q$-analogue of the step from \eqref{S1} back to \eqref{U}, and it follows in the same way as \eqref{trans} from two applications of the $q$-Chu--Vandermonde formula. Let $x=n$, and let $\Theta$ be the term $k=\nu$ of the right side, including the factor in front.
+
+\emph{The terms above $\nu$.} Let $k=\nu+l$ with $1\le l\le\nu$. With $q^{2k+2}=y^2R^{j-\nu}$ for $k=\nu+j$, the quotient of this term and $\Theta$ is
+\[
+\prod_{j=0}^{l-1}\frac{(1-R^{j-\nu})(1-y^{-1}R^j)(1-y^3R^j)}{(1-y^2R^{j-\nu})^2(1-yR^{j+1})}\,y^3R^{-\nu} .
+\]
+The factor with $j=0$ contains $(1-y^{-1})(1-y^3)\equiv-3\delta^2$. The rest at $y=1$ is the $l$th term of $\bar V_\nu$ in \eqref{bars}. So these terms contribute $-3\delta^2\bar V_\nu=-3\delta^2(\alpha-\bar\Gamma)$.
+
+\emph{The terms below $\nu$.} Let $k=\nu-l$ with $1\le l\le\nu$. Inverting the quotients of consecutive terms produces a factor $R^{\nu l}$, which we write as $y^{2l}R^{-(\nu+1)l}$. The quotient of the term and $\Theta$ becomes
+\begin{multline*}
+(1-y)\,y^{-l}R^{-(\nu+1)l}\prod_{t=\nu+1-l}^\nu\frac{(1-R^t)^2}{1-y^{-2}R^t}\\
+\times\prod_{s=1}^{l-1}(1-yR^{-s})\prod_{s=1}^l\frac1{(1-y^{-1}R^{-s})(1-y^3R^{-s})} .
+\end{multline*}
+Apart from the factor $1-y=-\delta-\frac12\delta^2+O(\delta^3)$, the value at $y=1$ is $R^{-\nu l}v_l=-\bar v_l$ by \eqref{bars}. The logarithmic derivative at $y=1$ is
+\[
+-l-2\sum_{t=\nu+1-l}^\nu b_t-\sum_{s\le l}p_s-p_l=\bar P_l+\bar p_l-1+2\bar B-2\bar B_{\nu-l} ,
+\]
+where we used $b_t=-\bar p_t=-1-\bar b_t$, $p_s=-\bar b_s$ and $\bar P_l=l+\bar B_l$. By Lemma \ref{lem:qD} with $R^{-1}$ in place of $R$, the sum of these expressions with the weights $\bar v_l$ is
+\[
+\alpha+\hf(\bar B^2+\bar B+\alpha)-\bar B+2\bar B^2-2(\bar B^2+\alpha-\bar\Gamma)=\hf\bar B^2-\hf\bar B-\hf\alpha+2\bar\Gamma .
+\]
+So the terms below $\nu$ contribute $\big(\delta+\frac12\delta^2\big)\bar B+\delta^2\big(\frac12\bar B^2-\frac12\bar B-\frac12\alpha+2\bar\Gamma\big)=\delta\bar B+\delta^2\big(\frac12\bar B^2-\frac12\alpha+2\bar\Gamma\big)$.
+
+\emph{The term $\Theta$.} Expressing all factors through $y$ and $R$, we find
+\[
+\Theta=R^{-\nu}q^{3\nu-2n\nu}\prod_{u=1}^\nu\frac{(1-y^{-1}R^{-u})^2(1-y^{-1}R^u)(1-y^{-2}R^u)(1-y^3R^{-u})}{(1-y^{-4}R^u)(1-y^{-2}R^{-u})(1-R^u)^2(1-yR^{-u})} .
+\]
+At $y=1$ the product is $\prod_u\frac{1-R^{-u}}{1-R^u}=(-1)^\nu R^{-\nu(\nu+1)/2}$. By \eqref{logy} its logarithm changes by
+\[
+\delta\sum_{u=1}^\nu(2p_u-b_u)+\frac52\alpha\delta^2+O(\delta^3)=\delta(\nu-\bar B)+\frac52\alpha\delta^2+O(\delta^3) ,
+\]
+since $2p_u-b_u=1+p_u$ and $\sum_up_u=-\bar B$. The powers of $q$ in front combine to $q^{-2\nu+3\nu-2n\nu-\nu(\nu+1)}=q^{-\nu^2-2n\nu}$. Together with $e^{\nu\delta}=q^{n\nu}$ this is $q^{-\nu^2-n\nu}=q^{\frac{n^2-1}4-n(n-1)}$, because $n=2\nu+1$.
+
+\emph{Summary.} The factor that multiplies $(-1)^\nu q^{\frac{n^2-1}4-n(n-1)}$ is
+\[
+\exp\Big(-\delta\bar B+\frac52\alpha\delta^2\Big)\Big(1+\delta\bar B+\delta^2\big(\hf\bar B^2-\tfrac72\alpha+5\bar\Gamma\big)\Big)+O(\delta^3)=1+\delta^2(5\bar\Gamma-\alpha)+O(\delta^3) .
+\]
+Again all terms with $\bar B$ cancel. With \eqref{alpha0} this proves \eqref{q31}. \qed
+
+\subsection{Proof of Theorem \ref{thm:step}}
+Let $n=p^r$, let $\xi$ be a primitive $n$th root of unity, and let $Q=\xi e^\eta$. With $q=Q^4$ we have $\zeta=\xi^4$ and $\varepsilon=4\eta$. Put $\Gamma_\nu^+(R)=\frac12\big(\Gamma_\nu(R)+\Gamma_\nu(R^{-1})\big)$.
+
+\emph{Step 1: expansion of the averages.} For $n\ge3$ odd, and for $n=1$ with $\Gamma_0=0$, Theorem \ref{thm:q3} and \eqref{A} give
+\begin{equation}\label{A2}
+\begin{aligned}
+A_Q(n)&=(-1)^\nu\Big(1+16n^2\eta^2\big(5\,\Gamma^+_\nu(\xi^8)+\gamma_n\big)\Big)+O(\eta^3),\\
+\As_Q(n)&=3+16n^2\eta^2\big(16\,\Gamma^+_\nu(\xi^8)+\gamma^*_n\big)+O(\eta^3),
+\end{aligned}
+\end{equation}
+where $\gamma_n$ and $\gamma_n^*$ are rational numbers whose denominators are composed of $2$ and $3$. Indeed, the monomial factors in $\hat S_Q(n)$ combine to $Q^{-3n^2}=e^{-3n^2\eta}$ by the computation before \eqref{q1hat}. Its even part contributes $\frac92n^4\eta^2$. The terms of first order disappear in the average. For $n=1$ we have $A_Q(1)=\frac12(Q^3+Q^{-3})$ and $\Ss_q(1)=\frac{2(1+2q)}{q(1+q^2)}$. So \eqref{A2} holds with suitable constants $\gamma_1$ and $\gamma_1^*$ whose denominators are powers of $2$.
+
+\emph{Step 2: the quotient $G$.} Let $F$ and $F^*$ be as in \eqref{F} with $m=1$. Apply \eqref{A2} to $A_Q(p^r)$, and to $A_{Q^p}(p^{r-1})$ with $\xi^p$ and $p\eta$ in place of $\xi$ and $\eta$. In the second case $(p^{r-1})^2(p\eta)^2=n^2\eta^2$. With $\nu=(p^r-1)/2$ and $\nu'=(p^{r-1}-1)/2$, this gives
+\begin{equation}\label{F2}
+F^*(Q)=16n^2\eta^2\Big(16\,\Delta+\gamma_{p^r}^*-\gamma^*_{p^{r-1}}\Big)+O(\eta^3),\qquad\Delta=\Gamma_\nu^+(\xi^8)-\Gamma_{\nu'}^+(\xi^{8p}) ,
+\end{equation}
+and $F(Q)=\chi^r\cdot16n^2\eta^2\big(5\Delta+\gamma_{p^r}-\gamma_{p^{r-1}}\big)+O(\eta^3)$. On the other hand $\prod_{j=1}^r\Phi_{p^j}(Q)=\frac{Q^n-1}{Q-1}$, so
+\[
+\Psi(Q)=\Big(\frac{Q^n-1}{Q-1}\Big)^2=\frac{n^2\eta^2}{(\xi-1)^2}+O(\eta^3) .
+\]
+Hence $G^*=F^*/\Psi$ and $G=F/\Psi$ are regular at $\xi$, and
+\begin{equation}\label{Gxi}
+G^*(\xi)=16(\xi-1)^2\big(16\Delta+\gamma_{p^r}^*-\gamma_{p^{r-1}}^*\big),\qquad G(\xi)=16\chi^r(\xi-1)^2\big(5\Delta+\gamma_{p^r}-\gamma_{p^{r-1}}\big) .
+\end{equation}
+By Section \ref{sec:deduce}, $G^*(Q)=f_1^*(Q)/\big(2Q^cD^*(Q)\big)$ with $f_1^*\in\Z[Q]$ and $D^*(1)$ prime to $p$. Let $\mathfrak p$ be the prime ideal generated by $1-\xi$ in $\Z_p[\xi]$. Then $D^*(\xi)\equiv D^*(1)$ is a unit modulo $\mathfrak p$, and $G^*(\xi)\equiv G^*(1)\pmod{\mathfrak p}$. Since $G^*(1)=p^{-2r}\big(\Ss(p^r)-\Ss(p^{r-1})\big)$ is a $p$-integral rational number, it is determined modulo $p$ by its residue modulo $\mathfrak p$. The same holds for $G(1)=p^{-2r}\big(S(p^r)-\chi S(p^{r-1})\big)$.
+
+\emph{Step 3: reduction modulo $\mathfrak p$.} As $p>3$, the numbers $\gamma$ and $\gamma^*$ are $p$-integral, and after multiplication by $(\xi-1)^2$ they vanish modulo $\mathfrak p$. It remains to compute $(\xi-1)^2\Delta$. Write $\varpi=1-\xi$ and $R=\xi^8$.
+
+Consider first the terms of $\Gamma_\nu^+(R)$ with $p\nmid j$. Since $\frac{1-\xi^{8j}}{1-\xi}\equiv8j\pmod{\mathfrak p}$, we have $(\xi-1)^2a_j(R)\equiv\frac1{64j^2}$. All powers of $R$ are congruent to $1$. So these terms contribute
+\begin{equation}\label{main}
+\frac1{32}\sum_{\substack{1\le j\le\nu\\p\nmid j}}\frac{(-1)^{j-1}}{j^2} .
+\end{equation}
+
+Now consider the terms with $j=pi$, where $1\le i\le\nu'$. We compare them with the $i$th term of $\Gamma_{\nu'}^+(R^p)$. The signs agree because $p$ is odd, and $a_{pi}(R)=a_i(R^p)$. The exponents of $R$ are
+\[
+e=\frac{pi(pi\pm1)}2\quad\text{and}\quad e'=\frac{pi(i\pm1)}2,\qquad e-e'=\frac{p(p-1)}2i^2 .
+\]
+In the average over $R^{\pm1}$ the difference of the two terms is $\pm\frac12a_i(R^p)$ times
+\[
+R^e+R^{-e}-R^{e'}-R^{-e'}=(R^e-R^{e'})(1-R^{-e-e'}) .
+\]
+Let $i=p^si_0$ with $p\nmid i_0$. The number $1-R^{pi}$ has $\varpi$-adic valuation $p^{s+1}$, so $a_i(R^p)$ has valuation $-2p^{s+1}$. Both $e-e'$ and $e+e'$ are divisible by $p^{s+1}$, so each of the two factors above has valuation at least $p^{s+1}$, or is zero. The difference of the terms is therefore integral, and after multiplication by $(\xi-1)^2$ it vanishes modulo $\mathfrak p$. This is the point where the symmetrisation is essential, since $R^e-R^{e'}$ alone would not be small enough. Thus $(\xi-1)^2\Delta$ is congruent to \eqref{main}.
+
+\emph{Step 4: the Euler number.} We claim that
+\begin{equation}\label{altE}
+\sum_{\substack{1\le j\le\nu\\p\nmid j}}\frac{(-1)^j}{j^2}\equiv2\chi^rE_{p-3}\pmod p .
+\end{equation}
+The left side is $\frac12\sum_{i\le n/4}i^{-2}-\sum_{j\le n/2}j^{-2}$, where multiples of $p$ are omitted. Over a complete period of residues modulo $p$ these sums vanish. The last incomplete period of the second sum has length $h$ and gives $H_h^{(2)}\equiv0$. In the first sum it has the length $t\in\{0,\dots,p-1\}$ with $t\equiv\lfloor n/4\rfloor$. As in the proof of Lemma \ref{lem:euler}, $H_t^{(2)}\equiv B_{p-2}(t+1)/(p-2)$. Here $t+1\equiv\frac34$ if $n\equiv1\pmod4$, and $t+1\equiv\frac14$ if $n\equiv3\pmod 4$. So $H_t^{(2)}\equiv4\chi^rE_{p-3}$, which proves \eqref{altE}.
+
+\emph{Conclusion.} By Steps 3 and 4, $(\xi-1)^2\Delta\equiv-\frac1{16}\chi^rE_{p-3}\pmod{\mathfrak p}$. By \eqref{Gxi}, $G^*(1)\equiv-16\chi^rE_{p-3}$ and $G(1)\equiv-5E_{p-3}\pmod p$. These are \eqref{st2} and \eqref{st1}. Finally, put $\theta_r=\chi^rp^{2r}E_{p-3}$. Since $\Ss(p^{r-1})\equiv3$ and $\chi^{r-1}S(p^{r-1})\equiv1\pmod p$, dividing \eqref{st2} by \eqref{st1} changes the quotient by $-16\theta_r+3\cdot5\theta_r=-\theta_r$. This is \eqref{st3}. \qed
+
+\begin{remark}\label{rem:eulerfactor}
+Let $\ell_p$ be the $p$-adic limit of the Euler numbers $E_{p^s(p-1)-2}$ as $s\to\infty$. The leading terms of all steps in \eqref{st3} suggest the series
+\[
+-\sum_{r\ge1}\chi^rp^{2r}\,\ell_p=-\frac{\chi p^2}{1-\chi p^2}\,\ell_p=\frac{\ell_p}{1-\chi p^{-2}} .
+\]
+This is $\ell_p$ with the Euler factor at $p$ restored. By Coleman's work \cite{Coleman}, it is this completed value, and not $\ell_p$, that is given by $p$-adic dilogarithms at fourth roots of unity. This supports the expectation that $L_p$ has an expansion $3+\sum_{w\ge2}z_w$, in which $z_w$ is a combination, with rational coefficients independent of $p$, of $p$-adic multiple polylogarithms of weight $w$ at fourth roots of unity.
+\end{remark}
+
+\section{Numerical data and open problems}\label{sec:num}
 
 \subsection{The limits \texorpdfstring{$L_p$}{L\_p}}
 By \eqref{D3}, the term $\chi^rp^r\pi_{p^r-1}$ agrees with $L_p$ modulo $p^{2r+2}$. Table \ref{tab:L} lists the first $p$-adic digits. The digits $3,0$ at the beginning, for $p>3$, and the third digit reflect the congruence $L_p\equiv3-\chi p^2E_{p-3}\pmod{p^3}$.
@@ -1372,7 +1615,23 @@ $11$&$3,0,10,0,0,2,3,8,\dots$&$23$&$3,0,22,7,9,14,\dots$\\
 \begin{problem}
 Identify the $p$-adic number $L_p$.
 \end{problem}
-By Theorem \ref{thm:p4}, the answer involves more than $p$-adic $L$-values. One may hope for a convergent series in $p$-adic multiple polylogarithms at fourth roots of unity; see Remark \ref{rem:R}.
+By Theorem \ref{thm:p4}, the answer should involve more than $p$-adic $L$-values. See also Remark \ref{rem:eulerfactor}. We add two observations.
+
+\emph{A $p$-adic reading of the integral.} The integral in Theorem \ref{thm:int} has an exact $p$-adic counterpart. Coleman integration \cite{Coleman} assigns a $p$-adic number to the integral of a rational differential form between two points, and it obeys the usual formal rules.
+
+\begin{proposition}\label{prop:coleman}
+Let $p$ be an odd prime and let $\omega_m=(-1)^m2^{m+1}\frac{w^{2m+2}(1-w^2)^{2m+1}}{(1+w^2)^{2m+2}}\,dw$ be the differential form in \eqref{I}. Then
+\[
+\int_0^1\omega_m=-N_m\qquad\text{as a $p$-adic Coleman integral.}
+\]
+\end{proposition}
+\begin{proof}
+The form $\omega_m$ has poles only at $w=\pm i$ and at infinity. It is of the type $\varphi(w)\,dw$ with $\varphi$ even. So the residue at infinity is zero, and the residues at $\pm i$ are opposite. Hence $\omega_m=dR+\frac{4u\,dw}{1+w^2}$ with a rational function $R\in\Q(w)$ and $u\in\Q$. Integrating over the real interval $[0,1]$ gives $R(1)-R(0)+u\pi=U_m\pi-N_m$. Since $\pi$ is irrational, $u=U_m$ and $R(1)-R(0)=-N_m$. The Coleman integral of $dR$ is also $R(1)-R(0)$. The Coleman integral of $\frac{4\,dw}{1+w^2}$ from $0$ to $1$ is $\frac2i\log_p\frac{1+i}{1-i}=\frac2i\log_p(i)=0$, because $i$ is a root of unity.
+\end{proof}
+
+In other words, formula \eqref{I} remains true $p$-adically if $\pi$ is replaced by $0$. Moreover $\operatorname{Res}_{w=i}\omega_m=\frac{4U_m}{2i}=-2iU_m$. Thus $\pi_m$ is, up to the factor $2i$, the quotient of a Coleman integral and a residue of the same form $\omega_m$, and $L_p$ is the limit of these quotients along $m=p^r-1$, multiplied by $\chi^rp^r$.
+
+\emph{No simple closed form.} For $p=3,5,7$ we computed $L_p$ to $28$, $20$ and $16$ $p$-adic digits. Lattice reduction finds no polynomial relation of degree at most $3$ for $L_p$, and no linear relation between $L_p$, $1$, $\ell_p$ (see Remark \ref{rem:eulerfactor}) and $\zeta_p(3)$, with coefficients noticeably smaller than those expected for random numbers.
 
 \begin{problem}
 Prove that $\sum_{k\le h}(-1)^kH_k/k^2\equiv\frac98B_{p-3}+\frac13\sum_{k\le p/4}H_k/k^2\pmod p$ for every prime $p>3$.
@@ -1380,7 +1639,7 @@ Prove that $\sum_{k\le h}(-1)^kH_k/k^2\equiv\frac98B_{p-3}+\frac13\sum_{k\le p/4
 
 \subsection{Further questions}
 \begin{problem}
-Find the next term in \eqref{D1}. Is there a formula modulo $p^{2r+1}$ for general $m$ and $r$, which for $m=r=1$ reduces to \eqref{T1}?
+Theorem \ref{thm:step} gives the next term in \eqref{D1} for $m=1$. Is there a similar formula modulo $p^{2r+1}$ for general $m$?
 \end{problem}
 For $r=1$, numerical experiments suggest that
 \[
@@ -1407,6 +1666,7 @@ Find a conceptual reason for the two cancellations of $G$ in Section \ref{sec:qp
 \bibitem{CS} M.~Chamberland and A.~Straub, \emph{Ap\'ery limits: experiments and proofs}, Amer. Math. Monthly \textbf{128} (2021), 811--824.
 \bibitem{CCC} S.~Chowla, J.~Cowles and M.~Cowles, \emph{Congruence properties of Ap\'ery numbers}, J. Number Theory \textbf{12} (1980), 188--190.
 \bibitem{Clark} W.~E.~Clark, \emph{$q$-analogue of a binomial coefficient congruence}, Internat. J. Math. Math. Sci. \textbf{18} (1995), 197--200.
+\bibitem{Coleman} R.~F.~Coleman, \emph{Dilogarithms, regulators and $p$-adic $L$-functions}, Invent. Math. \textbf{69} (1982), 171--208.
 \bibitem{Dalzell} D.~P.~Dalzell, \emph{On $22/7$}, J. London Math. Soc. \textbf{19} (1944), 133--134.
 \bibitem{Dilcher} K.~Dilcher, \emph{Some $q$-series identities related to divisor functions}, Discrete Math. \textbf{145} (1995), 83--93.
 \bibitem{DBZ} R.~Dougherty-Bliss and D.~Zeilberger, \emph{Automatic conjecturing and proving of exact values of some infinite families of infinite continued fractions}, Ramanujan J. \textbf{61} (2023), 31--47.

@@ -3,7 +3,6 @@
 
 - [Paper (PDF)](paper/pi_dwork_supercongruences.pdf)
 - [LaTeX source](paper/pi_dwork_supercongruences.tex)
-- [Verification script](verify.py)
 
 ## The continued fraction
 
@@ -26,14 +25,9 @@ Write χ = (−1)^((p−1)/2), and let E_k be the Euler numbers.
    - U_{mp^r−1} ≡ χ·8^(m(p^r−p^(r−1)))·U_{mp^(r−1)−1} (mod p^(2r))
    - As a consequence of this and a companion result for N_m, χ^r·p^r·π_{p^r−1} converges p-adically as r → ∞.
 5. **The limit modulo p⁴, for every prime p > 3.** Write L_p for the limit, B = B_{p−3}, and θ = χp²E_{p(p−1)−2} + p³(R_p − 19B/24), where R_p = Σ_{k≤(p−1)/2} (−1)^k H_k/k². Then L_p ≡ 3 − θ − p³B (mod p⁴).
+6. **The step law, for every prime p > 3 and r ≥ 1.** χ^r·p^r·π_{p^r−1} ≡ χ^(r−1)·p^(r−1)·π_{p^(r−1)−1} − χ^r·p^(2r)·E_{p−3} (mod p^(2r+1)).
 
 The Dwork-type congruences are proved through q-analogues modulo Φ_n(q)², valid for every odd n.
-
-## Running the checks
-
-    python3 verify.py
-
-This needs Python 3.8 or later and no other packages. It tests the closed forms and all the congruences above in exact arithmetic, over finite ranges. The proofs are in the paper.
 
 ## Building the paper
 

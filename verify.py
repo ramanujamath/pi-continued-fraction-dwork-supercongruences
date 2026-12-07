@@ -163,6 +163,27 @@ def check_dwork():
     return True
 
 
+def check_step_law():
+    """Theorem 11.1 for 5 <= p < 200 and p^r <= MAX."""
+    E = [1]
+    for i in range(1, 100):
+        E.append(-sum(comb(2 * i, 2 * j) * E[j] for j in range(i)))
+    for p in filter(is_prime, range(5, 200)):
+        c, r = chi(p), 1
+        while p**r <= MAX:
+            x, y = p**r, p ** (r - 1)
+            t = c**r * p ** (2 * r) * E[(p - 3) // 2]
+            diffs = (
+                c**r * S(x) - c ** (r - 1) * S(y) + 5 * t,
+                S_star(x) - S_star(y) + 16 * t,
+                c**r * S_star(x) / S(x) - c ** (r - 1) * S_star(y) / S(y) + t,
+            )
+            if min(vp(d, p) for d in diffs) < 2 * r + 1:
+                return False
+            r += 1
+    return True
+
+
 # --- q-congruences modulo Phi_n(q)^2 -------------------------------------
 # Work in F_l[[eps]] with q = z + eps and z of exact order n in F_l.
 # A series is (v, c): eps^v * (c[0] + c[1] eps + ...).
@@ -267,6 +288,7 @@ if __name__ == "__main__":
         ("congruences mod p^3, Theorem 1.3 and Corollary 1.4 (p < 200)", check_mod_p3),
         ("congruences mod p^4, Theorem 10.1 (p < 200)", check_mod_p4),
         ("Dwork-type congruences, Theorem 1.6 and Corollary 1.7", check_dwork),
+        ("step law, Theorem 11.1 (p < 200)", check_step_law),
         ("q-congruences mod Phi_n(q)^2, Theorem 7.2", check_q_congruences),
     ):
         result = test()
