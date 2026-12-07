@@ -109,6 +109,33 @@ def check_mod_p3():
     return True
 
 
+def check_mod_p4():
+    """Theorem 10.1 for 5 <= p < 200."""
+    for p in filter(is_prime, range(5, 200)):
+        q, h = p**4, p // 2
+
+        def r(a, b=1):
+            return a * pow(b, -1, q) % q
+
+        def red(x):
+            return r(x.numerator, x.denominator)
+
+        t = sum(r(1, k * k) for k in range(1, p // 4 + 1))
+        # H_{p-1} = -p^2 B_{p-3}/3 (mod p^3)
+        b = -3 * (sum(pow(k, -1, p**3) for k in range(1, p)) % p**3 // p**2)
+        hk = rr = 0
+        for k in range(1, h + 1):
+            hk += r(1, k)
+            rr += (-1) ** k * hk * r(1, k * k)
+        u = red(chi(p) * U[p - 1] / F(8) ** (p - 1))
+        n = red(p * N[p - 1] / F(8) ** (p - 1))
+        if (u - 1 + r(5, 4) * p**2 * t - p**3 * (r(81, 8) * b - 5 * rr)) % q:
+            return False
+        if (n - 3 + 4 * p**2 * t - p**3 * (r(94, 3) * b - 16 * rr)) % q:
+            return False
+    return True
+
+
 def S(x):
     return U[x - 1] / F(8) ** (x - 1)
 
@@ -238,6 +265,7 @@ if __name__ == "__main__":
         ("recurrence agrees with the continued fraction (m < 80)", check_continued_fraction),
         ("closed forms, Theorem 1.1 (m < 80)", check_closed_forms),
         ("congruences mod p^3, Theorem 1.3 and Corollary 1.4 (p < 200)", check_mod_p3),
+        ("congruences mod p^4, Theorem 10.1 (p < 200)", check_mod_p4),
         ("Dwork-type congruences, Theorem 1.6 and Corollary 1.7", check_dwork),
         ("q-congruences mod Phi_n(q)^2, Theorem 7.2", check_q_congruences),
     ):

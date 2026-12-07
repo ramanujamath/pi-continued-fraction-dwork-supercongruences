@@ -47,7 +47,7 @@ where $E_k$ are the Euler numbers. Our main result is a family of Dwork-type sup
 \[
 U_{mp^r-1}\equiv(-1)^{\frac{p-1}2}\,8^{m(p^r-p^{r-1})}\,U_{mp^{r-1}-1}\pmod{p^{2r}} .
 \]
-A companion result for $N_m$ shows that $(-1)^{r(p-1)/2}p^r\pi_{p^r-1}$ converges $p$-adically as $r\to\infty$. The proofs go through $q$-analogues modulo $\Phi_n(q)^2$, valid for every odd $n$, where $\Phi_n$ is the $n$th cyclotomic polynomial. An averaging over $q\leftrightarrow q^{-1}$ turns these into congruences modulo $p^{2r}$.
+A companion result for $N_m$ shows that $(-1)^{r(p-1)/2}p^r\pi_{p^r-1}$ converges $p$-adically as $r\to\infty$. We determine the limit modulo $p^4$, where an alternating double harmonic sum appears. The proofs go through $q$-analogues modulo $\Phi_n(q)^2$, valid for every odd $n$, where $\Phi_n$ is the $n$th cyclotomic polynomial. An averaging over $q\leftrightarrow q^{-1}$ turns these into congruences modulo $p^{2r}$.
 \end{abstract}
 \maketitle
 \setcounter{tocdepth}{1}
@@ -178,6 +178,8 @@ L_p=\lim_{r\to\infty}\chi^r\,p^r\,\pi_{p^r-1}
 exists in the ring $\Z_p$ of $p$-adic integers. If $p>3$, then $L_p\equiv3-\chi p^2E_{p-3}\pmod{p^3}$.
 \end{corollary}
 
+In Section \ref{sec:p4} we determine $L_p$ modulo $p^4$ (Theorem \ref{thm:p4}). Besides Euler and Bernoulli numbers, the result involves the double sum $\sum_{k\le(p-1)/2}(-1)^kH_k/k^2$, where $H_k=1+\frac12+\dots+\frac1k$.
+
 Congruences between rational numbers are understood $p$-adically; see Section \ref{sec:conv}.
 
 \subsection{Context}
@@ -209,7 +211,7 @@ with $q^{n^2}$ on the right and not $q^n$. For the step from $r-1$ to $r$ one ne
 \emph{Denominators.} To set $q=1$ in a congruence modulo a product of cyclotomic polynomials, one must know that the denominators do not interfere. For $S_q$ they contain only $\Phi_d(q)$ with $d$ even, which give powers of $2$. For the $q$-analogue of $N_m$ they also contain $\Phi_d(q)$ with $d$ odd. This is the reason for the condition $m<p/2$ in Theorem \ref{thm:dwork}(b). Section \ref{sec:deduce} treats this in detail, and Remark \ref{rem:sharp} shows that the condition cannot simply be dropped.
 
 \subsection{Organisation}
-Section \ref{sec:conv} fixes conventions and contains a list of symbols. Sections \ref{sec:closed} and \ref{sec:int} prove Theorems \ref{thm:closed} and \ref{thm:int}. Section \ref{sec:aux} collects auxiliary sums, and Section \ref{sec:p3} proves Theorem \ref{thm:p3}. Section \ref{sec:q} states the $q$-congruences (Theorem \ref{thm:q}), Section \ref{sec:deduce} deduces Theorem \ref{thm:dwork} from them, and Section \ref{sec:qproof} proves them. Section \ref{sec:num} contains numerical data and open problems. The argument is self-contained apart from standard textbook facts and the classical congruences of Wolstenholme, Morley and Lehmer.
+Section \ref{sec:conv} fixes conventions and contains a list of symbols. Sections \ref{sec:closed} and \ref{sec:int} prove Theorems \ref{thm:closed} and \ref{thm:int}. Section \ref{sec:aux} collects auxiliary sums, and Section \ref{sec:p3} proves Theorem \ref{thm:p3}. Section \ref{sec:q} states the $q$-congruences (Theorem \ref{thm:q}), Section \ref{sec:deduce} deduces Theorem \ref{thm:dwork} from them, and Section \ref{sec:qproof} proves them. Section \ref{sec:p4} refines the computation of $L_p$. Section \ref{sec:num} contains numerical data and open problems. The argument is self-contained apart from standard textbook facts and the classical congruences of Wolstenholme, Morley and Lehmer, together with their refinements by one power of $p$ in Section \ref{sec:p4}.
 
 \section{Conventions and symbols}\label{sec:conv}
 
@@ -258,6 +260,7 @@ $n$, $\nu$&an odd positive integer, and $\nu=(n-1)/2$ (Sections \ref{sec:q}--\re
 $\zeta$, $\varepsilon$&a primitive $n$th root of unity, and the local parameter in $q=\zeta e^\varepsilon$\\
 $g(s)$, $G_b$, $K_b$, $G$&logarithmic derivatives at $\zeta$ and their sums, \eqref{gdef}, \eqref{GK}\\
 $L_p$&the $p$-adic limit \eqref{Lp}\\
+$\mathcal B,\mathcal T,\mathcal R$&$B_{p-3}$, $H^{(2)}_{\lfloor p/4\rfloor}$ and an alternating double sum, \eqref{TR}\\
 \end{longtable}}
 
 \section{Closed forms: proof of Theorem \ref{thm:closed}}\label{sec:closed}
@@ -1093,12 +1096,255 @@ So the product of $\Ts_{q^n}(m,a)$ and the additional factors is $-2(a+1)n\varep
 
 \emph{Conclusion.} Sum \eqref{b0} over $0\le a\le m$ and \eqref{bbig} over $0\le a<m$. With $a+1$ renamed as $a$, the contributions \eqref{bbig} are $2an\varepsilon G\,\Ts_1(m,a)$ for $1\le a\le m$. They cancel the last terms in \eqref{b0} exactly. This proves \eqref{q2red}, and with it \eqref{q2}. \qed
 
+\section{One step further: the limit modulo \texorpdfstring{$p^4$}{p\textasciicircum 4}}\label{sec:p4}
+
+\subsection{Statement}
+Corollary \ref{cor:limit} determines $L_p$ modulo $p^3$. We now find the next term. It explains why a simple closed form for $L_p$ should not be expected. Let $p>3$ be a prime, let $h$, $\chi$ and $\kappa$ be as in Section \ref{sec:aux}, let $\mathcal B=B_{p-3}$ be a Bernoulli number, and put
+\begin{equation}\label{TR}
+\mathcal T=H^{(2)}_{\lfloor p/4\rfloor},\qquad \mathcal R=\sum_{k=1}^{h}\frac{(-1)^kH_k}{k^2} .
+\end{equation}
+
+\begin{theorem}\label{thm:p4}
+For every prime $p>3$, modulo $p^4$,
+\begin{align}
+\chi\,\frac{U_{p-1}}{8^{p-1}}&\equiv1-\frac54p^2\mathcal T+p^3\Big(\frac{81}8\mathcal B-5\mathcal R\Big),\label{p4U}\\
+\frac{p\,N_{p-1}}{8^{p-1}}&\equiv3-4p^2\mathcal T+p^3\Big(\frac{94}3\mathcal B-16\mathcal R\Big),\label{p4N}\\
+L_p\equiv\chi\,p\,\pi_{p-1}&\equiv3-\frac14p^2\mathcal T+p^3\Big(\frac{23}{24}\mathcal B-\mathcal R\Big).\label{p4L}
+\end{align}
+\end{theorem}
+
+The number $\mathcal T$ is needed modulo $p^2$. It is essentially an Euler number.
+
+\begin{lemma}\label{lem:T}
+For every prime $p>3$ we have $\mathcal T\equiv4\chi E_{p(p-1)-2}+\frac{14}3p\,\mathcal B\pmod{p^2}$.
+\end{lemma}
+
+Inserting this in Theorem \ref{thm:p4} gives an equivalent form in which a single quantity governs all three congruences.
+
+\begin{corollary}\label{cor:theta}
+Let $p>3$ be a prime and $\theta=\chi p^2E_{p(p-1)-2}+p^3\big(\mathcal R-\frac{19}{24}\mathcal B\big)$. Then, modulo $p^4$,
+\[
+\chi\,\frac{U_{p-1}}{8^{p-1}}\equiv1-5\theta+\frac{p^3}3\mathcal B,\qquad
+\frac{p\,N_{p-1}}{8^{p-1}}\equiv3-16\theta,\qquad
+L_p\equiv3-\theta-p^3\mathcal B .
+\]
+\end{corollary}
+
+\begin{remark}\label{rem:R}
+As $s\to\infty$, the numbers $E_{p^s(p-1)-2}$ converge $p$-adically to a value that is closely related to a $p$-adic $L$-function of the character modulo $4$. The Bernoulli number $\mathcal B$ plays the role of $\zeta(3)$. The new ingredient is $\mathcal R$, an alternating \emph{double} harmonic sum over half a period. A lattice search over the primes $11\le p<330$ found no linear relation with small integer coefficients, even allowing a factor $\chi$, between the corresponding quarter-period sum $\mathcal W=\sum_{k\le p/4}H_k/k^2$ and the numbers $\mathcal B$, $\kappa^3$ and $\kappa\chi E_{p-3}$. Numerically $\mathcal R\equiv\frac98\mathcal B+\frac13\mathcal W\pmod p$. This suggests that $L_p$ is not a polynomial in $p$-adic logarithms and $L$-values, and that its natural home is the theory of $p$-adic multiple polylogarithms at fourth roots of unity.
+\end{remark}
+
+\begin{proof}[Proof of Lemma \ref{lem:T}]
+Let $e=p(p-1)-2$ and $M=\lfloor p/4\rfloor$. By Euler's theorem $\mathcal T\equiv\sum_{k\le M}k^e=\frac{B_{e+1}(M+1)}{e+1}\pmod{p^2}$, because $e+1$ is odd and $B_{e+1}=0$. We have $M+1=y+\frac p4$ with $y=\frac34$ if $p\equiv1\pmod4$ and $y=\frac14$ if $p\equiv3\pmod 4$. Expand
+\[
+\frac{B_{e+1}(y+\frac p4)}{e+1}=\frac{B_{e+1}(y)}{e+1}+\frac p4B_e(y)+\frac1{e+1}\sum_{j\ge2}\binom{e+1}jB_{e+1-j}(y)\Big(\frac p4\Big)^j .
+\]
+Bernoulli numbers have at most one factor $p$ in the denominator, so the terms with $j\ge3$ vanish modulo $p^2$. For $j=2$ the index $e-1$ is odd. The coefficients $\binom{e-1}iB_i\,y^{e-1-i}$ of $B_{e-1}(y)$ with $p-1\mid i$ can have a denominator $p$. However, for $i>0$ and $p-1\mid i$ the number $p\,B_i$ is congruent to $-1$ modulo $p$, and $\sum_{i>0,\,p-1\mid i}\binom{e-1}iy^{e-1-i}$ is congruent modulo $p$ to
+\[
+-\sum_{a=1}^{p-1}(a+y)^{e-1}-y^{e-1}=-\sum_{a=0}^{p-1}(a+y)^{e-1}\equiv0 ,
+\]
+since $p-1\nmid e-1$ and the numbers $a+y$ run through all residues. So $B_{e-1}(y)$ is $p$-integral, and the term with $j=2$ vanishes modulo $p^2$.
+
+For the first term we use $B_k(\frac14)=-kE_{k-1}/4^k=-B_k(\frac34)$ for odd $k$, and $4^{-(e+1)}=4\cdot4^{-p(p-1)}\equiv4\pmod{p^2}$. It is $4\chi E_e$. For even $k$ we have $B_k(\frac14)=B_k(\frac34)=-2^{-k}(1-2^{1-k})B_k$. As $e\equiv-2\pmod{p-1}$, this gives $B_e(y)\equiv28B_e\pmod p$. By Kummer's congruence $B_e/e\equiv B_{p-3}/(p-3)$, so $B_e\equiv\frac23\mathcal B$. The second term is therefore $\frac p4\cdot28\cdot\frac23\mathcal B=\frac{14}3p\mathcal B$.
+\end{proof}
+
+\subsection{Ingredients}
+We need the classical congruences of Section \ref{sec:aux} to one more order. For every prime $p>3$,
+\begin{align}
+&H_h\equiv-2\kappa+p\kappa^2-\tfrac23p^2\kappa^3-\tfrac7{12}p^2\mathcal B\pmod{p^3},&&H_h^{(2)}\equiv\tfrac73p\,\mathcal B\pmod{p^2},\label{i1}\\
+&H_{p-1}^{(2)}\equiv\tfrac23p\,\mathcal B\pmod{p^2},&&\binom{2p-1}{p-1}\equiv1-\tfrac23p^3\mathcal B\pmod{p^4},\label{i2}\\
+&\chi\binom{p-1}h\equiv4^{p-1}+\tfrac1{12}p^3\mathcal B\pmod{p^4}.\label{i3}
+\end{align}
+The last one is due to Carlitz \cite{Carlitz}. The others are classical; see Z.-H.~Sun \cite{ZHSun} and Pan \cite{Pan}. Put $H^{(3)}_N=\sum_{k\le N}k^{-3}$ and
+\[
+\bar H_N^{(2)}=\sum_{k=1}^N\frac{(-1)^k}{k^2},\qquad\bar H_N^{(3)}=\sum_{k=1}^N\frac{(-1)^k}{k^3},\qquad A_N=\sum_{k=1}^N\frac{H_k}{k^2},\qquad R_N=\sum_{k=1}^N\frac{(-1)^kH_k}{k^2} ,
+\]
+so that $\mathcal R=R_h$. By \eqref{X}, and since the increments of $X_N$ are $(1+2(-1)^N)/N^2$, we have $X_N=H^{(2)}_N+2\bar H^{(2)}_N$.
+
+\begin{lemma}\label{lem:w3}
+Modulo $p$, with $T=\mathcal T$,
+\begin{gather*}
+H^{(3)}_h\equiv-2\mathcal B,\qquad\bar H_h^{(3)}\equiv-\tfrac14\mathcal B,\qquad A_h\equiv-\tfrac12\mathcal B,\qquad\sum_{k=1}^h\frac{H_k^{(2)}}k\equiv-\tfrac32\mathcal B,\\
+\sum_{k=1}^h\frac{H_k^2}k\equiv-\tfrac83\kappa^3+\tfrac16\mathcal B,\qquad\sum_{k=1}^h\frac{X_k}k\equiv-2\mathcal B-2\kappa T-2\mathcal R .
+\end{gather*}
+\end{lemma}
+\begin{proof}
+As in the proof of Lemma \ref{lem:euler}, $H_M^{(3)}\equiv\big(B_{p-3}(M+1)-\mathcal B\big)/(p-3)$ for $M<p$. For $M=h$ the argument is $\frac12$ modulo $p$, and $B_{p-3}(\frac12)\equiv7\mathcal B$. For $M=\lfloor p/4\rfloor$ it is $\frac14$ or $\frac34$, and the value is $28\mathcal B$. So $H_h^{(3)}\equiv-2\mathcal B$ and $H^{(3)}_{\lfloor p/4\rfloor}\equiv-9\mathcal B$. Then $\bar H^{(3)}_h=\frac14H^{(3)}_{\lfloor p/4\rfloor}-H^{(3)}_h\equiv-\frac14\mathcal B$.
+
+Next, $\sum_{k=1}^{p-1}H_k/k^2\equiv\mathcal B$. To see this, write $H_k\equiv\sum_{a\le k}a^{p-2}$ as a polynomial in $k$ by the formula for power sums. After division by $k^2$ and summation over $k$, only the coefficient of $k^2$ survives. It is $\frac1{p-1}\binom{p-1}2B_{p-3}\equiv-\mathcal B$, and it is multiplied by $p-1\equiv-1$. Split the sum at $h$. With $k=p-j$ and $H_{p-j}\equiv H_{j-1}$ this gives $\mathcal B\equiv2A_h-H_h^{(3)}$, and hence $A_h\equiv-\frac12\mathcal B$. Interchanging the order of summation, $\sum_kH_k^{(2)}/k=H_hH_h^{(2)}+H_h^{(3)}-A_h\equiv-\frac32\mathcal B$. Summing $H_k^3-H_{k-1}^3=\frac{3H_k^2}k-\frac{3H_k}{k^2}+\frac1{k^3}$ gives the fifth congruence.
+
+Finally $\sum_kX_k/k=\sum_kH^{(2)}_k/k+2\sum_k\bar H_k^{(2)}/k$. Interchanging again, $\sum_k\bar H^{(2)}_k/k=H_h\bar H_h^{(2)}+\bar H^{(3)}_h-R_h$. Since $X_h\equiv T$ and $H_h^{(2)}\equiv0$, we have $\bar H_h^{(2)}\equiv\frac12T$. So this sum is $-\kappa T-\frac14\mathcal B-\mathcal R$, and the last claim follows.
+\end{proof}
+
+For a function $f$ on $\{1,\dots,N\}$ put
+\[
+D_N[f]=\sum_{l=1}^N\frac{(-1)^l}l\binom Nlf(l),\qquad \Delta_N[f]=\sum_{l=1}^N\frac{(-1)^l}{l^2\binom Nl}f(l) .
+\]
+Lemma \ref{lem:id} evaluates $D_N[1]$, $D_N[\frac1l]$, $D_N[H_l]$, $D_N[H_{N-l}]$ and $\Delta_N[1]=X_N$.
+
+\begin{lemma}\label{lem:DE}
+For every $N\ge1$, with sums over $1\le k\le N$ on the right,
+\begin{align*}
+D_N[l^{-2}]&=-\tfrac16\big(H_N^3+3H_NH_N^{(2)}+2H_N^{(3)}\big),&D_N[H_l/l]&=-\textstyle\sum H_k^{(2)}/k,\\
+D_N[H_l^{(2)}]&=-A_N,&D_N[H_l^2]&=A_N-2H_N^{(3)},\\
+D_N[H_{N-l}/l]&=-\tfrac32\textstyle\sum\frac{H_k^2}k-\tfrac12\sum\frac{H_k^{(2)}}k-\sum\frac{X_k}k-\bar H_N^{(3)},\hspace{-3em}&&\\
+D_N[H_lH_{N-l}]&=D_N[H^{(2)}_{N-l}]=-A_N-2R_N-\textstyle\sum\frac{H_k^{(2)}}k-H_N^{(3)}-\bar H_N^{(3)},\hspace{-3em}&&\\
+D_N[H_{N-l}^2]&=A_N+2R_N+H_N^{(3)}-\bar H^{(3)}_N-3\textstyle\sum\frac{H_k^2}k-2\sum\frac{X_k}k,\hspace{-3em}&&\\
+\Delta_N[l^{-1}]&=H_N^{(3)}+3\bar H_N^{(3)}-\textstyle\sum\frac{X_k}k,&\Delta_N[H_l]&=2R_N-\textstyle\sum\frac{X_k}k,\\
+\Delta_N[H_{N-l}]&=A_N+\textstyle\sum\frac{X_k}k-3H_N^{(3)}-3\bar H_N^{(3)} .&&
+\end{align*}
+\end{lemma}
+\begin{proof}
+In each case we compute the difference of the values at $N$ and $N-1$ and sum. Write $\langle f\rangle=\sum_{l=0}^N(-1)^l\binom Nlf(l)$.
+
+\emph{The sums $D_N[f]$ when $f$ depends only on $l$.} From $\binom Nl-\binom{N-1}l=\frac lN\binom Nl$ the difference is $\frac1N\sum_{l\ge1}(-1)^l\binom Nlf(l)$. For $f=l^{-2}$ and $f=H_l/l$ this is $-\frac1{2N}(H_N^2+H_N^{(2)})$ and $-\frac1NH_N^{(2)}$ by Lemma \ref{lem:id}. Moreover
+\[
+\langle H_l\rangle=-\frac1N,\qquad\langle H_l^{(2)}\rangle=-\frac{H_N}N,\qquad\langle H_l^2\rangle=\frac{H_N}N-\frac2{N^2} .
+\]
+The first was shown in the proof of Lemma \ref{lem:id}. The others follow from it by the inversion $g(N)=\langle f\rangle\Leftrightarrow f(N)=\langle g\rangle$, because $\langle H_l/l\rangle$ (with the term $l=0$ omitted) is $-H^{(2)}_N$ and $\langle1/l^2\rangle=-\frac12(H_N^2+H_N^{(2)})$. This gives the first four formulas.
+
+\emph{The sum $\langle H_lH_{N-l}\rangle$.} Using $H_l=\int_0^1\frac{1-(1-a)^l}a\,da$ and the same formula with $b$ for $H_{N-l}$,
+\[
+\langle H_lH_{N-l}\rangle=\int_0^1\!\!\int_0^1\frac{(a-b)^N-a^N-(-b)^N}{ab}\,da\,db=\sum_{j=1}^{N-1}\frac{(-1)^j\binom Nj}{j(N-j)}=-\frac{1+(-1)^N}N\Big(H_N+\frac1N\Big) .
+\]
+The last step uses $\frac1{j(N-j)}=\frac1N\big(\frac1j+\frac1{N-j}\big)$, the symmetry $j\mapsto N-j$, and \eqref{id1}. Call this number $q_N$.
+
+\emph{The sums $D_N[f]$ with $H_{N-l}$.} Now $f$ also changes with $N$. We use $H_{N-1-l}=H_{N-l}-\frac1{N-l}$ and $\frac1{N-l}\binom{N-1}l=\frac1N\binom Nl$. For the four functions $H_{N-l}/l$, $H_lH_{N-l}$, $H_{N-l}^{(2)}$ and $H_{N-l}^2$, the differences multiplied by $N$ are, in this order,
+\begin{gather*}
+-H_N^2-X_N-\tfrac12\big(H_N^2+H_N^{(2)}\big)-\frac{(-1)^N}{N^2},\qquad q_N-H_N^{(2)}-\frac{(-1)^NH_N}N,\\
+-\frac{(-1)^NH_N}N-H_N^{(2)}+q_N,\qquad(-1)^N\Big(\frac{H_N}N-\frac2{N^2}\Big)-3H_N^2-2X_N-q_N .
+\end{gather*}
+Dividing by $N$ and summing gives the next three lines of the lemma.
+
+\emph{The sums $\Delta_N[f]$.} Here $1/\binom{N-1}l=\frac N{N-l}/\binom Nl$ for $l<N$. As in the proof of \eqref{X}, put $Y_N=\sum_{0<l<N}\frac{(-1)^l}{l\binom Nl}$, so that $(1+(-1)^N)Y_N=-\frac{1+(-1)^N}N$. For $f=\frac1l$, partial fractions of $\frac1{l^2(N-l)}$ give the difference
+\[
+\frac{(-1)^N}{N^3}-\frac1N\Big(X_N-\frac{(-1)^N}{N^2}\Big)+\frac{1+(-1)^N}{N^3}=-\frac{X_N}N+\frac{1+3(-1)^N}{N^3} .
+\]
+For the other two cases let $z_N=\sum_{0<l<N}(-1)^l\big(\frac1l+\frac1{N-l}\big)H_l/\binom Nl$. We claim that
+\begin{equation}\label{zN}
+z_N=X_N-\frac{(-1)^NH_N}N .
+\end{equation}
+Since $l(N-l)\binom Nl=N(N-1)\binom{N-2}{l-1}$, we have $z_N=\frac1{N-1}\sum_{i=0}^{N-2}(-1)^{i+1}H_{i+1}/\binom{N-2}i$. Insert $\frac1{\binom{N-2}i}=\frac{N-1}N\Big(\frac1{\binom{N-1}i}+\frac1{\binom{N-1}{i+1}}\Big)$ and sum by parts. The result is
+\[
+z_N=\frac1N\Big(\sum_{i=0}^{N-2}\frac{(-1)^{i+1}}{(i+1)\binom{N-1}i}-(-1)^NH_{N-1}\Big),
+\]
+and $(i+1)\binom{N-1}i=\frac{(i+1)^2}N\binom N{i+1}$ turns the sum into $N\big(X_N-\frac{(-1)^N}{N^2}\big)$. This proves \eqref{zN} for $N\ge2$, and it is trivial for $N=1$. The differences for $f=H_l$ and $f=H_{N-l}$ are
+\begin{gather*}
+\frac{(-1)^NH_N}{N^2}-\frac{z_N}N=\frac{2(-1)^NH_N}{N^2}-\frac{X_N}N,\\
+-\frac{(-1)^Nz_N}N+\frac{1+(-1)^N}N\Big(X_N-\frac3{N^2}\Big)=\frac{H_N}{N^2}+\frac{X_N}N-\frac{3(1+(-1)^N)}{N^3} .
+\end{gather*}
+In the second line we used $H_{N-1-l}=H_{N-l}-\frac1{N-l}$ and expanded $\frac{N^2}{l^2(N-l)^2}=\big(\frac1l+\frac1{N-l}\big)^2$. Summation gives the last three formulas.
+\end{proof}
+
+For $N=h$, Lemmas \ref{lem:w3} and \ref{lem:DE} give the values in Table \ref{tab:DE}.
+
+\begin{table}[ht]
+\centering
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}ll@{\qquad}ll@{}}
+\toprule
+$f$&$D_h[f]$ modulo $p$&$f$&$D_h[f]$ or $\Delta_h[f]$ modulo $p$\\
+\midrule
+$l^{-2}$&$\frac43\kappa^3+\frac23\mathcal B$&$H_lH_{h-l}$, $H^{(2)}_{h-l}$&$D_h=\frac{17}4\mathcal B-2\mathcal R$\\
+$H_l/l$&$\frac32\mathcal B$&$H_{h-l}^2$&$D_h=8\kappa^3+4\kappa T+\frac54\mathcal B+6\mathcal R$\\
+$H_l^{(2)}$&$\frac12\mathcal B$&$l^{-1}$&$\Delta_h=2\kappa T-\frac34\mathcal B+2\mathcal R$\\
+$H_l^2$&$\frac72\mathcal B$&$H_l$&$\Delta_h=2\kappa T+2\mathcal B+4\mathcal R$\\
+$H_{h-l}/l$&$4\kappa^3+2\kappa T+\frac{11}4\mathcal B+2\mathcal R$&$H_{h-l}$&$\Delta_h=-2\kappa T+\frac{17}4\mathcal B-2\mathcal R$\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{The sums of weight three, with $T=\mathcal T$.}\label{tab:DE}
+\end{table}
+
+\subsection{Proof of \texorpdfstring{\eqref{p4N}}{the congruence for N}}
+By \eqref{Sdef} and \eqref{S2}, $pN_{p-1}/8^{p-1}=\Sigma/\binom{2p-1}{p-1}$, with $\Sigma$ as in \eqref{NSig}. We treat the parts of $\Sigma$ as in Section \ref{sec:p3}. The terms $k=0$ and $k=p$ give exactly $1+2\cdot4^{p-1}$.
+
+\emph{Terms $1\le k\le h$.} By \eqref{ppk} and $(\frac12-p)_k/(\frac12)_k\equiv1-2pO_k$, they give $-p^2\sum_{k\le h}\frac{1-2pO_k}{k^2c_k}$ modulo $p^4$. By \eqref{bin}, $\frac1{c_k}\equiv\frac{(-1)^k}{\binom hk}(1-pO_k)$. Since $O_k\equiv\kappa+\frac12H_{h-k}$, they contribute
+\[
+-p^2\Big(X_h-3p\big(\kappa T+\hf\Delta_h[H_{h-l}]\big)\Big)\equiv-p^2\mathcal T+p^3\Big(\frac{209}{24}\mathcal B-3\mathcal R\Big),
+\]
+where $X_h=\mathcal T-H_h^{(2)}\equiv\mathcal T-\frac73p\mathcal B\pmod{p^2}$.
+
+\emph{Terms $h<k<p$.} Put $k=h+1+i$ and then $i=h-l$ with $1\le l\le h$. Collecting the factors in \eqref{upper} exactly, the sum $M$ of these terms is
+\[
+M=\frac{2p}{c_h}\cdot\frac{(\frac12-p)_h}{(\frac12)_h}\sum_{i=0}^{h-1}\frac{(\frac12+\frac p2)_i(1-\frac p2)_i}{(1+\frac p2)_i^2}\cdot\frac1{i+\frac12+\frac p2}\prod_{j=1}^{k-1}\Big(1-\frac{p^2}{j^2}\Big) .
+\]
+We expand every factor modulo $p^3$, with $\chi(-1)^l\binom hl=(\frac12-\frac p2)_i/i!$ as the reference. Let $O^{(2)}_i=\sum_{j<i}(2j+1)^{-2}$. Then
+\begin{gather*}
+\frac{(\frac12+\frac p2)_i}{(\frac12-\frac p2)_i}\equiv1+2pO_i+2p^2O_i^2,\qquad
+\frac{i!\,(1-\frac p2)_i}{(1+\frac p2)_i^2}\equiv1-\frac{3p}2H_i+\frac{9p^2}8H_i^2+\frac{p^2}8H_i^{(2)},\\
+\frac1{i+\frac12+\frac p2}=\frac1{p-l}\equiv-\frac1l\Big(1+\frac pl+\frac{p^2}{l^2}\Big),\qquad
+\prod_{j=1}^{k-1}\Big(1-\frac{p^2}{j^2}\Big)\equiv1-4p^2O_i^{(2)},\\
+O_i\equiv O_h+\hf H_l+\frac p4H_l^{(2)}\pmod{p^2},\qquad O_i^{(2)}\equiv-\tfrac14H_l^{(2)}\pmod p,\qquad O_h\equiv\kappa-\frac p2\kappa^2\pmod{p^2} .
+\end{gather*}
+The product of the four expansions, without the factor $-\frac1l$, is $1+p\,\alpha_1+p^2\alpha_2$ with
+\begin{align*}
+\alpha_1&=\tfrac1l+H_l-\tfrac32H_{h-l}+2\kappa,\\
+\alpha_2&=\tfrac1{l^2}+\tfrac{H_l}l-\tfrac32\tfrac{H_{h-l}}l+\hf H_l^2-\tfrac32H_lH_{h-l}+\tfrac98H_{h-l}^2+\tfrac32H_l^{(2)}+\tfrac18H_{h-l}^{(2)}\\
+&\qquad+2\kappa\big(\tfrac1l+H_l-\tfrac32H_{h-l}\big)+\kappa^2 .
+\end{align*}
+By Lemma \ref{lem:id}, \eqref{i1} and Table \ref{tab:DE},
+\[
+D_h[1+p\alpha_1+p^2\alpha_2]\equiv2\kappa+p\Big(7\kappa^2+\frac32\mathcal T\Big)+p^2\Big(9\kappa^3+\frac92\kappa\mathcal T-\frac{165}{16}\mathcal B+\frac{13}2\mathcal R\Big)\pmod{p^3} .
+\]
+The factor in front of the sum is $\chi\cdot2p\,(1-3p\kappa+6p^2\kappa^2)$ modulo $p^4$, by \eqref{i3} and $(\frac12-p)_h/(\frac12)_h\equiv1-2pO_h+2p^2O_h^2$. Hence
+\[
+M\equiv-2p\,(1-3p\kappa+6p^2\kappa^2)\,D_h[\,\cdot\,]\equiv-4p\kappa-p^2(2\kappa^2+3\mathcal T)+p^3\Big(\frac{165}8\mathcal B-13\mathcal R\Big)\pmod{p^4} .
+\]
+All terms with $\kappa^3$ and $\kappa\mathcal T$ have cancelled.
+
+\emph{Conclusion.} Since $1+2\cdot4^{p-1}=3+4p\kappa+2p^2\kappa^2$, we get $\Sigma\equiv3-4p^2\mathcal T+p^3\big(\frac{88}3\mathcal B-16\mathcal R\big)$. Dividing by $\binom{2p-1}{p-1}\equiv1-\frac23p^3\mathcal B$ adds $2p^3\mathcal B$. This is \eqref{p4N}. \qed
+
+\subsection{Proof of \texorpdfstring{\eqref{p4U}}{the congruence for U}}
+We use \eqref{Up1} and the same three ranges. All contributions are multiplied by $\chi$, and the factor $2^{p-1}$ in front is kept apart.
+
+\emph{Terms $k<h$.} Put $k=h-l$. With $\chi(-1)^l\binom hl$ as the reference,
+\begin{gather*}
+c_k\equiv(-1)^k\binom hk\Big(1+pO_k+\frac{p^2}2\big(O_k^2+O_k^{(2)}\big)\Big),\qquad\frac{(1-p)_k}{k!}\equiv1-pH_k+\frac{p^2}2\big(H_k^2-H_k^{(2)}\big),\\
+R_k\equiv1-4p^2O_k^{(2)},\qquad\frac1{2k+1}=\frac1{p-2l}\equiv-\frac1{2l}\Big(1+\frac p{2l}+\frac{p^2}{4l^2}\Big).
+\end{gather*}
+The product, without the factor $-\frac1{2l}$, is $1+p\beta_1+p^2\beta_2$ with
+\begin{align*}
+\beta_1&=\tfrac1{2l}+\hf H_l-H_{h-l}+\kappa,\\
+\beta_2&=\tfrac1{4l^2}+\tfrac{H_l}{4l}-\tfrac{H_{h-l}}{2l}+\tfrac18H_l^2-\hf H_lH_{h-l}+\hf H_{h-l}^2+\tfrac98H_l^{(2)}-\hf H^{(2)}_{h-l}+\kappa\big(\tfrac1{2l}+\hf H_l-H_{h-l}\big) .
+\end{align*}
+This gives
+\[
+D_h[1+p\beta_1+p^2\beta_2]\equiv2\kappa+p(4\kappa^2+\mathcal T)+p^2\Big(2\kappa^3+2\kappa\mathcal T-\frac{167}{24}\mathcal B+4\mathcal R\Big),
+\]
+and the contribution is $-\frac p2$ times this.
+
+\emph{The term $k=h$.} It is $\binom{p-1}h^2R_h/2^{p-1}$. By \eqref{i1} and \eqref{i2}, $O^{(2)}_h=H^{(2)}_{p-1}-\frac14H_h^{(2)}\equiv\frac1{12}p\mathcal B\pmod{p^2}$, so $R_h\equiv1-\frac13p^3\mathcal B$. With \eqref{i3} the term is congruent to
+\[
+8^{p-1}-\tfrac16p^3\mathcal B=1+3p\kappa+3p^2\kappa^2+p^3\kappa^3-\tfrac16p^3\mathcal B .
+\]
+
+\emph{Terms $k>h$.} Let $k=h+j$ with $1\le j\le h$. By \eqref{upper},
+\[
+\frac{c_k}{2k+1}\equiv\frac{c_h\,p}{4j^2c_j}\Big(1+p\big(\hf H_j-\tfrac1j-O_j\big)\Big)\pmod{p^3},\qquad
+\frac{(1-p)_k}{k!}\equiv1-pH_h-2pO_j\pmod{p^2} .
+\]
+Moreover $R_k\equiv-3\pmod{p^2}$ and $\frac1{c_j}\equiv\frac{(-1)^j}{\binom hj}(1-pO_j)$. With $O_j\equiv\kappa+\frac12H_{h-j}$, $H_h\equiv-2\kappa$ and $\chi c_h\equiv1+p\kappa\pmod{p^2}$, the contribution is
+\[
+-\frac{3p^2}4(1+p\kappa)\Big(X_h+p\,\Delta_h\big[\hf H_l-\tfrac1l-2H_{h-l}-2\kappa\big]\Big)\equiv-\frac34p^2\mathcal T+p^3\Big(\frac{109}{16}\mathcal B-3\mathcal R-\frac32\kappa\mathcal T\Big) .
+\]
+
+\emph{Conclusion.} The three contributions add up to
+\[
+1+2p\kappa+p^2\Big(\kappa^2-\frac54\mathcal T\Big)+p^3\Big(\frac{81}8\mathcal B-5\mathcal R-\frac52\kappa\mathcal T\Big)\equiv4^{p-1}\Big(1-\frac54p^2\mathcal T+p^3\big(\tfrac{81}8\mathcal B-5\mathcal R\big)\Big) .
+\]
+By \eqref{Up1} this equals $\chi U_{p-1}/2^{p-1}$. Dividing by $4^{p-1}$ proves \eqref{p4U}. \qed
+
+\subsection{End of the proof}
+By Corollary \ref{cor:limit} and its proof, $L_p\equiv\chi p\pi_{p-1}\pmod{p^4}$. Dividing \eqref{p4N} by \eqref{p4U}, the coefficient of $p^2$ is $-4\mathcal T+\frac{15}4\mathcal T=-\frac14\mathcal T$. The coefficient of $p^3$ is $\big(\frac{94}3-\frac{243}8\big)\mathcal B+(-16+15)\mathcal R=\frac{23}{24}\mathcal B-\mathcal R$. This proves \eqref{p4L} and Theorem \ref{thm:p4}. \qed
+
 \section{Numerical data and open problems}\label{sec:num}
 
 \subsection{Numerical checks}
-The proofs do not depend on computation beyond the polynomial identities \eqref{poly1} and \eqref{poly2}. As a safeguard, the statements were also tested by computer in exact rational arithmetic:
+The proofs do not depend on computation beyond the polynomial identities \eqref{poly1} and \eqref{poly2} and the collection of terms in Section \ref{sec:p4}, which was done with a computer algebra system. As a safeguard, the statements were also tested by computer in exact rational arithmetic:
 \begin{itemize}
 \item Theorem \ref{thm:closed} for $m\le79$, and Theorem \ref{thm:p3} with Corollary \ref{cor:pi} for all primes $5\le p\le199$;
+\item Theorem \ref{thm:p4} for all primes $5\le p<330$, and Lemma \ref{lem:DE} for $N\le25$;
 \item Theorem \ref{thm:dwork} and Corollary \ref{cor:limit} for primes $3\le p<380$ and indices up to $760$ (for $r=1$ only with $m\le60$);
 \item the congruence \eqref{q1} at a primitive $n$th root of unity in a suitable finite field, for $n\in\{3,5,7,9,11,15,21\}$ and $m\le6$, and \eqref{q2} for $n\in\{3,5,7,9,15\}$ and $m\le4$.
 \end{itemize}
@@ -1126,7 +1372,11 @@ $11$&$3,0,10,0,0,2,3,8,\dots$&$23$&$3,0,22,7,9,14,\dots$\\
 \begin{problem}
 Identify the $p$-adic number $L_p$.
 \end{problem}
-The Euler number in the third digit suggests a relation with values of $p$-adic $L$-functions. The simplest guess is that $L_p$ equals $3-\chi p^2$ times the $p$-adic limit of the Euler numbers $E_{p^s(p-1)-2}$ as $s\to\infty$. It already fails modulo $p^4$ for $p=7,11,13$.
+By Theorem \ref{thm:p4}, the answer involves more than $p$-adic $L$-values. One may hope for a convergent series in $p$-adic multiple polylogarithms at fourth roots of unity; see Remark \ref{rem:R}.
+
+\begin{problem}
+Prove that $\sum_{k\le h}(-1)^kH_k/k^2\equiv\frac98B_{p-3}+\frac13\sum_{k\le p/4}H_k/k^2\pmod p$ for every prime $p>3$.
+\end{problem}
 
 \subsection{Further questions}
 \begin{problem}
@@ -1153,6 +1403,7 @@ Find a conceptual reason for the two cancellations of $G$ in Section \ref{sec:qp
 \bibitem{Beukers1} F.~Beukers, \emph{Some congruences for the Ap\'ery numbers}, J. Number Theory \textbf{21} (1985), 141--155.
 \bibitem{Beukers2} F.~Beukers, \emph{Another congruence for the Ap\'ery numbers}, J. Number Theory \textbf{25} (1987), 201--210.
 \bibitem{BeukersPi} F.~Beukers, \emph{A rational approach to $\pi$}, Nieuw Arch. Wiskd. (5) \textbf{1} (2000), 372--379.
+\bibitem{Carlitz} L.~Carlitz, \emph{A theorem of Glaisher}, Canad. J. Math. \textbf{5} (1953), 306--316.
 \bibitem{CS} M.~Chamberland and A.~Straub, \emph{Ap\'ery limits: experiments and proofs}, Amer. Math. Monthly \textbf{128} (2021), 811--824.
 \bibitem{CCC} S.~Chowla, J.~Cowles and M.~Cowles, \emph{Congruence properties of Ap\'ery numbers}, J. Number Theory \textbf{12} (1980), 188--190.
 \bibitem{Clark} W.~E.~Clark, \emph{$q$-analogue of a binomial coefficient congruence}, Internat. J. Math. Math. Sci. \textbf{18} (1995), 197--200.
@@ -1177,6 +1428,7 @@ Find a conceptual reason for the two cancellations of $G$ in Section \ref{sec:qp
 \bibitem{Ni} H.-X.~Ni, \emph{A $q$-Dwork-type generalization of Rodriguez-Villegas' supercongruences}, Rocky Mountain J. Math. \textbf{51} (2021), 2179--2184.
 \bibitem{OSS} R.~Osburn, B.~Sahu and A.~Straub, \emph{Supercongruences for sporadic sequences}, Proc. Edinb. Math. Soc. (2) \textbf{59} (2016), 503--518.
 \bibitem{OZ} R.~Osburn and W.~Zudilin, \emph{On the (K.2) supercongruence of Van Hamme}, J. Math. Anal. Appl. \textbf{433} (2016), 706--711.
+\bibitem{Pan} H.~Pan, \emph{On a generalization of Carlitz's congruence}, preprint, 2006, \href{https://arxiv.org/abs/math/0603488}{arXiv:math/0603488}.
 \bibitem{vdP} A.~van der Poorten, \emph{A proof that Euler missed \dots\ Ap\'ery's proof of the irrationality of $\zeta(3)$}, Math. Intelligencer \textbf{1} (1979), 195--203.
 \bibitem{Raayoni} G.~Raayoni, S.~Gottlieb, Y.~Manor, G.~Pisha, Y.~Harris, U.~Mendlovic, D.~Haviv, Y.~Hadad and I.~Kaminer, \emph{Generating conjectures on fundamental constants with the Ramanujan Machine}, Nature \textbf{590} (2021), 67--73.
 \bibitem{RCP} Ramanujan Machine Group, \emph{Ramanujan Challenge proofs}, August 2026, available at \url{https://www.ramanujanmachine.com}.
@@ -1189,6 +1441,7 @@ Find a conceptual reason for the two cancellations of $G$ in Section \ref{sec:qp
 \bibitem{Straub1} A.~Straub, \emph{Multivariate Ap\'ery numbers and supercongruences of rational functions}, Algebra Number Theory \textbf{8} (2014), 1985--2008.
 \bibitem{StraubPoly} A.~Straub, \emph{Supercongruences for polynomial analogs of the Ap\'ery numbers}, Proc. Amer. Math. Soc. \textbf{147} (2019), 1023--1036.
 \bibitem{SZ} A.~Straub and W.~Zudilin, \emph{Sums of powers of binomials, their Ap\'ery limits, and Franel's suspicions}, Int. Math. Res. Not. IMRN \textbf{2023}, no.~11, 9861--9879.
+\bibitem{ZHSun} Z.-H.~Sun, \emph{Congruences concerning Bernoulli numbers and Bernoulli polynomials}, Discrete Appl. Math. \textbf{105} (2000), 193--223.
 \bibitem{Sun} Z.-W.~Sun, \emph{Super congruences and Euler numbers}, Sci. China Math. \textbf{54} (2011), 2509--2535.
 \bibitem{Swisher} H.~Swisher, \emph{On the supercongruence conjectures of van Hamme}, Res. Math. Sci. \textbf{2} (2015), Art.~18.
 \bibitem{Tauraso} R.~Tauraso, \emph{More congruences for central binomial coefficients}, J. Number Theory \textbf{130} (2010), 2639--2649.
