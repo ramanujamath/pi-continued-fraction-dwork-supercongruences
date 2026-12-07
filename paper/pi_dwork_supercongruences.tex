@@ -1,0 +1,1203 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amssymb,mathtools,booktabs,array,longtable}
+\usepackage[hidelinks]{hyperref}
+\allowdisplaybreaks
+\emergencystretch=2em
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{problem}[theorem]{Problem}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\hf}{\tfrac12}
+\newcommand{\pFq}[2]{{}_{3}F_{2}\!\left[\begin{matrix}#1\\#2\end{matrix};1\right]}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Ss}{S^{*}}
+\newcommand{\Ts}{T^{*}}
+\newcommand{\As}{A^{*}}
+\DeclareMathOperator{\md}{mod}
+\renewcommand{\pmod}[1]{\ (\md\ #1)}
+
+\title[Dwork-type supercongruences and a continued fraction for $\pi$]{Dwork-type supercongruences for the convergents of\\ a Ramanujan Machine continued fraction for $\pi$}
+\author{}
+\subjclass[2020]{Primary 11A07; Secondary 11A55, 11B65, 11B68, 33C20, 33D15}
+\keywords{supercongruences, Dwork-type congruences, continued fractions, Ramanujan Machine, rational approximations to $\pi$, Euler numbers, $q$-congruences, cyclotomic polynomials}
+
+\begin{document}
+\begin{abstract}
+The Ramanujan Machine group recently proposed a continued fraction with cubic partial denominators and value $6/(3-\pi)$. After a natural normalisation its convergents become rational approximations $\pi_m=N_m/U_m$ to $\pi$, beginning with $3$ and $22/7$. We study their arithmetic. We first find terminating ${}_3F_2(1)$ formulas for both $U_m$ and $N_m$, and the integral
+\[
+U_m\pi-N_m=(-1)^m2^{m+1}\int_0^1\frac{w^{2m+2}(1-w^2)^{2m+1}}{(1+w^2)^{2m+2}}\,dw,
+\]
+which gives a short self-contained proof of the value of the continued fraction. We then prove that, for every prime $p>3$,
+\[
+U_{p-1}\equiv(-1)^{\frac{p-1}2}8^{p-1}-5p^2E_{p-3},\qquad
+p\,\pi_{p-1}\equiv3(-1)^{\frac{p-1}2}-p^2E_{p-3}\pmod{p^3},
+\]
+where $E_k$ are the Euler numbers. Our main result is a family of Dwork-type supercongruences: for every odd prime $p$ and all $m,r\ge1$,
+\[
+U_{mp^r-1}\equiv(-1)^{\frac{p-1}2}\,8^{m(p^r-p^{r-1})}\,U_{mp^{r-1}-1}\pmod{p^{2r}} .
+\]
+A companion result for $N_m$ shows that $(-1)^{r(p-1)/2}p^r\pi_{p^r-1}$ converges $p$-adically as $r\to\infty$. The proofs go through $q$-analogues modulo $\Phi_n(q)^2$, valid for every odd $n$, where $\Phi_n$ is the $n$th cyclotomic polynomial. An averaging over $q\leftrightarrow q^{-1}$ turns these into congruences modulo $p^{2r}$.
+\end{abstract}
+\maketitle
+\setcounter{tocdepth}{1}
+\tableofcontents
+
+\section{Introduction}
+
+\subsection{The continued fraction}
+The \emph{Ramanujan Machine} is a project that searches by computer for formulas involving classical constants, in particular continued fractions with polynomial coefficients \cite{Raayoni}. Many of its early conjectures have since been proved and generalised; see for instance \cite{DBZ,Yamamoto}. Later work of the same group organises such formulas into algebraic objects called conservative matrix fields \cite{Elimelech,Raz}. In 2026 the group published a list of test problems, the \emph{Ramanujan Challenge} \cite{RC,RCR}. The first problem concerns the polynomials
+\begin{equation}\label{ab}
+a_n=-220n^3-484n^2-301n-42,\qquad b_n=4n^2(2n+1)^2(5n-4)(5n+6),
+\end{equation}
+and asks for a proof of the identity
+\begin{equation}\label{cf}
+a_0+\cfrac{b_1}{a_1+\cfrac{b_2}{a_2+\cfrac{b_3}{a_3+\cdots}}}=\frac{6}{3-\pi}.
+\end{equation}
+The proposers have made their own proof available \cite{RCP}. It shows that certain values of Gauss's ${}_2F_1$ at the argument $\frac12$ form a minimal solution of the associated recurrence, and then applies Pincherle's theorem.
+
+This paper is about the convergents of \eqref{cf} rather than its value. Let $P_n/Q_n$ be the $n$th convergent. Thus
+\begin{equation}\label{PQ}
+\begin{gathered}
+P_{-1}=1,\quad P_0=a_0,\quad Q_{-1}=0,\quad Q_0=1,\\
+P_n=a_nP_{n-1}+b_nP_{n-2},\qquad Q_n=a_nQ_{n-1}+b_nQ_{n-2}\qquad(n\ge1).
+\end{gathered}
+\end{equation}
+The integers $P_n$ and $Q_n$ share large common factors. To remove most of them we put, for $m\ge0$,
+\begin{equation}\label{UVN}
+U_m=\frac{(-1)^mP_{m-1}}{\prod_{j=1}^mj(2j+1)(5j-4)},\qquad
+V_m=\frac{(-1)^mQ_{m-1}}{\prod_{j=1}^mj(2j+1)(5j-4)},\qquad
+N_m=3U_m-6V_m ,
+\end{equation}
+and
+\begin{equation}\label{pim}
+\pi_m=\frac{N_m}{U_m}=3-6\,\frac{Q_{m-1}}{P_{m-1}} .
+\end{equation}
+If the left side of \eqref{cf} equals $6/(3-\pi)$, then $Q_{m-1}/P_{m-1}\to(3-\pi)/6$ and hence $\pi_m\to\pi$. Table \ref{tab:first} shows the first few values. Note that $\pi_1=44/14=22/7$.
+
+\begin{table}[ht]
+\centering
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}c*{6}{c}@{}}
+\toprule
+$m$&$0$&$1$&$2$&$3$&$4$&$5$\\
+\midrule
+$U_m$&$1$&$14$&$\frac{493}{2}$&$4670$&$\frac{735143}{8}$&$\frac{7402435}{4}$\\
+$N_m$&$3$&$44$&$\frac{3872}{5}$&$\frac{308096}{21}$&$\frac{30312448}{105}$&$\frac{6715006976}{1155}$\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{The first values of $U_m$ and $N_m$.}\label{tab:first}
+\end{table}
+
+\subsection{Results}
+The starting point is that both $U_m$ and $N_m$ have closed forms. For a complex number $a$ and an integer $k\ge0$ let $(a)_k=a(a+1)\cdots(a+k-1)$, with $(a)_0=1$. Let
+\[
+\pFq{a,\,b,\,c}{d,\,e}=\sum_{k\ge0}\frac{(a)_k(b)_k(c)_k}{(d)_k(e)_k\,k!}
+\]
+be the hypergeometric series at argument $1$. All the series of this type below are finite sums.
+
+\begin{theorem}\label{thm:closed}
+For every integer $m\ge0$,
+\begin{align}
+U_m&=(m+1)\,2^m\;\pFq{-m,\;-m-\hf,\;m+\frac32}{1,\;\frac32},\label{U}\\[2pt]
+N_m&=\frac{2^m\,m!}{(3/2)_m}\;\pFq{-m-1,\;-m-\hf,\;m+1}{\hf,\;\hf}.\label{N}
+\end{align}
+\end{theorem}
+
+\begin{theorem}\label{thm:int}
+For every integer $m\ge0$,
+\begin{equation}\label{I}
+U_m\pi-N_m=(-1)^m\,2^{m+1}\int_0^1\frac{w^{2m+2}(1-w^2)^{2m+1}}{(1+w^2)^{2m+2}}\,dw .
+\end{equation}
+Consequently $0<(-1)^m(U_m\pi-N_m)\le(\pi-3)(5\sqrt5-11)^m$, we have $\pi_m\to\pi$, and \eqref{cf} holds.
+\end{theorem}
+
+The numbers $\pi_m$ therefore lie alternately below and above $\pi$. Here $5\sqrt5-11=0.1803\ldots$. Since $U_m$ grows like $(11+5\sqrt5)^m$ up to subexponential factors, each step gains about $2.09$ decimal digits (Remark \ref{rem:rate}).
+
+Our first arithmetic result gives exact information modulo $p^3$. The Euler numbers $E_k$ are defined by
+\[
+\frac{2}{e^x+e^{-x}}=\sum_{k\ge0}E_k\frac{x^k}{k!},\qquad E_0=1,\ E_2=-1,\ E_4=5,\ E_6=-61,\ \dots,
+\]
+and $\left(\frac{2}{p}\right)=(-1)^{(p^2-1)/8}$ is the Legendre symbol.
+
+\begin{theorem}\label{thm:p3}
+For every prime $p>3$, with $\chi=(-1)^{(p-1)/2}$,
+\begin{align}
+U_{p-1}&\equiv\chi\,8^{p-1}-5p^2E_{p-3}\pmod{p^3},\label{T1}\\
+U_{(p-1)/2}&\equiv\Big(\frac2p\Big)\Big(2^{p-1}-\frac{(2^{p-1}-1)^2}8\Big)\pmod{p^3},\label{T2}\\
+p\,N_{p-1}&\equiv3\cdot8^{p-1}-16\,\chi\,p^2E_{p-3}\pmod{p^3}.\label{T3}
+\end{align}
+\end{theorem}
+
+When \eqref{T3} is divided by \eqref{T1}, the powers of $2$ cancel and a simple statement about the approximations to $\pi$ remains.
+
+\begin{corollary}\label{cor:pi}
+For every prime $p>3$ we have $p\,\pi_{p-1}\equiv3\chi-p^2E_{p-3}\pmod{p^3}$.
+\end{corollary}
+
+\begin{example}
+Let $p=5$. Then $\chi=1$ and $E_2=-1$. By Table \ref{tab:first}, $U_4=735143/8\equiv96\pmod{125}$. The right side of \eqref{T1} is $8^4+5\cdot25=4221\equiv96\pmod{125}$. Moreover $5\pi_4\equiv28=3+25\pmod{125}$, as Corollary \ref{cor:pi} predicts. For $p=7$ we have $\chi=-1$ and $E_4=5$. Both sides of \eqref{T1} are $55$ modulo $343$, and $7\pi_6\equiv95\equiv-3-49\cdot5\pmod{343}$.
+\end{example}
+
+Our main result extends the leading terms of these congruences to all prime powers.
+
+\begin{theorem}\label{thm:dwork}
+Let $p$ be an odd prime, let $\chi=(-1)^{(p-1)/2}$, and let $r\ge1$.
+\begin{enumerate}
+\item[(a)] For every $m\ge1$,
+\begin{equation}\label{D1}
+U_{mp^r-1}\equiv\chi\;8^{m(p^r-p^{r-1})}\;U_{mp^{r-1}-1}\pmod{p^{2r}} .
+\end{equation}
+\item[(b)] For every $m$ with $1\le m<p/2$,
+\begin{equation}\label{D2}
+mp^r\,\frac{N_{mp^r-1}}{8^{mp^r-1}}\equiv mp^{r-1}\,\frac{N_{mp^{r-1}-1}}{8^{mp^{r-1}-1}}\pmod{p^{2r}} .
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}\label{cor:limit}
+Let $p$ be an odd prime and let $\chi=(-1)^{(p-1)/2}$. For every $r\ge1$ the number $U_{p^r-1}$ is prime to $p$, and
+\begin{equation}\label{D3}
+p^r\pi_{p^r-1}\equiv\chi\,p^{r-1}\pi_{p^{r-1}-1}\pmod{p^{2r}} .
+\end{equation}
+Hence the limit
+\begin{equation}\label{Lp}
+L_p=\lim_{r\to\infty}\chi^r\,p^r\,\pi_{p^r-1}
+\end{equation}
+exists in the ring $\Z_p$ of $p$-adic integers. If $p>3$, then $L_p\equiv3-\chi p^2E_{p-3}\pmod{p^3}$.
+\end{corollary}
+
+Congruences between rational numbers are understood $p$-adically; see Section \ref{sec:conv}.
+
+\subsection{Context}
+Congruences of this kind go back to the Ap\'ery numbers. Ap\'ery's proof of the irrationality of $\zeta(2)$ and $\zeta(3)$ \cite{Apery,vdP} rests on two second-order recurrences. The integer solutions of these recurrences satisfy congruences modulo unexpectedly high powers of primes \cite{CCC,Gessel,Beukers1,Beukers2}. Such statements are now called \emph{supercongruences}. They are known or conjectured for all sporadic Ap\'ery-like sequences; see \cite{OSS,Straub1,GorNew}. In those sequences the typical statement compares the terms with indices $mp^r$ and $mp^{r-1}$. In \eqref{D1} the indices are shifted by one, and the comparison involves a sign and a power of $8$. The numbers $U_m$ are attached to $\pi$ rather than to $\zeta(2)$ or $\zeta(3)$, and they are integral only away from $2$.
+
+Recurrences of this kind have a second rational solution. The quotient of the two solutions converges to what is called an Ap\'ery limit \cite{CS,SZ}. In our case the Ap\'ery limit is $\pi$ itself. The arithmetic of the second solution is usually less regular, because it has denominators that grow with the index. Part (b) of Theorem \ref{thm:dwork} and Corollary \ref{cor:limit} show that here the second solution also obeys a supercongruence, and that the quotient has a $p$-adic limit along the sequence $p^r-1$.
+
+A second line of work concerns truncated hypergeometric series. The congruence
+\[
+\sum_{k=0}^{p-1}\frac{1}{16^k}\binom{2k}k^2\equiv(-1)^{\frac{p-1}2}\pmod{p^2}
+\]
+was conjectured by Rodriguez-Villegas \cite{RV} and proved by Mortenson \cite{Mortenson}. Euler numbers appear when it is refined modulo $p^3$, as shown by Z.-W.~Sun \cite{Sun}. Closely related sums with inverse binomial coefficients were studied by Tauraso \cite{Tauraso}. Van Hamme \cite{VH} found analogous congruences for Ramanujan's series for $1/\pi$; see also \cite{Zudilin,Swisher,OZ}. Versions for $p^r$, comparing truncations at $p^r$ and $p^{r-1}$, are called Dwork-type congruences after \cite{Dwork}. Guo and Zudilin proved many of them through $q$-analogues \cite{GZ1,GZ2}; see also \cite{GuoDwork,Ni,GuoZeng}.
+
+The integral \eqref{I} belongs to a family with a long history. It begins with Dalzell's integral for $22/7-\pi$ \cite{Dalzell}, and it includes the integrals used to bound the irrationality measure of $\pi$ \cite{Hata,Salikhov,ZZ}. Lucas \cite{Lucas} and Beukers \cite{BeukersPi} give readable accounts.
+
+\subsection{Method, and where the difficulties lie}\label{sec:method}
+We indicate the main ideas and the three points at which the argument is delicate.
+
+\emph{The closed form for $N_m$.} The formula \eqref{U} can be found by a computer search and proved by creative telescoping \cite{Zeil}. The companion formula \eqref{N} comes for free. The summand of \eqref{U} still satisfies the telescoping identity when the summation index $k$ is replaced by $k-\frac12$. Because $\frac32$ is a half-integer, the shifted sum also starts and ends naturally. It is therefore a second rational solution of the same recurrence.
+
+\emph{From $p^2$ to $p^{2r}$.} For $r=1$ one can prove \eqref{D1} by splitting the summation index as $k=ap+b$. For $r\ge2$ this is not enough. The inner sum over $b$ is controlled only modulo $p^2$ for each $a$, so one would need further cancellation between different values of $a$. We avoid the problem by passing to a $q$-analogue $S_q(x)$ of $U_{x-1}/8^{x-1}$. A congruence for $S_q(mn)$ modulo $\Phi_n(q)^2$, valid for \emph{every} odd $n$, can be applied with $n=p,p^2,\dots,p^r$. The moduli $\Phi_{p^j}(q)^2$ are pairwise coprime, and each has the value $p^2$ at $q=1$. Multiplying them gives $p^{2r}$. The comparison of $q$-analogues at roots of unity of each order separately is the principle behind Gorodetsky's work on $q$-congruences \cite{Gor}. It also appears in \cite{GZ2,StraubLj,StraubPoly,ZudilinB}.
+
+\emph{A mismatch, and its cure by averaging.} The natural $q$-congruence has the form
+\[
+S_q(mn)\equiv\pm q^{e}\,S_{q^{n^2}}(m)\pmod{\Phi_n(q)^2},
+\]
+with $q^{n^2}$ on the right and not $q^n$. For the step from $r-1$ to $r$ one needs $q^p$. Replacing $q^{n^2}$ by another power of $q^n$ changes the right side to first order, so this is a real obstacle. It disappears when we average over $q$ and $q^{-1}$. The right side then becomes an \emph{even} function of $\log(q^n)$, so it is constant to first order, and the exponent no longer matters. This is carried out in Section \ref{sec:deduce}.
+
+\emph{Denominators.} To set $q=1$ in a congruence modulo a product of cyclotomic polynomials, one must know that the denominators do not interfere. For $S_q$ they contain only $\Phi_d(q)$ with $d$ even, which give powers of $2$. For the $q$-analogue of $N_m$ they also contain $\Phi_d(q)$ with $d$ odd. This is the reason for the condition $m<p/2$ in Theorem \ref{thm:dwork}(b). Section \ref{sec:deduce} treats this in detail, and Remark \ref{rem:sharp} shows that the condition cannot simply be dropped.
+
+\subsection{Organisation}
+Section \ref{sec:conv} fixes conventions and contains a list of symbols. Sections \ref{sec:closed} and \ref{sec:int} prove Theorems \ref{thm:closed} and \ref{thm:int}. Section \ref{sec:aux} collects auxiliary sums, and Section \ref{sec:p3} proves Theorem \ref{thm:p3}. Section \ref{sec:q} states the $q$-congruences (Theorem \ref{thm:q}), Section \ref{sec:deduce} deduces Theorem \ref{thm:dwork} from them, and Section \ref{sec:qproof} proves them. Section \ref{sec:num} contains numerical data and open problems. The argument is self-contained apart from standard textbook facts and the classical congruences of Wolstenholme, Morley and Lehmer.
+
+\section{Conventions and symbols}\label{sec:conv}
+
+\subsection{Congruences between rational numbers}
+Let $p$ be a prime. For a nonzero rational number $x$, let $v_p(x)$ be the exponent of $p$ in its factorisation, and put $v_p(0)=\infty$. For $x,y\in\Q$ and an integer $s$, we write $x\equiv y\pmod{p^s}$ if $v_p(x-y)\ge s$. We do not require $x$ and $y$ to be $p$-integral. A rational number $x$ is \emph{$p$-integral} if $v_p(x)\ge0$, and it is a \emph{$p$-adic unit} if $v_p(x)=0$. Congruences may be multiplied by $p$-integral numbers. Multiplying a congruence modulo $p^s$ by $p^t$ gives a congruence modulo $p^{s+t}$, also for negative $t$.
+
+\subsection{Congruences between rational functions}
+Let $\Phi_n(q)$ be the $n$th cyclotomic polynomial, the monic polynomial whose roots are the primitive $n$th roots of unity. For rational functions $f,g\in\Q(q)$, we write $f\equiv g\pmod{\Phi_n(q)^2}$ if $f-g$ vanishes to order at least $2$ at every primitive $n$th root of unity. Individual terms of a sum may have poles elsewhere. We use the values
+\begin{equation}\label{Phi1}
+\Phi_d(1)=\begin{cases}\ell,&\text{if }d=\ell^s\text{ with }\ell\text{ prime and }s\ge1,\\ 1,&\text{if $d>1$ is not a prime power.}\end{cases}
+\end{equation}
+
+\subsection{List of symbols}
+Table \ref{tab:sym} lists the notation that is used in more than one place.
+
+{\small
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{@{}>{\raggedright}p{0.21\textwidth}p{0.73\textwidth}@{}}
+\caption{Symbols.}\label{tab:sym}\\
+\toprule
+Symbol&Meaning\\
+\midrule
+\endfirsthead
+\toprule
+Symbol&Meaning\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$a_n,b_n$&coefficients of the continued fraction, \eqref{ab}\\
+$P_n,Q_n$&numerators and denominators of its convergents, \eqref{PQ}\\
+$U_m,V_m,N_m,\pi_m$&normalised solutions and approximations to $\pi$, \eqref{UVN}, \eqref{pim}\\
+$(a)_k$&$a(a+1)\cdots(a+k-1)$\\
+$p$, $h$, $\chi$&an odd prime, $h=(p-1)/2$, and $\chi=(-1)^h$\\
+$\kappa$&the Fermat quotient $(2^{p-1}-1)/p$, so $2^{p-1}=1+p\kappa$\\
+$E_k$, $\cE$&Euler numbers, and $\cE=E_{p-3}$\\
+$H_k$, $H_k^{(2)}$&$\sum_{j=1}^k1/j$ and $\sum_{j=1}^k1/j^2$\\
+$O_k$&$\sum_{j=0}^{k-1}1/(2j+1)$\\
+$c_k$&$\binom{2k}k/4^k=(\frac12)_k/k!$\\
+$\sigma_0,\sigma_O,\sigma_H,\sigma_2,\tau$&five auxiliary sums, Lemma \ref{lem:sums}\\
+$S(x),\Ss(x)$&$U_{x-1}/8^{x-1}$ and $xN_{x-1}/8^{x-1}$, \eqref{Sdef}\\
+$(a;q)_k$&$\prod_{j=0}^{k-1}(1-aq^j)$; also $(a,b;q)_k=(a;q)_k(b;q)_k$\\
+$S_q,\Ss_q$, $T_q,\Ts_q$&$q$-analogues of $S,\Ss$ and their summands, \eqref{Sq}, \eqref{Ssq}\\
+$A_Q,\As_Q$&averages over $Q\leftrightarrow Q^{-1}$, where $q=Q^4$, \eqref{A}\\
+$n$, $\nu$&an odd positive integer, and $\nu=(n-1)/2$ (Sections \ref{sec:q}--\ref{sec:qproof})\\
+$\zeta$, $\varepsilon$&a primitive $n$th root of unity, and the local parameter in $q=\zeta e^\varepsilon$\\
+$g(s)$, $G_b$, $K_b$, $G$&logarithmic derivatives at $\zeta$ and their sums, \eqref{gdef}, \eqref{GK}\\
+$L_p$&the $p$-adic limit \eqref{Lp}\\
+\end{longtable}}
+
+\section{Closed forms: proof of Theorem \ref{thm:closed}}\label{sec:closed}
+
+\subsection{The normalised recurrence}
+Put $d(j)=j(2j+1)(5j-4)$, so that the product in \eqref{UVN} is $d(1)\cdots d(m)$. From \eqref{ab} one reads off
+\[
+b_{m-1}=4(m-1)^2(2m-1)^2(5m-9)(5m+1)=d(m-1)\cdot4(m-1)(2m-1)(5m+1).
+\]
+Take $n=m-1$ in \eqref{PQ}, multiply by $(-1)^m$ and divide by $d(1)\cdots d(m-1)$. The result is
+\[
+d(m)\,U_m=-a_{m-1}U_{m-1}+\frac{b_{m-1}}{d(m-1)}U_{m-2}\qquad(m\ge2).
+\]
+Since $-a_{m-1}=220m^3-176m^2-7m+5$, the sequence $y_m=U_m$ satisfies
+\begin{equation}\label{rec}
+m(2m+1)(5m-4)\,y_m=(220m^3-176m^2-7m+5)\,y_{m-1}+4(m-1)(2m-1)(5m+1)\,y_{m-2}
+\end{equation}
+for $m\ge2$. The same computation applies to $V_m$, and so $N_m=3U_m-6V_m$ satisfies \eqref{rec} as well. A solution of \eqref{rec} is determined by its values at $m=0$ and $m=1$. Directly from the definitions,
+\begin{equation}\label{init}
+U_0=1,\quad U_1=\tfrac{42}{3}=14,\quad V_0=0,\quad V_1=-\tfrac13,\quad N_0=3,\quad N_1=44 .
+\end{equation}
+
+\subsection{Proof of \eqref{U}}
+Let $t_{m,k}$ be the $k$th term on the right side of \eqref{U}, including the factor in front:
+\[
+t_{m,k}=(m+1)2^m\,\frac{(-m)_k(-m-\frac12)_k(m+\frac32)_k}{(1)_k(\frac32)_k\,k!} .
+\]
+Its quotients in the two directions are
+\begin{equation}\label{ratios}
+\frac{t_{m-1,k}}{t_{m,k}}=\frac{(m-k)(m+\frac12-k)}{2(m+1)(m+\frac12+k)},\qquad
+\frac{t_{m,k+1}}{t_{m,k}}=\frac{(k-m)(k-m-\frac12)(k+m+\frac32)}{(k+1)^2(k+\frac32)} .
+\end{equation}
+Creative telescoping \cite{Zeil} looks for a function $G_{m,k}$, a rational multiple of $t_{m,k}$, such that the recurrence operator applied to $t_{m,k}$ equals $G_{m,k+1}-G_{m,k}$. In our case it produces
+\begin{equation}\label{Gcert}
+G_{m,k}=\frac{k^2(k+\frac12)\,R_m(k)}{(k+m+\frac12)(k+m-\frac12)}\;t_{m,k},
+\end{equation}
+where $R_m$ is the quadratic polynomial given by
+\begin{multline*}
+2m(m+1)R_m(k)=4(m-1)(5m+1)\,k^2+2(60m^3-58m^2+7m+5)\,k\\
+-(220m^4-116m^3-59m^2+9m+4).
+\end{multline*}
+The claim is that, for $m\ge2$ and $k\ge0$,
+\begin{multline}\label{tele}
+m(2m+1)(5m-4)\,t_{m,k}-(220m^3-176m^2-7m+5)\,t_{m-1,k}\\
+-4(m-1)(2m-1)(5m+1)\,t_{m-2,k}=G_{m,k+1}-G_{m,k} .
+\end{multline}
+To check it, divide by $t_{m,k}$, insert \eqref{ratios}, and multiply by $(k+m+\frac12)(k+m-\frac12)$. Then \eqref{tele} becomes the polynomial identity
+\begin{multline}\label{poly1}
+m(2m+1)(5m-4)(k+m+\hf)(k+m-\hf)\\
+-(220m^3-176m^2-7m+5)\,\frac{(m-k)(m+\frac12-k)(k+m-\frac12)}{2(m+1)}\\
+-(m-1)(2m-1)(5m+1)\,\frac{(m-k)(m-1-k)(m+\frac12-k)(m-\frac12-k)}{m(m+1)}\\
+=(k-m)(k-m-\hf)(k+m-\hf)\,R_m(k+1)-k^2(k+\hf)\,R_m(k) .
+\end{multline}
+Both sides are polynomials of degree at most $4$ in $k$, and their coefficients agree. This is a finite check that can be done by hand or with any computer algebra system.
+
+Now sum \eqref{tele} over $k\ge0$. On the right, $G_{m,0}=0$ because of the factor $k^2$, and $G_{m,k}=0$ for $k>m$ because $(-m)_k=0$. The denominators in \eqref{Gcert} do not vanish for $k\ge0$ and $m\ge1$. Hence the right side of \eqref{U} satisfies \eqref{rec}. At $m=0$ it equals $1$. At $m=1$ it equals
+\[
+4\left(1+\frac{(-1)(-\frac32)(\frac52)}{\frac32}\right)=4\left(1+\frac52\right)=14 .
+\]
+By \eqref{init} it equals $U_m$ for all $m$.
+
+\subsection{Proof of \eqref{N}: shifting the index by one half}
+Let $\hat t_{m,k}$ be the $k$th term on the right side of \eqref{N}:
+\[
+\hat t_{m,k}=\frac{2^mm!}{(3/2)_m}\,\frac{(-m-1)_k(-m-\frac12)_k(m+1)_k}{(\frac12)_k^2\,k!} .
+\]
+A direct computation gives
+\begin{equation}\label{ratioshat}
+\frac{\hat t_{m-1,k}}{\hat t_{m,k}}=\frac{(m+\frac12-k)(m+1-k)}{2(m+1)(m+k)},\qquad
+\frac{\hat t_{m,k+1}}{\hat t_{m,k}}=\frac{(k-m-\frac12)(k-m-1)(k+m+1)}{(k+\frac12)^2(k+1)} .
+\end{equation}
+These are exactly the quotients \eqref{ratios} with $k$ replaced by $k-\frac12$. The identity \eqref{poly1} holds for all complex $k$, so it holds with $k-\frac12$ in place of $k$. Therefore \eqref{tele} is also true for $\hat t_{m,k}$, with
+\[
+\hat G_{m,k}=\frac{(k-\frac12)^2\,k\,R_m(k-\frac12)}{(k+m)(k+m-1)}\;\hat t_{m,k}
+\]
+in place of $G_{m,k}$.
+
+It remains to look at the boundary terms, since this is where a shifted sum usually fails. At the lower end $\hat G_{m,0}=0$, now because of the factor $k$. This factor comes from $k+\frac12$ in \eqref{Gcert}, that is, from the parameter $\frac32$. At the upper end $\hat t_{m,k}=0$ for $k>m+1$. The denominators do not vanish for $k\ge0$ and $m\ge2$. So the right side of \eqref{N} satisfies \eqref{rec}. Its values at $m=0$ and $m=1$ are
+\[
+1+\frac{(-1)(-\frac12)(1)}{\frac14}=3,\qquad
+\frac43\left(1+\frac{(-2)(-\frac32)(2)}{\frac14}+\frac{(2)(\frac34)(6)}{\frac9{16}\cdot2}\right)=\frac43(1+24+8)=44 .
+\]
+By \eqref{init} it equals $N_m$ for all $m$. This completes the proof of Theorem \ref{thm:closed}. \qed
+
+\section{The integral: proof of Theorem \ref{thm:int}}\label{sec:int}
+
+\subsection{The recurrence for the integral}
+Let $f_m(w)$ be the integrand of \eqref{I}, including the factor in front:
+\[
+f_m(w)=2(-2)^m\,\frac{w^{2m+2}(1-w^2)^{2m+1}}{(1+w^2)^{2m+2}},\qquad I_m=\int_0^1f_m(w)\,dw .
+\]
+We show that $I_m$ satisfies \eqref{rec}. The method is the continuous version of creative telescoping \cite{AZ}. Write $v=w^2$ and put
+\begin{multline*}
+\Lambda_m(v)=-4(m-1)(5m+1)+(60m^2-18m-14)\,v+(120m^2-76m-8)\,v^2\\
+-(60m^2-38m-10)\,v^3-(20m^2-16m)\,v^4 .
+\end{multline*}
+We claim that, for $m\ge2$,
+\begin{multline}\label{tele2}
+m(2m+1)(5m-4)f_m-(220m^3-176m^2-7m+5)f_{m-1}-4(m-1)(2m-1)(5m+1)f_{m-2}\\
+=\frac{d}{dw}\left[\frac{w(1-w^2)\,\Lambda_m(w^2)}{(1+w^2)^3}\,f_{m-2}(w)\right].
+\end{multline}
+By definition
+\[
+\frac{f_{m-1}}{f_{m-2}}=-\frac{2v(1-v)^2}{(1+v)^2},\qquad \frac{f_m}{f_{m-2}}=\frac{4v^2(1-v)^4}{(1+v)^4},
+\]
+and the function in square brackets is a constant times $w^{2m-1}(1-v)^{2m-2}(1+v)^{-2m-1}\Lambda_m(v)$. Divide \eqref{tele2} by $f_{m-2}$ and multiply by $(1+v)^4$. This turns the claim into the polynomial identity
+\begin{multline}\label{poly2}
+4m(2m+1)(5m-4)v^2(1-v)^4+2(220m^3-176m^2-7m+5)v(1-v)^2(1+v)^2\\
+-4(m-1)(2m-1)(5m+1)(1+v)^4\\
+=\big[(2m-1)(1-v^2)-4(m-1)v(1+v)-2(2m+1)v(1-v)\big]\Lambda_m(v)+2v(1-v^2)\Lambda_m'(v),
+\end{multline}
+which is checked by comparing the coefficients of $v^0,\dots,v^6$. For $m\ge2$ the function in square brackets in \eqref{tele2} vanishes at $w=0$ and at $w=1$. Integrating \eqref{tele2} over $[0,1]$ shows that $I_m$ satisfies \eqref{rec}.
+
+\subsection{Initial values}
+The substitution $w=\tan\theta$ gives the pleasant form
+\begin{equation}\label{trig}
+I_m=2(-2)^m\int_0^{\pi/4}\tan^{2m+2}\theta\;\cos^{2m+1}2\theta\;d\theta .
+\end{equation}
+For $m=0$ we have $\tan^2\theta\cos2\theta=2\sin^2\theta-\tan^2\theta$, so
+\[
+I_0=2\left[\Big(\frac\pi4-\frac12\Big)-\Big(1-\frac\pi4\Big)\right]=\pi-3 .
+\]
+For $m=1$ put $c=\cos^2\theta$. Then
+\[
+\tan^4\theta\cos^32\theta=\frac{(1-c)^2(2c-1)^3}{c^2}=8c^3-28c^2+38c-25+\frac8c-\frac1{c^2} .
+\]
+Over $[0,\pi/4]$ the integrals of $c^3,c^2,c,1,c^{-1},c^{-2}$ are $\frac{5\pi}{64}+\frac{11}{48}$, $\frac{3\pi}{32}+\frac14$, $\frac\pi8+\frac14$, $\frac\pi4$, $1$ and $\frac43$. Hence $I_1=-4\big(11-\frac72\pi\big)=14\pi-44$. By \eqref{init} the sequences $I_m$ and $U_m\pi-N_m$ agree for $m=0,1$. Both satisfy \eqref{rec}, so they agree for all $m$. This proves \eqref{I}.
+
+\subsection{Size, and the value of the continued fraction}
+The integrand in \eqref{I} is positive on $(0,1)$, so $(-1)^m(U_m\pi-N_m)>0$. Moreover
+\[
+|f_m(w)|=f_0(w)\,\big(2\varphi(w^2)\big)^m,\qquad\varphi(v)=\frac{v(1-v)^2}{(1+v)^2} .
+\]
+Setting the logarithmic derivative of $\varphi$ equal to zero gives $v^2+4v-1=0$, so on $[0,1]$ the maximum is at $v=\sqrt5-2$. There $\frac{1-v}{1+v}=\frac{\sqrt5-1}2$ and $\varphi=(\sqrt5-2)\frac{3-\sqrt5}2=\frac{5\sqrt5-11}2$. Therefore
+\[
+0<(-1)^m(U_m\pi-N_m)\le(5\sqrt5-11)^m\int_0^1f_0(w)\,dw=(\pi-3)(5\sqrt5-11)^m .
+\]
+All coefficients in \eqref{rec} are positive for $m\ge2$, and the coefficient of $y_{m-1}$ exceeds that of $y_m$. Since $U_0,U_1>0$, it follows that $U_m$ is positive and increasing. In particular $U_m\ge1$, and
+\[
+|\pi-\pi_m|\le(\pi-3)(5\sqrt5-11)^m\longrightarrow0 .
+\]
+By \eqref{pim}, $Q_{m-1}/P_{m-1}\to(3-\pi)/6\neq0$. Hence $P_n/Q_n\to6/(3-\pi)$, which is \eqref{cf}. This proves Theorem \ref{thm:int}. \qed
+
+\begin{remark}\label{rem:rate}
+The characteristic equation of \eqref{rec} is $\lambda^2=22\lambda+4$, with roots $11\pm5\sqrt5$. The sequence $U_m$ does not tend to $0$, so by the Poincar\'e--Perron theorem $U_m/U_{m-1}\to11+5\sqrt5$. The quotient of successive errors $\pi-\pi_m$ tends to $(11-5\sqrt5)/(11+5\sqrt5)=-\big(\frac{\sqrt5-1}2\big)^{10}=-0.00813\ldots$. This is a gain of about $2.09$ decimal digits per step. The same golden-ratio constants occur in Ap\'ery's approximations to $\zeta(2)$.
+\end{remark}
+
+\section{Auxiliary sums}\label{sec:aux}
+This section prepares the proof of Theorem \ref{thm:p3}. Throughout, $p>3$ is a prime, $h=(p-1)/2$, $\chi=(-1)^h$, and $\kappa=(2^{p-1}-1)/p$. We write
+\[
+H_k=\sum_{j=1}^k\frac1j,\quad H_k^{(2)}=\sum_{j=1}^k\frac1{j^2},\quad O_k=\sum_{j=0}^{k-1}\frac1{2j+1},\quad c_k=\frac1{4^k}\binom{2k}k=\frac{(\frac12)_k}{k!},\quad\cE=E_{p-3}.
+\]
+
+\subsection{Classical congruences}
+We use the following facts for primes $p>3$:
+\begin{align}
+&H_{p-1}\equiv0\pmod{p^2},\qquad \binom{2p-1}{p-1}\equiv1\pmod{p^3}&&\text{(Wolstenholme \cite{Wol})},\label{Wo}\\
+&\binom{p-1}h\equiv\chi\,4^{p-1}\pmod{p^3}&&\text{(Morley \cite{Morley})},\label{Mo}\\
+&H_h\equiv-2\kappa+p\kappa^2\pmod{p^2}&&\text{(Lehmer \cite{Lehmer})}.\label{Le}
+\end{align}
+Also $H_h^{(2)}\equiv0\pmod p$. Indeed $2H_h^{(2)}\equiv H_{p-1}^{(2)}\equiv\sum_{j=1}^{p-1}j^2\equiv0$, because $j$ and $p-j$ have the same square modulo $p$. We note three consequences. First,
+\begin{equation}\label{Oh}
+O_h=H_{p-1}-\hf H_h\equiv-\hf H_h\pmod{p^2},\qquad\text{so}\quad O_h\equiv\kappa\pmod p .
+\end{equation}
+Secondly,
+\begin{equation}\label{odd2}
+\sum_{j=0}^{h-1}\frac1{(2j+1)^2}=H^{(2)}_{p-1}-\tfrac14H^{(2)}_h\equiv0\pmod p .
+\end{equation}
+Thirdly, $c_h=\binom{p-1}h/2^{p-1}$, so that
+\begin{equation}\label{ch}
+c_h\equiv\chi\,2^{p-1}\pmod{p^3} .
+\end{equation}
+
+\subsection{Finite identities}
+\begin{lemma}\label{lem:id}
+For every integer $N\ge1$,
+\begin{align}
+\sum_{l=1}^N\frac{(-1)^l}l\binom Nl&=-H_N,&
+\sum_{l=1}^N\frac{(-1)^l}{l^2}\binom Nl&=-\frac{H_N^2+H_N^{(2)}}2,\label{id1}\\
+\sum_{l=1}^N\frac{(-1)^l}l\binom NlH_l&=-H_N^{(2)},&
+\sum_{l=1}^N\frac{(-1)^l}l\binom NlH_{N-l}&=-H_N^2-X_N,\label{id2}
+\end{align}
+where
+\begin{equation}\label{X}
+X_N=\sum_{j=1}^N\frac{(-1)^j}{j^2\binom Nj}=H^{(2)}_{\lfloor N/2\rfloor}-H^{(2)}_N .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The first identity follows by integrating $((1-u)^N-1)/u$ over $[0,1]$. For the second and third, let $\alpha_N$ and $\beta_N$ be the left sides. Since $\binom Nl-\binom{N-1}l=\binom{N-1}{l-1}=\frac lN\binom Nl$,
+\[
+\alpha_N-\alpha_{N-1}=\frac1N\sum_{l=1}^N\frac{(-1)^l}l\binom Nl=-\frac{H_N}N,\qquad
+\beta_N-\beta_{N-1}=\frac1N\sum_{l=1}^N(-1)^l\binom NlH_l=-\frac1{N^2} .
+\]
+The last step uses $H_l=\int_0^1\frac{1-u^l}{1-u}du$, which gives $\sum_l(-1)^l\binom NlH_l=-\int_0^1(1-u)^{N-1}du=-\frac1N$. Summing over $N$, and using $\sum_{j\le N}H_j/j=\frac12(H_N^2+H_N^{(2)})$, gives both identities.
+
+For the fourth identity we first show that
+\begin{equation}\label{gen}
+\sum_{l=0}^N\binom NlH_{N-l}\,y^l=(1+y)^NH_N-\sum_{j=1}^N\frac{y^j(1+y)^{N-j}}j .
+\end{equation}
+Put $A=1+y$. From $H_M=\int_0^1\frac{1-(1-z)^M}zdz$, the left side equals $J_N=\int_0^1\frac{A^N-(A-z)^N}zdz$. Therefore $J_N-AJ_{N-1}=\int_0^1(A-z)^{N-1}dz=\frac{A^N-y^N}N$. The right side of \eqref{gen} satisfies the same recursion, and both sides vanish for $N=0$. This proves \eqref{gen}. Now subtract $H_N$ from both sides of \eqref{gen}, divide by $y$, integrate from $0$ to $-1$, and substitute $y=-u$. Since $\int_0^1\frac{(1-u)^N-1}udu=-H_N$ and $\int_0^1u^{j-1}(1-u)^{N-j}du=\frac1{j\binom Nj}$, the fourth identity follows.
+
+It remains to evaluate $X_N$. For $1\le j<N$ we have $\binom{N-1}j=\frac{N-j}N\binom Nj$, and hence
+\[
+\frac1{j^2}\left(\frac1{\binom Nj}-\frac1{\binom{N-1}j}\right)=-\frac1{j(N-j)\binom Nj}=-\frac1N\left(\frac1j+\frac1{N-j}\right)\frac1{\binom Nj} .
+\]
+Multiply by $(-1)^j$ and sum over $1\le j<N$. Under $j\mapsto N-j$ the two parts are exchanged up to the sign $(-1)^N$, so
+\[
+X_N-X_{N-1}=\frac{(-1)^N}{N^2}-\frac{1+(-1)^N}N\sum_{j=1}^{N-1}\frac{(-1)^j}{j\binom Nj} .
+\]
+If $N$ is odd, this equals $-1/N^2$. If $N$ is even, we use $j\binom Nj=N\binom{N-1}{j-1}$. The full alternating sum of the $1/\binom{N-1}i$ over $0\le i\le N-1$ vanishes by symmetry, because $N-1$ is odd. So the sum over $0\le i\le N-2$ equals $1$, and the remaining sum over $j$ is $-1/N$. Then $X_N-X_{N-1}=3/N^2$. Hence
+\[
+X_N=-\sum_{\substack{j\le N\\j\text{ odd}}}\frac1{j^2}+3\sum_{\substack{j\le N\\j\text{ even}}}\frac1{j^2}=-H_N^{(2)}+4\sum_{\substack{j\le N\\j\text{ even}}}\frac1{j^2}=-H^{(2)}_N+H^{(2)}_{\lfloor N/2\rfloor} .\qedhere
+\]
+\end{proof}
+
+\subsection{Where the Euler number comes from}
+\begin{lemma}\label{lem:euler}
+For every prime $p>3$,
+\begin{equation}\label{quarter}
+\sum_{k=1}^h\frac1{k^2c_k}=\sum_{k=1}^h\frac{4^k}{k^2\binom{2k}k}\equiv H^{(2)}_{\lfloor p/4\rfloor}\equiv4\chi\,\cE\pmod p .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $0\le k\le h$ we have $(-1)^k\binom hk=\frac{(-h)_k}{k!}\equiv\frac{(1/2)_k}{k!}=c_k\pmod p$, because $-h\equiv\frac12$. All these numbers are $p$-adic units. So the sum is congruent to $X_h$. By \eqref{X} and $H_h^{(2)}\equiv0$ it is congruent to $H^{(2)}_{\lfloor h/2\rfloor}$, and $\lfloor h/2\rfloor=\lfloor p/4\rfloor$.
+
+For the last congruence, which is well known \cite{Lehmer}, let $B_k(x)$ be the Bernoulli polynomials and $M=\lfloor p/4\rfloor$. Then
+\[
+\sum_{k=1}^M\frac1{k^2}\equiv\sum_{k=1}^Mk^{p-3}=\frac{B_{p-2}(M+1)-B_{p-2}(0)}{p-2} .
+\]
+Here $B_{p-2}(0)=0$, because $p-2\ge3$ is odd. The coefficients of $B_{p-2}(x)$ are $p$-integral by the von Staudt--Clausen theorem. If $p\equiv1\pmod4$ then $M+1\equiv\frac34\pmod p$, and if $p\equiv3\pmod4$ then $M+1\equiv\frac14$. For odd $k$ we have $B_k(\frac14)=-kE_{k-1}/4^k$ and $B_k(\frac34)=-B_k(\frac14)$. So the sum is congruent to $\chi E_{p-3}/4^{p-2}\equiv4\chi E_{p-3}$.
+\end{proof}
+
+The congruence between the first and the last member of \eqref{quarter} is due to Z.-W.~Sun \cite[(1.4)]{Sun}. We have included a proof because it is the only source of Euler numbers in this paper.
+
+\subsection{Five sums}
+\begin{lemma}\label{lem:sums}
+Let $p>3$ be a prime. Then
+\begin{align*}
+\sigma_0&:=\sum_{k=0}^{h-1}\frac{c_k}{2k+1}\equiv-\chi\kappa\pmod{p^2},&
+\sigma_O&:=\sum_{k=0}^{h-1}\frac{c_kO_k}{2k+1}\equiv-\chi\kappa^2\pmod p,\\
+\sigma_H&:=\sum_{k=0}^{h-1}\frac{c_kH_k}{2k+1}\equiv2\chi\kappa^2+2\cE\pmod p,&
+\sigma_2&:=\sum_{k=0}^{h-1}\frac{c_k}{(2k+1)^2}\equiv-\hf\chi\kappa^2\pmod p,\\
+\tau&:=\sum_{k=h+1}^{p-1}\frac{c_k}{2k+1}\equiv p\,\cE\pmod{p^2}.
+\end{align*}
+\end{lemma}
+\begin{proof}
+\emph{Reflection.} For $0\le k<h$,
+\begin{equation}\label{bin}
+(-1)^k\binom hk=\frac{(\frac12-\frac p2)_k}{k!}=c_k\prod_{j=0}^{k-1}\Big(1-\frac p{2j+1}\Big)\equiv c_k(1-pO_k)\pmod{p^2} .
+\end{equation}
+Modulo $p$ we may thus replace $c_k$ by $(-1)^k\binom hk$. Put $k=h-l$ with $1\le l\le h$. Then $2k+1=p-2l\equiv-2l$ and $(-1)^k\binom hk=\chi(-1)^l\binom hl$. Moreover
+\begin{equation}\label{Orefl}
+O_{h-l}=O_h-\sum_{i=1}^l\frac1{p-2i}\equiv\kappa+\hf H_l\pmod p .
+\end{equation}
+
+\emph{The sums $\sigma_O$, $\sigma_2$, $\sigma_H$.} By Lemma \ref{lem:id}, together with $H_h\equiv-2\kappa$ and $H^{(2)}_h\equiv0$,
+\begin{align*}
+\sigma_O&\equiv-\frac\chi2\sum_{l=1}^h\frac{(-1)^l}l\binom hl\Big(\kappa+\frac{H_l}2\Big)=\frac\chi2\Big(\kappa H_h+\hf H_h^{(2)}\Big)\equiv-\chi\kappa^2,\\
+\sigma_2&\equiv\frac\chi4\sum_{l=1}^h\frac{(-1)^l}{l^2}\binom hl\equiv-\frac\chi8H_h^2\equiv-\frac{\chi\kappa^2}2,\\
+\sigma_H&\equiv-\frac\chi2\sum_{l=1}^h\frac{(-1)^l}l\binom hlH_{h-l}=\frac\chi2\big(H_h^2+X_h\big)\equiv\frac\chi2\big(4\kappa^2+4\chi\cE\big)=2\chi\kappa^2+2\cE .
+\end{align*}
+
+\emph{The sum $\sigma_0$.} This one is needed modulo $p^2$. Integrating $(1-u^2)^h$ over $[0,1]$ gives
+\[
+\sum_{k=0}^h\frac{(-1)^k}{2k+1}\binom hk=\frac{4^h}{(2h+1)\binom{2h}h}=\frac{2^{p-1}}{p\binom{p-1}h} .
+\]
+The term $k=h$ is $\chi/p$. For $k<h$, \eqref{bin} gives $c_k\equiv(-1)^k\binom hk+p\,c_kO_k\pmod{p^2}$. By Morley's congruence \eqref{Mo}, the quotient $2^{p-1}/\binom{p-1}h$ is congruent to $\chi2^{1-p}$ modulo $p^3$. Hence
+\[
+\sigma_0\equiv\frac{\chi(2^{1-p}-1)}p+p\,\sigma_O\equiv\chi(-\kappa+p\kappa^2)-p\chi\kappa^2=-\chi\kappa\pmod{p^2} .
+\]
+
+\emph{The sum $\tau$.} Let $k=h+1+i$ with $0\le i<h$. Splitting the products at $j=h$ gives the exact formulas
+\begin{equation}\label{upper}
+(\hf)_k=(\hf)_h\cdot\frac p2\cdot\prod_{l=1}^i\Big(l+\frac p2\Big),\qquad k!=h!\prod_{l=0}^i\Big(l+\frac12+\frac p2\Big) .
+\end{equation}
+Hence $c_k$ is divisible by $p$. By \eqref{ch} we have $(\frac12)_h/h!=c_h\equiv\chi\pmod p$, and so
+\[
+c_k\equiv\chi\,\frac p2\cdot\frac{i!}{(\frac12)_{i+1}}=\frac{\chi\,p}{(2i+1)\,c_i}\pmod{p^2},\qquad 2k+1=p+2i+2\equiv2i+2\pmod p .
+\]
+Since $\frac1{c_{i+1}}=\frac{2i+2}{2i+1}\cdot\frac1{c_i}$, Lemma \ref{lem:euler} gives
+\[
+\tau\equiv\chi p\sum_{i=0}^{h-1}\frac1{(2i+1)(2i+2)\,c_i}=\frac{\chi p}4\sum_{j=1}^h\frac1{j^2c_j}\equiv p\,\cE\pmod{p^2} .\qedhere
+\]
+\end{proof}
+
+\section{Congruences modulo \texorpdfstring{$p^3$}{p\textthreesuperior}: proof of Theorem \ref{thm:p3}}\label{sec:p3}
+We keep the notation of Section \ref{sec:aux}. In each of the three proofs we insert the index into a closed form, separate the terms according to whether $k<h$, $k=h$ or $k>h$, and use Lemma \ref{lem:sums}. The factor $p$ in $(\frac12)_k$ appears exactly when $k>h$, and this is why the three ranges behave differently.
+
+\subsection{Proof of \eqref{T1}}
+Take $m=p-1$ in \eqref{U}. Since $(\frac32)_k=(2k+1)(\frac12)_k$,
+\begin{equation}\label{Up1}
+U_{p-1}=2^{p-1}\,p\sum_{k=0}^{p-1}\frac{(1-p)_k}{k!}\cdot\frac{c_k\,R_k}{2k+1},\qquad
+R_k=\frac{(\frac12-p)_k(\frac12+p)_k}{(\frac12)_k^2}=\prod_{j=0}^{k-1}\Big(1-\frac{4p^2}{(2j+1)^2}\Big) .
+\end{equation}
+For $0\le j\le p-2$ the number $2j+1$ is divisible by $p$ only if $j=h$, and then $2j+1=p$.
+\begin{itemize}
+\item \emph{$k<h$.} Here $R_k\equiv1\pmod{p^2}$ and $(1-p)_k/k!\equiv1-pH_k\pmod{p^2}$. These terms contribute $p(\sigma_0-p\sigma_H)$ modulo $p^3$ to $p\sum$.
+\item \emph{$k=h$.} Now $2k+1=p$ cancels the factor $p$. By \eqref{odd2}, $R_h\equiv1\pmod{p^3}$. Since $(1-p)_h/h!=\chi\binom{p-1}h$ and $c_h=\binom{p-1}h/2^{p-1}$, Morley's congruence shows that the term is
+\[
+\chi\binom{p-1}h^2\Big/2^{p-1}\equiv\chi\,\frac{16^{p-1}}{2^{p-1}}=\chi\,8^{p-1}\pmod{p^3} .
+\]
+\item \emph{$k>h$.} The factor of $R_k$ with $j=h$ is $1-4=-3$, so $R_k\equiv-3\pmod{p^2}$. Since $c_k$ is divisible by $p$, it suffices to know $(1-p)_k/k!\equiv1\pmod p$. These terms contribute $-3p\tau$ modulo $p^3$.
+\end{itemize}
+By Lemma \ref{lem:sums},
+\[
+p(\sigma_0-p\sigma_H)-3p\tau\equiv-\chi p\kappa-2\chi p^2\kappa^2-2p^2\cE-3p^2\cE=-\chi(p\kappa+2p^2\kappa^2)-5p^2\cE .
+\]
+From $2^{p-1}=1+p\kappa$ we get $4^{p-1}-8^{p-1}\equiv-p\kappa-2p^2\kappa^2\pmod{p^3}$. Therefore
+\[
+U_{p-1}\equiv2^{p-1}\big(\chi4^{p-1}-\chi8^{p-1}-5p^2\cE+\chi8^{p-1}\big)\equiv\chi8^{p-1}-5p^2\cE\pmod{p^3} .\qed
+\]
+
+\subsection{Proof of \eqref{T2}}
+Take $m=h$ in \eqref{U}. Then $-m-\frac12=-\frac p2$ and $m+\frac32=1+\frac p2$. For $k\ge1$,
+\[
+\frac{(-\frac p2)_k(1+\frac p2)_k}{k!^2}=-\frac p2\cdot\frac1{k-\frac p2}\prod_{j=1}^k\Big(1-\frac{p^2}{4j^2}\Big) .
+\]
+Thus
+\[
+U_h=\frac{p+1}2\,2^h\left(1-\frac p2\sum_{k=1}^h\frac{(-h)_k}{(\frac32)_k}\cdot\frac1{k-\frac p2}\prod_{j=1}^k\Big(1-\frac{p^2}{4j^2}\Big)\right).
+\]
+The term $k=h$ is special, because $(\frac32)_h=p(\frac12)_h$ contains $p$. Since $h-\frac p2=-\frac12$ and $(-h)_h=\chi h!$, its contribution to the bracket, including the factor $-\frac p2$, is
+\[
+\frac\chi{c_h}\prod_{j=1}^h\Big(1-\frac{p^2}{4j^2}\Big)\equiv2^{1-p}\pmod{p^3},
+\]
+by \eqref{ch} and $H_h^{(2)}\equiv0\pmod p$. For $k<h$ the product is $\equiv1\pmod{p^2}$. By \eqref{bin}, $(-h)_k/(\frac32)_k\equiv(1-pO_k)/(2k+1)$. Hence
+\begin{equation}\label{UhD}
+U_h\equiv\frac{p+1}2\,2^h\Big(1+2^{1-p}-\frac p2D\Big)\pmod{p^3},\quad
+D=\sum_{k=1}^{h-1}\frac1{k(2k+1)}\Big(1+\frac p{2k}\Big)(1-pO_k) .
+\end{equation}
+
+\emph{Evaluation of $D$ modulo $p^2$.} We claim that
+\begin{equation}\label{D}
+D\equiv4-4\kappa+p\,(3\kappa^2+2\kappa-4)\pmod{p^2} .
+\end{equation}
+There are three pieces. We use $\frac1{k(2k+1)}=\frac1k-\frac2{2k+1}$ and $\frac1h=\frac2{p-1}\equiv-2-2p\pmod{p^2}$.
+
+(1) By \eqref{Oh} and \eqref{Le},
+\[
+\sum_{k=1}^{h-1}\frac1{k(2k+1)}=H_h-\frac1h-2(O_h-1)\equiv2H_h+4+2p\equiv4-4\kappa+p(2+2\kappa^2)\pmod{p^2} .
+\]
+
+(2) Modulo $p$, from $\frac1{2k^2(2k+1)}=\frac1{2k^2}-\frac1k+\frac2{2k+1}$,
+\[
+\sum_{k=1}^{h-1}\frac1{2k^2(2k+1)}=\hf\Big(H_h^{(2)}-\frac1{h^2}\Big)-\Big(H_h-\frac1h\Big)+2(O_h-1)\equiv-2+(2\kappa-2)+(2\kappa-2)=4\kappa-6 .
+\]
+
+(3) Modulo $p$, by \eqref{odd2},
+\[
+\sum_{k=1}^{h-1}\frac{2O_k}{2k+1}=O_h^2-\sum_{j=0}^{h-1}\frac1{(2j+1)^2}\equiv\kappa^2 .
+\]
+By \eqref{Orefl} in the form $O_k\equiv\kappa+\frac12H_{h-k}$,
+\[
+\sum_{k=1}^h\frac{O_k}k\equiv\kappa H_h+\hf\sum_{k=1}^{h-1}\frac{H_{h-k}}k=\kappa H_h+\hf\big(H_h^2-H_h^{(2)}\big)\equiv-2\kappa^2+2\kappa^2=0 .
+\]
+The term $k=h$ of this sum is $O_h/h\equiv-2\kappa$. Therefore $\sum_{k=1}^{h-1}O_k/k\equiv2\kappa$ and $\sum_{k=1}^{h-1}\frac{O_k}{k(2k+1)}\equiv2\kappa-\kappa^2$.
+
+Adding up, the coefficient of $p$ in $D$ is $(2+2\kappa^2)+(4\kappa-6)-(2\kappa-\kappa^2)=3\kappa^2+2\kappa-4$. This proves \eqref{D}.
+
+\emph{Conclusion.} Put $\delta=p\kappa$, so that $2^{p-1}=1+\delta$. Then $2^{1-p}\equiv1-\delta+\delta^2\pmod{p^3}$. Since $(2^h)^2=1+\delta$ and $2^h\equiv\left(\frac2p\right)\pmod p$ by Euler's criterion, $2^h\equiv\left(\frac2p\right)\big(1+\frac\delta2-\frac{\delta^2}8\big)\pmod{p^3}$. By \eqref{D},
+\[
+1+2^{1-p}-\frac p2D\equiv2-2p+2p^2+\delta-p\delta-\frac{\delta^2}2\equiv\frac{2+\delta-\frac12\delta^2}{1+p}\pmod{p^3} .
+\]
+Inserting this in \eqref{UhD}, the factor $1+p$ cancels and
+\[
+U_h\equiv\Big(\frac2p\Big)\Big(1+\frac\delta2-\frac{\delta^2}8\Big)\Big(1+\frac\delta2-\frac{\delta^2}4\Big)\equiv\Big(\frac2p\Big)\Big(1+\delta-\frac{\delta^2}8\Big)\pmod{p^3},
+\]
+which is \eqref{T2}. \qed
+
+\subsection{Proof of \eqref{T3}}
+Take $m=p-1$ in \eqref{N}. We have $(\frac32)_{p-1}=2(\frac12)_p$ and, by \eqref{Wo}, $p!/(\frac12)_p=4^p/\binom{2p}p\equiv\frac12\,4^p\pmod{p^3}$. Hence
+\begin{equation}\label{NSig}
+p\,N_{p-1}=\frac{2^{p-1}}2\cdot\frac{p!}{(\frac12)_p}\,\Sigma\equiv8^{p-1}\,\Sigma\pmod{p^3},\qquad
+\Sigma=\sum_{k=0}^p\frac{(-p)_k(p)_k(\frac12-p)_k}{(\frac12)_k^2\,k!},
+\end{equation}
+provided that $\Sigma$ is $p$-integral, which the following computation shows. For $1\le k<p$,
+\begin{equation}\label{ppk}
+(-p)_k(p)_k=-p^2\,(k-1)!^2\prod_{j=1}^{k-1}\Big(1-\frac{p^2}{j^2}\Big) .
+\end{equation}
+
+\emph{The terms $k=0$ and $k=p$.} The first is $1$. The second is exactly
+\[
+\frac{(2p-1)!}{(p-1)!\,(\frac12)_p}=\binom{2p-1}{p-1}\frac{4^p}{\binom{2p}p}=2\cdot4^{p-1}\equiv2+4p\kappa+2p^2\kappa^2\pmod{p^3},
+\]
+because $(\frac12-p)_p=(-1)^p(\frac12)_p$ and $(-p)_p=(-1)^pp!$.
+
+\emph{The terms $1\le k\le h$.} Here $(\frac12)_k$ is prime to $p$ and $(\frac12-p)_k\equiv(\frac12)_k\pmod p$. By \eqref{ppk} and Lemma \ref{lem:euler} the sum of these terms is
+\[
+-p^2\sum_{k=1}^h\frac{(k-1)!^2}{k!\,(\frac12)_k}=-p^2\sum_{k=1}^h\frac1{k^2c_k}\equiv-4\chi p^2\cE\pmod{p^3} .
+\]
+
+\emph{The terms $h<k<p$.} Let $M$ be their sum. Write $k=h+1+i$ with $0\le i<h$. By \eqref{ppk},
+\[
+M\equiv-p^2\sum_{k=h+1}^{p-1}\frac1{k^2}\cdot\frac{k!}{(\frac12)_k}\cdot\frac{(\frac12-p)_k}{(\frac12)_k}\pmod{p^3} .
+\]
+The second factor has a $p$ in the denominator, so each of the other quantities is needed to relative precision $p^2$. In the last quotient, the factor with index $h$ is $(\frac p2-p)/\frac p2=-1$. The others give
+\[
+\frac{(\frac12-p)_k}{(\frac12)_k}\equiv-\Big(1-2p\big(O_h+\hf H_i\big)\Big)\equiv-\big(1-2p\kappa-pH_i\big)\pmod{p^2} .
+\]
+By \eqref{upper} and $h!/(\frac12)_h=1/c_h\equiv\chi(1-p\kappa)\pmod{p^2}$,
+\[
+\frac{k!}{(\frac12)_k}\equiv\frac{2\chi}p\,(1-p\kappa)\,\frac{(\frac12)_{i+1}}{i!}\Big(1+pO_{i+1}-\frac p2H_i\Big)\pmod p .
+\]
+Finally $k=\frac12(2i+1+p)$ gives $\frac1{k^2}\equiv\frac4{(2i+1)^2}\big(1-\frac{2p}{2i+1}\big)\pmod{p^2}$. Now $(\frac12)_{i+1}/i!=\frac12(2i+1)c_i$ and $O_{i+1}=O_i+\frac1{2i+1}$. Multiplying everything,
+\begin{align*}
+M&\equiv4\chi p\,(1-p\kappa)\sum_{i=0}^{h-1}\frac{c_i}{2i+1}\Big(1-2p\kappa+pO_i-\frac p{2i+1}-\frac{3p}2H_i\Big)\\
+&=4\chi p\,(1-p\kappa)\Big(\sigma_0-2p\kappa\sigma_0+p\sigma_O-p\sigma_2-\tfrac32p\,\sigma_H\Big)\\
+&\equiv4\chi p\,(1-p\kappa)\Big(-\chi\kappa+p\chi\kappa^2\big(2-1+\tfrac12-3\big)-3p\,\cE\Big)\\
+&\equiv-4p\kappa-2p^2\kappa^2-12\chi p^2\cE\pmod{p^3} .
+\end{align*}
+
+\emph{Conclusion.} All terms with $\kappa$ cancel, and $\Sigma\equiv1+2-4\chi p^2\cE-12\chi p^2\cE=3-16\chi p^2\cE\pmod{p^3}$. With \eqref{NSig} and $8^{p-1}\equiv1\pmod p$ this gives \eqref{T3}. \qed
+
+\subsection{Proof of Corollary \ref{cor:pi}}
+By \eqref{T1}, $U_{p-1}$ is a $p$-adic unit. Dividing \eqref{T3} by \eqref{T1}, and using $8^{p-1}\equiv1\pmod p$ in the terms with $p^2$,
+\[
+p\,\pi_{p-1}\equiv\frac{3-16\chi p^2\cE}{\chi(1-5\chi p^2\cE)}\equiv\chi\big(3-16\chi p^2\cE+15\chi p^2\cE\big)=3\chi-p^2\cE\pmod{p^3} .\qed
+\]
+
+\section{The \texorpdfstring{$q$}{q}-analogues}\label{sec:q}
+
+\subsection{Two finite sums}
+For every integer $x\ge1$ put
+\begin{equation}\label{Sdef}
+S(x)=\frac{U_{x-1}}{8^{x-1}},\qquad \Ss(x)=\frac{x\,N_{x-1}}{8^{x-1}},\qquad\text{so that}\quad x\,\pi_{x-1}=\frac{\Ss(x)}{S(x)} .
+\end{equation}
+For example,
+\[
+S(1)=1,\quad S(2)=\tfrac74,\quad S(3)=\tfrac{493}{128},\qquad \Ss(1)=3,\quad\Ss(2)=11,\quad\Ss(3)=\tfrac{363}{10} .
+\]
+In this notation Theorem \ref{thm:dwork} says that
+\begin{equation}\label{Dshort}
+S(mp^r)\equiv\chi\,S(mp^{r-1}),\qquad\Ss(mp^r)\equiv\Ss(mp^{r-1})\pmod{p^{2r}},
+\end{equation}
+with the condition $m<p/2$ in the second case. The power of $8$ in \eqref{D1} has been absorbed in the definition of $S$.
+
+\begin{lemma}\label{lem:Sforms}
+For every $x\ge1$,
+\begin{align}
+S(x)&=\sum_{k=0}^{x-1}\frac{(1-x)_k(\frac12-x)_k^2}{k!^2\,(1-2x)_k},\label{S1}\\
+\Ss(x)&=\frac2{\binom{2x}x}\sum_{k=0}^x\frac{(-x)_k(x)_k(\frac12-x)_k}{(\frac12)_k^2\,k!} .\label{S2}
+\end{align}
+\end{lemma}
+\begin{proof}
+We use the terminating transformation
+\begin{equation}\label{trans}
+\pFq{-M,\,a,\,b}{d,\,e}=\frac{(e-b)_M}{(e)_M}\;\pFq{-M,\,d-a,\,b}{d,\,b-e-M+1},
+\end{equation}
+which is standard \cite[Section 3.3]{AAR}. Here is a short proof. By the Chu--Vandermonde identity, $\frac{(a)_k}{(d)_k}=\sum_j\frac{(-k)_j(d-a)_j}{(d)_j\,j!}$. Insert this on the left side, interchange the sums, and evaluate the sum over $k\ge j$ by Chu--Vandermonde again. The result is
+\[
+\sum_j\frac{(-1)^j(-M)_j(b)_j(d-a)_j}{(d)_j\,j!}\cdot\frac{(e-b)_{M-j}}{(e)_M} .
+\]
+Since $(e-b)_{M-j}=(-1)^j(e-b)_M/(b-e-M+1)_j$, this is the right side of \eqref{trans}.
+
+Apply \eqref{trans} to \eqref{U} with $M=x-1$, $a=x+\frac12$, $b=\frac12-x$, $d=1$ and $e=\frac32$. Then $d-a=\frac12-x$ and $b-e-M+1=1-2x$. The factor in front is
+\[
+x\,2^{x-1}\,\frac{(x+1)_{x-1}}{(3/2)_{x-1}}=x\,2^{x-1}\cdot\frac{(2x-1)!}{x!}\cdot\frac{4^{x-1}(x-1)!}{(2x-1)!}=8^{x-1} .
+\]
+This is \eqref{S1}. For \eqref{S2}, put $m=x-1$ in \eqref{N} and use $(\frac32)_{x-1}=2(\frac12)_x$ and $x!/(\frac12)_x=4^x/\binom{2x}x$.
+\end{proof}
+
+\subsection{Definition of the \texorpdfstring{$q$}{q}-analogues}
+Write $(a;q)_k=\prod_{j=0}^{k-1}(1-aq^j)$ and $(a,b;q)_k=(a;q)_k(b;q)_k$. We define
+\begin{align}
+S_q(x)&=\sum_{k=0}^{x-1}T_q(x,k),&T_q(x,k)&=\frac{(q^{2-2x};q^2)_k\,(q^{1-2x};q^2)_k^2}{(q^2;q^2)_k^2\,(q^{2-4x};q^2)_k}\;q^{2k},\label{Sq}\\
+\Ss_q(x)&=2\,B_q(x)\sum_{k=0}^x\Ts_q(x,k),&\Ts_q(x,k)&=\frac{(q^{-2x},q^{2x},q^{1-2x};q^2)_k}{(q;q^2)_k^2\,(q^2;q^2)_k}\;q^{2k},\label{Ssq}
+\end{align}
+where
+\begin{equation}\label{Bq}
+B_q(x)=\prod_{i=1}^x\frac{1-q^{2i}}{1-q^{2x+2i}} .
+\end{equation}
+These arise from \eqref{S1} and \eqref{S2} in the usual way: a factor $c$ is replaced by $1-q^{2c}$, and there is a factor $q^{2k}$. In each term the numerator and the denominator have the same number of factors of the form $1-q^e$ with $e\ne0$. Since $(1-q^e)/(1-q^{e'})\to e/e'$ as $q\to1$,
+\begin{equation}\label{qto1}
+\lim_{q\to1}S_q(x)=S(x),\qquad\lim_{q\to1}\Ss_q(x)=\Ss(x) .
+\end{equation}
+In particular $S_q(x)$ and $\Ss_q(x)$ are regular at $q=1$. (If a numerator factor has $e=0$, the term is zero. This happens only for $k>x$, outside the range of summation.)
+
+\begin{theorem}\label{thm:q}
+Let $n\ge1$ be odd and let $m\ge1$. Then, modulo $\Phi_n(q)^2$,
+\begin{align}
+S_q(mn)&\equiv(-1)^{\frac{n-1}2}\,q^{\frac{n^2-1}4-mn(n-1)}\;S_{q^{n^2}}(m),\label{q1}\\
+\Ss_q(mn)&\equiv\Ss_{q^{n^2}}(m) .\label{q2}
+\end{align}
+\end{theorem}
+
+Here $S_{q^{n^2}}(m)$ means that $q$ is replaced by $q^{n^2}$ in $S_q(m)$. Near a primitive $n$th root of unity the variable $q^{n^2}$ is close to $1$, so by \eqref{qto1} the right sides are regular there. The theorem includes the statement that the left sides are regular too. The integer $n$ need not be prime. This is essential, because we shall use $n=p^j$. The proof is given in Section \ref{sec:qproof}. For $m=1$ we have $S_q(1)=1$, and \eqref{q1} becomes $S_q(n)\equiv(-1)^{(n-1)/2}q^{(n^2-1)/4-n(n-1)}$.
+
+\section{From the \texorpdfstring{$q$}{q}-congruences to Theorem \ref{thm:dwork}}\label{sec:deduce}
+
+\subsection{Why an additional idea is needed}
+It is tempting to argue as follows. Compare $S_q(mp^r)$ with $S_{q^p}(mp^{r-1})$, use \eqref{q1} at primitive $p^j$th roots of unity for $j=1,\dots,r$, and set $q=1$. At a primitive $p^j$th root of unity, \eqref{q1} with $n=p^j$ expresses $S_q(mp^r)$ through $S_{q^{N}}(mp^{r-j})$ with $N=p^{2j}$. For the second function one uses \eqref{q1} with $n=p^{j-1}$ and with $q^p$ in place of $q$. This gives $S_{q^{N'}}(mp^{r-j})$ with
+\[
+N'=p\cdot p^{2(j-1)}=p^{2j-1}\ne p^{2j}=N .
+\]
+Both $q^N$ and $q^{N'}$ are close to $1$, but they differ to first order, and so in general do the two values. We only know the congruence modulo the \emph{square} of $\Phi_{p^j}(q)$, so a first-order discrepancy cannot be ignored.
+
+The remedy is to symmetrise under $q\mapsto q^{-1}$. If $f(t)$ is an even function that is smooth at $t=0$, then $f(t)=f(0)+O(t^2)$. Hence $f(N\eta)$ and $f(N'\eta)$ agree up to $O(\eta^2)$ for any $N$ and $N'$. This is all we need.
+
+\subsection{Symmetrisation}
+The power of $q$ in \eqref{q1} can be absorbed by a suitable monomial factor. To avoid fractional exponents, let $q=Q^4$ and put
+\begin{equation}\label{Shat}
+\hat S_Q(x)=Q^{1-4x}\,S_{Q^4}(x) .
+\end{equation}
+Multiply \eqref{q1} by $Q^{1-4mn}$. On the right the total exponent of $Q$ is
+\[
+1-4mn+(n^2-1)-4mn(n-1)=n^2(1-4m),
+\]
+so \eqref{q1} takes the form
+\begin{equation}\label{q1hat}
+\hat S_Q(mn)\equiv(-1)^{\frac{n-1}2}\,\hat S_{Q^{n^2}}(m)\pmod{\Phi_n(Q)^2} .
+\end{equation}
+Here we used that $n$ is odd. If $Q$ runs through the primitive $n$th roots of unity, then so does $q=Q^4$, and a double zero in $q$ gives a double zero in $Q$. Now define
+\begin{equation}\label{A}
+A_Q(x)=\hf\big(\hat S_Q(x)+\hat S_{Q^{-1}}(x)\big),\qquad
+\As_Q(x)=\hf\big(\Ss_{Q^4}(x)+\Ss_{Q^{-4}}(x)\big) .
+\end{equation}
+By \eqref{qto1}, $A_1(x)=S(x)$ and $\As_1(x)=\Ss(x)$.
+
+\begin{lemma}\label{lem:const}
+Let $n\ge1$ be odd and $m\ge1$. Then
+\begin{equation}\label{const}
+A_Q(mn)\equiv(-1)^{\frac{n-1}2}\,S(m),\qquad\As_Q(mn)\equiv\Ss(m)\pmod{\Phi_n(Q)^2} .
+\end{equation}
+The right sides are constants, not functions of $Q$.
+\end{lemma}
+\begin{proof}
+Let $\xi$ be a primitive $n$th root of unity and let $Q=\xi e^\eta$ with $\eta\to0$. Then $Q^{n^2}=e^{n^2\eta}$. The point $Q^{-1}=\xi^{-1}e^{-\eta}$ is also close to a primitive $n$th root of unity. We may therefore apply \eqref{q1hat} at $Q$ and at $Q^{-1}$, with an error $O(\eta^2)$ in both cases. Taking the mean of the two results,
+\[
+A_Q(mn)=(-1)^{\frac{n-1}2}\cdot\hf\big(\hat S_{e^{n^2\eta}}(m)+\hat S_{e^{-n^2\eta}}(m)\big)+O(\eta^2)=(-1)^{\frac{n-1}2}A_{e^{n^2\eta}}(m)+O(\eta^2) .
+\]
+The function $t\mapsto A_{e^t}(m)$ is even and regular at $t=0$, with value $S(m)$. So $A_{e^{n^2\eta}}(m)=S(m)+O(\eta^2)$. The second congruence follows from \eqref{q2} in the same way.
+\end{proof}
+
+\subsection{Vanishing at all \texorpdfstring{$p$}{p}-power roots of unity}
+Fix an odd prime $p$ and integers $m,r\ge1$, and consider
+\begin{equation}\label{F}
+F(Q)=A_Q(mp^r)-\chi\,A_{Q^p}(mp^{r-1}),\qquad F^*(Q)=\As_Q(mp^r)-\As_{Q^p}(mp^{r-1}) .
+\end{equation}
+
+\begin{proposition}\label{prop:vanish}
+$F(Q)$ and $F^*(Q)$ vanish to order at least $2$ at every primitive $p^j$th root of unity, for $j=1,\dots,r$.
+\end{proposition}
+\begin{proof}
+Let $1\le j\le r$. Since $p$ is odd, $(-1)^{(p^j-1)/2}=\chi^j$. Lemma \ref{lem:const} with $n=p^j$, and with $mp^{r-j}$ in place of $m$, gives
+\[
+A_Q(mp^r)\equiv\chi^jS(mp^{r-j})\pmod{\Phi_{p^j}(Q)^2} .
+\]
+Next use the lemma with $n=p^{j-1}$, with $mp^{r-j}$ in place of $m$, and with $Q^p$ in place of $Q$. If $Q$ is near a primitive $p^j$th root of unity, then $Q^p$ is near a primitive $p^{j-1}$th root of unity, and
+\[
+A_{Q^p}(mp^{r-1})\equiv\chi^{j-1}S(mp^{r-j})\pmod{\Phi_{p^j}(Q)^2} .
+\]
+For $j=1$ this uses the lemma with $n=1$, which only says that $A_{e^t}(x)=S(x)+O(t^2)$. Multiplying by $\chi$ and subtracting shows that $F$ vanishes to second order. The argument for $F^*$ is the same, without signs.
+\end{proof}
+
+\subsection{Denominators}\label{sec:den}
+We now want to put $Q=1$. If $F$ were a polynomial with integer coefficients, Proposition \ref{prop:vanish} would show that it is divisible in $\Z[Q]$ by the monic polynomial
+\[
+\Psi(Q)=\prod_{j=1}^r\Phi_{p^j}(Q)^2,\qquad\Psi(1)=p^{2r},
+\]
+and $F(1)$ would be divisible by $p^{2r}$. Since $F$ has denominators, we must determine them.
+
+\begin{lemma}\label{lem:den}
+Let $x\ge1$.
+\begin{enumerate}
+\item[(i)] $S_q(x)$ can be written as $f(q)/\big(q^cD(q)\big)$ with $f\in\Z[q]$, $c\ge0$, and $D$ a product of cyclotomic polynomials $\Phi_d(q)$ with $d$ even.
+\item[(ii)] $\Ss_q(x)$ can be written as $f^*(q)/\big(q^cD^*(q)\big)$ with $f^*\in\Z[q]$, $c\ge0$, and $D^*$ a product of cyclotomic polynomials $\Phi_d(q)$. Each odd $d$ that occurs satisfies $d\le2x$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) Put $L=2x-1$. The odd and the even factors combine to $(q^{1-2x};q^2)_k(q^{2-2x};q^2)_k=(q^{-L};q)_{2k}$. Moreover $(q^{-2L};q^2)_k=(q^{-L};q)_k(-q^{-L};q)_k$. Hence
+\[
+\frac{(q^{2-2x};q^2)_k(q^{1-2x};q^2)_k}{(q^{2-4x};q^2)_k}=\frac{(q^{-L};q)_{2k}}{(q^{-L};q)_k(-q^{-L};q)_k}=\frac{(q^{k-L};q)_k}{(-q^{-L};q)_k} .
+\]
+Up to a sign and a power of $q$, the numerator $(q^{k-L};q)_k$ equals $(1-q^{L-k})(1-q^{L-k-1})\cdots(1-q^{L-2k+1})$, which is $(q;q)_k$ times the Gaussian binomial coefficient $\binom{L-k}{k}_q\in\Z[q]$. Since $(q^2;q^2)_k=(q;q)_k(-q;q)_k$, we obtain
+\begin{equation}\label{Tfac}
+T_q(x,k)=\pm q^{c'}\,\binom{2x-1-k}{k}_{\!q}\cdot\frac1{(-q;q)_k\,(-q^{1-2x};q)_k}\cdot\frac{(q^{1-2x};q^2)_k}{(q^2;q^2)_k}
+\end{equation}
+for some integer $c'$. We examine the two fractions.
+\begin{itemize}
+\item Up to a power of $q$, each factor of $(-q;q)_k(-q^{1-2x};q)_k$ is $2$ or $1+q^i$ with $i\ge1$. The value $2$ does not occur, because $1\le2x-1-j$ for $0\le j<k\le x-1$. And $1+q^i=(1-q^{2i})/(1-q^i)$ is the product of the $\Phi_d(q)$ with $d\mid2i$ and $d\nmid i$. All these $d$ are even.
+\item Let $d$ be odd. In $(q^2;q^2)_k$ the factor $\Phi_d$ occurs once for each $i\le k$ with $d\mid2i$, that is, with $d\mid i$. This makes $\lfloor k/d\rfloor$ times. In the numerator it occurs once for each multiple of $d$ among the $k$ consecutive odd numbers $2x-1,2x-3,\dots,2x-2k+1$. As $d$ is odd, every $d$ consecutive odd numbers contain exactly one multiple of $d$. So $\Phi_d$ occurs at least $\lfloor k/d\rfloor$ times in the numerator. Hence the second fraction has only $\Phi_d$ with $d$ even in its denominator.
+\end{itemize}
+Summing over $k$ proves (i).
+
+(ii) The factors in the denominators of $B_q(x)$ and of $\Ts_q(x,k)$ are $1-q^{2i}$ with $1\le i\le2x$ and $1-q^{2i-1}$ with $1\le i\le x$. An odd $d$ with $\Phi_d(q)\mid1-q^{2i}$ divides $i$, so $d\le2x$. An odd $d$ with $\Phi_d(q)\mid1-q^{2i-1}$ satisfies $d\le2x-1$.
+\end{proof}
+
+For instance, the reduced denominators of $S_q(3)$ and $\Ss_q(3)$ are, up to powers of $q$, equal to $\Phi_2^4\Phi_4^2\Phi_8\Phi_{10}$ and $\Phi_4\Phi_5\Phi_8\Phi_{10}\Phi_{12}$. The factor $\Phi_5$ corresponds to the $5$ in the denominator of $\Ss(3)=\frac{363}{10}$.
+
+\subsection{Proof of Theorem \ref{thm:dwork}}
+(a) By Lemma \ref{lem:den}(i), $F(Q)=f(Q)/\big(2Q^cD(Q)\big)$ with $f\in\Z[Q]$. Here $D(Q)$ is a product of polynomials $\Phi_d(Q^4)$ and $\Phi_d(Q^{4p})$ with $d$ even. The substitution $q\mapsto q^{-1}$ changes such factors only by units $\pm q^i$. If $d$ is even, then $\Phi_d$ has no zero at a root of unity of odd order. So $D(Q)$ does not vanish at roots of unity of order $p^j$, and $D(1)$ is a power of $2$ by \eqref{Phi1}. By Proposition \ref{prop:vanish}, $f$ is divisible by $\Psi$ in $\Q[Q]$. As $\Psi$ is monic with integer coefficients, $f=\Psi f_1$ with $f_1\in\Z[Q]$. Setting $Q=1$,
+\[
+S(mp^r)-\chi S(mp^{r-1})=F(1)=\frac{p^{2r}f_1(1)}{2D(1)},
+\]
+and $2D(1)$ is a power of $2$. This is the first congruence in \eqref{Dshort}, that is, \eqref{D1}.
+
+(b) Assume $m<p/2$ and write $F^*(Q)=f^*(Q)/\big(2Q^cD^*(Q)\big)$ as in Lemma \ref{lem:den}(ii), in lowest terms with respect to cyclotomic factors. This is possible with $f^*\in\Z[Q]$, because cyclotomic polynomials are monic. We claim that $D^*$ contains no factor $\Phi_{p^j}(Q)$ with $j\ge0$.
+\begin{itemize}
+\item For $j=0$ this holds because $F^*$ is regular at $Q=1$, by \eqref{qto1}.
+\item For $1\le j\le r$ it holds because $F^*$ is regular at primitive $p^j$th roots of unity, by Proposition \ref{prop:vanish}.
+\item Let $j\ge r+1$. By Lemma \ref{lem:den}(ii), a pole of $\As_Q(mp^r)$ at a primitive $p^j$th root of unity would require $p^j\le2mp^r$. But $2mp^r<p^{r+1}$ by our assumption. If $Q$ has order $p^j$, then $Q^p$ has order $p^{j-1}$, so a pole of $\As_{Q^p}(mp^{r-1})$ would require $p^{j-1}\le2mp^{r-1}<p^r$. This is impossible as well.
+\end{itemize}
+So $D^*(Q)$ is a product of polynomials $\Phi_d(Q)$ where $d$ is not a power of $p$. By \eqref{Phi1}, $D^*(1)$ is prime to $p$. As in (a), $f^*=\Psi f_1^*$ with $f_1^*\in\Z[Q]$, and $\Ss(mp^r)-\Ss(mp^{r-1})=F^*(1)=p^{2r}f^*_1(1)/\big(2D^*(1)\big)$ is divisible by $p^{2r}$. This is \eqref{D2}. \qed
+
+\subsection{Proof of Corollary \ref{cor:limit}}
+By \eqref{Dshort} with $m=1$ and by $S(1)=1$, every $S(p^r)$ is a $p$-adic unit. Hence so is $U_{p^r-1}=8^{p^r-1}S(p^r)$. Likewise $\Ss(1)=3$ shows that every $\Ss(p^r)$ is $p$-integral. Here $m=1<p/2$ is allowed for every odd prime, including $p=3$. Dividing the two congruences in \eqref{Dshort} gives
+\[
+p^r\pi_{p^r-1}=\frac{\Ss(p^r)}{S(p^r)}\equiv\chi\,\frac{\Ss(p^{r-1})}{S(p^{r-1})}=\chi\,p^{r-1}\pi_{p^{r-1}-1}\pmod{p^{2r}} .
+\]
+So the differences of consecutive terms of the sequence $\chi^rp^r\pi_{p^r-1}$ tend to $0$ $p$-adically, and the sequence converges in $\Z_p$. The terms with $r\ge1$ all agree modulo $p^4$. For $p>3$ the last claim therefore follows from Corollary \ref{cor:pi}. \qed
+
+\begin{example}
+Let $p=3$, $m=1$ and $r=1$. Then $\chi=-1$. We have $S(3)+S(1)=\frac{493}{128}+1=\frac{621}{128}$ with $621=3^3\cdot23$, and $\Ss(3)-\Ss(1)=\frac{363}{10}-3=\frac{333}{10}$ with $333=3^2\cdot37$. Both are divisible by $3^2$, as they should be.
+\end{example}
+
+\begin{remark}\label{rem:sharp}
+The exponent $2r$ in \eqref{D1} is optimal in general. For $p=7$, $m=1$ and $r=1,2,3$, the difference of the two sides has $7$-adic valuation exactly $2r$. The condition $m<p/2$ in part (b) cannot simply be omitted. For $p=5$, $m=3$ and $r=1$, the difference $\Ss(15)-\Ss(3)$ is divisible by $5$ but not by $25$. In that case $\Phi_{25}$ can occur in the denominator, since $25\le2\cdot15$.
+\end{remark}
+
+\section{Proof of Theorem \ref{thm:q}}\label{sec:qproof}
+
+\subsection{Local computation at a root of unity}
+Let $n$ be odd, $\nu=(n-1)/2$, and let $\zeta$ be a primitive $n$th root of unity. We put
+\[
+q=\zeta e^\varepsilon
+\]
+and compute modulo $\varepsilon^2$. Doing this for every $\zeta$ is the same as computing modulo $\Phi_n(q)^2$. For $n=1$ there is nothing to prove, so let $n\ge3$.
+
+A factor $1-q^e$ behaves in one of two ways. If $n\mid e$ and $e\neq0$, then $q^e=e^{e\varepsilon}$ and the factor has a simple zero at $\varepsilon=0$. If $n\nmid e$, it is a unit, meaning that it has a finite nonzero value at $\varepsilon=0$. For units we need to know the effect of adding a multiple of $n$ to the exponent. For $n\nmid s$ put
+\begin{equation}\label{gdef}
+g(s)=\frac{\zeta^s}{\zeta^s-1} .
+\end{equation}
+Then $q^{s+cn}=q^se^{cn\varepsilon}$ gives, for every integer $c$,
+\begin{equation}\label{shift}
+1-q^{s+cn}\equiv(1-q^s)\big(1+cn\varepsilon\,g(s)\big)\pmod{\varepsilon^2} .
+\end{equation}
+The function $g$ depends only on $s$ modulo $n$, and $g(s)+g(-s)=1$. Pairing $s$ with $-s$, we see that the sum of $g$ over all nonzero residues modulo $n$ is $\nu$. Put
+\begin{equation}\label{GK}
+G_b=\sum_{u=1}^bg(2u),\qquad K_b=\sum_{s=0}^{b-1}g(2s+1)\qquad(0\le b\le\nu),\qquad G=G_\nu .
+\end{equation}
+These are $q$-analogues of $H_b$ and $O_b$. Since $2s+1\equiv-2(\nu-s)\pmod n$,
+\begin{equation}\label{Knu}
+K_\nu=\sum_{u=1}^\nu g(-2u)=\nu-G .
+\end{equation}
+
+\subsection{Three lemmas}
+The first lemma compares a full period of odd exponents with a full period of even exponents.
+
+\begin{lemma}\label{lem:C}
+Modulo $\varepsilon^2$,
+\[
+C:=\frac{\displaystyle\prod_{0\le s\le2\nu,\ s\neq\nu}(1-q^{2s+1})}{\displaystyle\prod_{s=1}^{n-1}(1-q^{2s})}\equiv1+n\varepsilon\,(2G-\nu) .
+\]
+\end{lemma}
+\begin{proof}
+Let $\Pi=\prod_{u=1}^\nu(1-q^{2u})(1-q^{-2u})$. In the numerator write $2s+1=n+2u$ with $u\in\{\pm1,\dots,\pm\nu\}$. By \eqref{shift} it equals $\Pi\,(1+n\varepsilon\sum_ug(2u))=\Pi\,(1+n\varepsilon\nu)$, because the numbers $2u$ run through all nonzero residues. In the denominator, pair $2s=2u$ with $2s=2n-2u$ for $1\le u\le\nu$. By \eqref{shift} it equals $\Pi\,(1+2n\varepsilon\sum_{u=1}^\nu g(-2u))=\Pi\,(1+2n\varepsilon(\nu-G))$. Dividing gives $1+n\varepsilon(\nu-2\nu+2G)$.
+\end{proof}
+
+The second lemma is a $q$-analogue of $\sum_k\binom{2k}k^2/16^k\equiv\chi$ and of two companion sums with harmonic numbers. The first part is essentially due to Guo and Zeng \cite{GuoZeng}.
+
+\begin{lemma}\label{lem:three}
+For $0\le b\le\nu$ let $\tau_b=(q;q^2)_b/(q^2;q^2)_b$. Then
+\begin{align}
+\sigma:=\sum_{b=0}^\nu\tau_b^2\,q^{2b}&\equiv(-1)^\nu q^{\frac{n^2-1}4}\pmod{\varepsilon^2},\label{s1}\\
+\sum_{b=0}^\nu\tau_b^2\,q^{2b}K_b&\equiv\sigma\,G\pmod\varepsilon,\label{s2}\\
+\sum_{b=0}^\nu\tau_b^2\,q^{2b}G_b&\equiv\sigma\,(2G-\nu)\pmod\varepsilon .\label{s3}
+\end{align}
+\end{lemma}
+\begin{proof}
+All three follow from the $q$-Chu--Vandermonde formula \cite[(1.5.3)]{GR}, written with base $q^2$:
+\begin{equation}\label{qCV}
+\sum_{b=0}^\nu\frac{(q^{-2\nu},y;q^2)_b}{(q^2,c;q^2)_b}\,q^{2b}=\frac{(c/y;q^2)_\nu}{(c;q^2)_\nu}\,y^\nu .
+\end{equation}
+
+For \eqref{s1} take $y=q^{1+n}$ and $c=q^2$, and note that $q^{-2\nu}=q^{1-n}$. By \eqref{shift}, the first-order terms of $1-q^{s+n}$ and $1-q^{s-n}$ cancel in the product. So $(q^{1-n},q^{1+n};q^2)_b\equiv(q;q^2)_b^2$, and the left side of \eqref{qCV} is $\sigma$. On the right, $(q^{-2\nu};q^2)_\nu=(-1)^\nu q^{-\nu(\nu+1)}(q^2;q^2)_\nu$. The total exponent of $q$ is $(1+n)\nu-\nu(\nu+1)=\nu(\nu+1)=\frac{n^2-1}4$.
+
+For \eqref{s2} and \eqref{s3} we may put $q=\zeta$. Then $q^{-2\nu}=\zeta$. In \eqref{qCV} put $c=\zeta^2$ and take the derivative with respect to $\log y$ at $y=\zeta$. Since $\frac{\partial}{\partial\log y}\log(1-y\zeta^{2s})=g(2s+1)$ at $y=\zeta$, the left side becomes $\sum\tau_b^2\zeta^{2b}K_b$. The logarithmic derivative of the right side is $-K_\nu+\nu=G$, by \eqref{Knu}. This proves \eqref{s2}. Similarly, put $y=\zeta$ and take the derivative with respect to $\log c$ at $c=\zeta^2$. The left side becomes $-\sum\tau_b^2\zeta^{2b}G_b$, and the logarithmic derivative of the right side is $K_\nu-G=\nu-2G$. This proves \eqref{s3}.
+\end{proof}
+
+The third lemma is needed only for $\Ss_q$.
+
+\begin{lemma}\label{lem:V}
+At $q=\zeta$,
+\[
+\sum_{b=\nu+1}^{n-1}v_b=-G,\qquad\text{where}\quad
+v_b=\frac{(q^2;q^2)_{b-1}\;q^{2b}}{(1-q^{2b})\displaystyle\prod_{0\le s<b,\ s\ne\nu}(1-q^{2s+1})} .
+\]
+\end{lemma}
+\begin{proof}
+Let $b=\nu+1+i$ with $0\le i<\nu$. We use $\zeta^{2\nu}=\zeta^{-1}$ and treat the parts of $v_b$ separately.
+\begin{itemize}
+\item $(\zeta^2;\zeta^2)_{b-1}=(\zeta^2;\zeta^2)_\nu\,(\zeta;\zeta^2)_i$ and $\zeta^{2b}=\zeta^{2i+1}$.
+\item The factors of the product with $s<\nu$ give $\prod_{u=1}^\nu(1-\zeta^{-2u})=(-1)^\nu\zeta^{-\nu(\nu+1)}(\zeta^2;\zeta^2)_\nu$, and those with $s>\nu$ give $(\zeta^2;\zeta^2)_i$.
+\end{itemize}
+Hence, with $(\zeta;\zeta^2)_i=(\zeta^{-2\nu};\zeta^2)_i$,
+\[
+v_b=(-1)^\nu\zeta^{\nu(\nu+1)}\,\frac{(\zeta^{-2\nu};\zeta^2)_i}{(\zeta^2;\zeta^2)_i}\cdot\frac{\zeta^{2i+1}}{1-\zeta^{2i+1}} .
+\]
+Put $R=\zeta^2$ and $i=\nu-l$ with $1\le l\le\nu$. Then $\zeta^{2i+1}=R^{-l}$, and
+\[
+\frac{(R^{-\nu};R)_i}{(R;R)_i}=(-1)^i\binom\nu i_{\!R}R^{\frac{i(i-1)}2-\nu i}=(-1)^{\nu-l}\binom\nu l_{\!R}R^{\frac{l(l+1)}2-\frac{\nu(\nu+1)}2} .
+\]
+Since $\frac{R^{-l}}{1-R^{-l}}=-\frac1{1-R^l}$, everything combines to $v_b=(-1)^{l-1}\binom\nu l_RR^{l(l+1)/2}/(1-R^l)$. The lemma now follows from the identity
+\begin{equation}\label{VHid}
+\sum_{l=1}^\nu(-1)^{l-1}\binom\nu l_{\!R}\frac{R^{l(l+1)/2}}{1-R^l}=\sum_{l=1}^\nu\frac{R^l}{1-R^l},
+\end{equation}
+because $\frac{R^l}{1-R^l}=-g(2l)$. Identity \eqref{VHid} is due to Van Hamme; see \cite{Dilcher} for its history and for generalisations. It can be proved by induction on $\nu$. From
+\[
+\binom\nu l_{\!R}-\binom{\nu-1}l_{\!R}=R^{\nu-l}\binom{\nu-1}{l-1}_{\!R}=R^{\nu-l}\,\frac{1-R^l}{1-R^\nu}\binom\nu l_{\!R}
+\]
+the left side increases by $\frac{R^\nu}{1-R^\nu}\sum_{l=1}^\nu(-1)^{l-1}\binom\nu l_RR^{l(l-1)/2}$. By the $q$-binomial theorem this sum is $1$. The denominators do not vanish, since $R$ has order $n>\nu$.
+\end{proof}
+
+\subsection{Proof of \eqref{q1}}
+Write the summation index of $S_q(mn)$ as $k=an+b$ with $0\le a<m$ and $0\le b<n$.
+
+\emph{Step 1: the factors that vanish at $\varepsilon=0$.} These are the factors $1-q^e$ with $n\mid e$. Table \ref{tab:van} lists them.
+\begin{table}[ht]
+\centering
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Symbol in $T_q(mn,k)$&exponents $e$&those divisible by $n$\\
+\midrule
+$(q^{2-2mn};q^2)_k$&$2j-2mn$, $1\le j\le k$&$n(2i-2m)$, $1\le i\le a$\\
+$(q^{1-2mn};q^2)_k$&$2j+1-2mn$, $0\le j<k$&$n(2i+1-2m)$, $0\le i<a$; also $i=a$ if $b>\nu$\\
+$(q^2;q^2)_k$&$2j$, $1\le j\le k$&$2in$, $1\le i\le a$\\
+$(q^{2-4mn};q^2)_k$&$2j-4mn$, $1\le j\le k$&$n(2i-4m)$, $1\le i\le a$\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{Vanishing factors of $T_q(mn,an+b)$.}\label{tab:van}
+\end{table}
+
+\noindent Together with the part $q^{2an}$ of $q^{2k}=q^{2an}q^{2b}$, these factors are exactly $T_{q^n}(m,a)$, multiplied by $(1-q^{(2a+1-2m)n})^2$ if $b>\nu$. The function $T_{q^n}(m,a)$ is regular at $\varepsilon=0$, and the additional square is $O(\varepsilon^2)$. So all terms with $b>\nu$ vanish modulo $\varepsilon^2$, and we may assume $b\le\nu$.
+
+\emph{Step 2: the units.} We compare every unit with the corresponding factor without multiples of $n$ in the exponent, using \eqref{shift}.
+\begin{itemize}
+\item The quotient $(q^{2-2mn};q^2)_k/(q^{2-4mn};q^2)_k$ contributes $1+2mn\varepsilon\sum g(2j)$, summed over $j\le k$ with $n\nmid j$. A complete period gives $\nu$, and so the contribution is $1+2mn\varepsilon\,(a\nu+G_b)$.
+\item In $(q^{1-2mn};q^2)_k/(q^2;q^2)_k$, the $i$th complete period ($0\le i<a$) contributes
+\[
+C\cdot\frac{1+2(i-m)n\varepsilon\,\nu}{1+2in\varepsilon\,\nu}\equiv C\,(1-2mn\varepsilon\,\nu) .
+\]
+This quotient occurs squared. By Lemma \ref{lem:C}, the $a$ complete periods contribute $1+2an\varepsilon(2G-\nu)-4amn\varepsilon\,\nu$.
+\item The incomplete last period of the same squared quotient contributes $\tau_b^2\big(1+4(a-m)n\varepsilon K_b-4an\varepsilon G_b\big)$.
+\end{itemize}
+
+\emph{Step 3: summation over $b$.} Multiply the three contributions and the remaining factor $q^{2b}$, and sum over $0\le b\le\nu$ using Lemma \ref{lem:three}. The result is $\sigma\,(1+n\varepsilon\,\Theta)$, where
+\[
+\Theta=2ma\nu+2m(2G-\nu)+2a(2G-\nu)-4am\nu+4(a-m)G-4a(2G-\nu) .
+\]
+The coefficient of $G$ is $4m+4a+4(a-m)-8a=0$. This cancellation is the heart of the matter, because $G$ is the only quantity that depends on the choice of $\zeta$. What remains is $\Theta=2\nu\,(a-am-m)$. As $2\nu=n-1$, we have shown
+\begin{equation}\label{mid}
+S_q(mn)\equiv\sigma\sum_{a=0}^{m-1}T_{q^n}(m,a)\Big(1+n(n-1)\,\varepsilon\,\big(a(1-m)-m\big)\Big)\pmod{\varepsilon^2} .
+\end{equation}
+
+\emph{Step 4: from $q^n$ to $q^{n^2}$.} From $1-e^{ct}=-ct\big(1+\frac{ct}2+O(t^2)\big)$ one obtains
+\[
+T_{e^t}(m,a)=T_1(m,a)\big(1+\lambda t+O(t^2)\big),\qquad T_1(m,a)=\lim_{q\to1}T_q(m,a),
+\]
+where $\lambda$ is half the sum of the exponents in the numerator minus half the sum of those in the denominator, plus $2a$ from the factor $q^{2a}$. Hence
+\[
+\lambda=\hf\sum_{i=0}^{a-1}\big[(2-2m+2i)+2(1-2m+2i)-2(2+2i)-(2-4m+2i)\big]+2a=-a(1+m)+2a=a(1-m) .
+\]
+With $t=n\varepsilon$ and $t=n^2\varepsilon$ this gives $T_{q^{n^2}}(m,a)\equiv T_{q^n}(m,a)\big(1+n(n-1)\varepsilon\,a(1-m)\big)$. Also $q^{-mn(n-1)}=e^{-mn(n-1)\varepsilon}\equiv1-mn(n-1)\varepsilon$, because $\zeta^n=1$. So \eqref{mid} becomes
+\[
+S_q(mn)\equiv\sigma\,q^{-mn(n-1)}\sum_{a=0}^{m-1}T_{q^{n^2}}(m,a)=\sigma\,q^{-mn(n-1)}S_{q^{n^2}}(m),
+\]
+and \eqref{s1} completes the proof of \eqref{q1}. \qed
+
+\subsection{Proof of \eqref{q2}}
+\emph{The factor $B_q$.} We first show that $B_q(mn)\equiv B_{q^{n^2}}(m)$; compare \cite{Clark,Andrews} for congruences of this type for Gaussian binomial coefficients. In \eqref{Bq} with $x=mn$, the factors with $n\mid i$ form $B_{q^n}(m)$. By \eqref{shift} the others contribute $1-2mn\varepsilon\cdot m\nu=1-m^2n(n-1)\varepsilon$. As in Step 4 above, $B_{e^t}(m)=B_1(m)(1-m^2t+O(t^2))$, since half the sum of the differences of exponents is $\frac12\sum_{i=1}^m(-2m)=-m^2$. So the passage from $q^n$ to $q^{n^2}$ gives the same factor $1-m^2n(n-1)\varepsilon$.
+
+It remains to prove
+\begin{equation}\label{q2red}
+\sum_{k=0}^{mn}\Ts_q(mn,k)\equiv\sum_{a=0}^m\Ts_{q^{n^2}}(m,a)\pmod{\varepsilon^2} .
+\end{equation}
+Write $k=an+b$ with $0\le b<n$ and $0\le a\le m$, where $b=0$ if $a=m$.
+
+\emph{Orders of vanishing.} Table \ref{tab:ord} shows the number of factors that vanish at $\varepsilon=0$.
+\begin{table}[ht]
+\centering
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+&$b=0$&$1\le b\le\nu$&$\nu<b<n$\\
+\midrule
+$(q^{-2mn};q^2)_k$&$a$&$a+1$&$a+1$\\
+$(q^{2mn};q^2)_k$&$a$&$a+1$&$a+1$\\
+$(q^{1-2mn};q^2)_k$&$a$&$a$&$a+1$\\
+$(q;q^2)_k^2$ (denominator)&$2a$&$2a$&$2a+2$\\
+$(q^2;q^2)_k$ (denominator)&$a$&$a$&$a$\\
+\midrule
+order of $\Ts_q(mn,k)$&$0$&$2$&$1$\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{Orders of vanishing at $\varepsilon=0$.}\label{tab:ord}
+\end{table}
+
+\noindent So the terms with $1\le b\le\nu$ drop out. The terms with $b=0$ are needed to first order, and those with $b>\nu$ contribute only at first order.
+
+\emph{The terms with $b=0$.} The vanishing factors, together with $q^{2an}$, form $\Ts_{q^n}(m,a)$. The $i$th complete period of units ($0\le i<a$) contributes
+\[
+C^{-1}\Big(1+2n\varepsilon\,\nu\big[(i-m)+(i+m)+(i-m)-2i-i\big]\Big)=C^{-1}(1-2mn\varepsilon\,\nu) .
+\]
+Here the five terms in brackets come from the five rows of Table \ref{tab:ord}. The factor is $C^{-1}$ because, apart from the shifts, one even period and one odd period remain, the latter in the denominator:
+\[
+\frac{(\text{even})^2(\text{odd})}{(\text{odd})^2(\text{even})}=\frac{(\text{even})}{(\text{odd})} .
+\]
+By Lemma \ref{lem:C} the $a$ periods contribute $1+an\varepsilon(\nu-2G-2m\nu)$. As in Step 4 above, $\Ts_{e^t}(m,a)=\Ts_1(m,a)(1+\lambda^*t+O(t^2))$ with
+\[
+\lambda^*=\hf\sum_{i=0}^{a-1}\big[(2i-2m)+(2i+2m)+(2i+1-2m)-2(2i+1)-(2i+2)\big]+2a=\frac{a(1-2m)}2 .
+\]
+So the passage from $q^n$ to $q^{n^2}$ multiplies by $1+n(n-1)\varepsilon\lambda^*=1+an\varepsilon\,\nu(1-2m)$. Comparing the two factors,
+\begin{equation}\label{b0}
+\Ts_q(mn,an)\equiv\Ts_{q^{n^2}}(m,a)-2an\varepsilon\,G\;\Ts_1(m,a)\pmod{\varepsilon^2} .
+\end{equation}
+Unlike in the proof of \eqref{q1}, the quantity $G$ has not disappeared yet.
+
+\emph{The terms with $b>\nu$.} Let $0\le a<m$. Compared with $\Ts_{q^n}(m,a)$ there are the additional vanishing factors
+\[
+\frac{(1-q^{(2a-2m)n})(1-q^{(2a+2m)n})(1-q^{(2a+1-2m)n})}{(1-q^{(2a+1)n})^2}\equiv-n\varepsilon\,\frac{(2a-2m)(2a+2m)(2a+1-2m)}{(2a+1)^2} .
+\]
+Taking the limit $q\to1$ in the quotient of consecutive terms gives
+\[
+\frac{\Ts_1(m,a+1)}{\Ts_1(m,a)}=\frac{(2a-2m)(2a+2m)(2a+1-2m)}{(2a+1)^2(2a+2)} .
+\]
+So the product of $\Ts_{q^n}(m,a)$ and the additional factors is $-2(a+1)n\varepsilon\,\Ts_1(m,a+1)$ modulo $\varepsilon^2$. The units are now needed only at $\varepsilon=0$. Complete periods contribute $C^{\pm1}\equiv1$. In the incomplete period the exponents $2j$ with $1\le j<b$ occur twice in the numerator, those with $1\le j\le b$ occur once in the denominator, and the odd exponents occur once more in the denominator than in the numerator. With the factor $q^{2b}$ this is exactly $v_b$ from Lemma \ref{lem:V}. Hence
+\begin{equation}\label{bbig}
+\sum_{b=\nu+1}^{n-1}\Ts_q(mn,an+b)\equiv2(a+1)\,n\varepsilon\,G\;\Ts_1(m,a+1)\pmod{\varepsilon^2} .
+\end{equation}
+
+\emph{Conclusion.} Sum \eqref{b0} over $0\le a\le m$ and \eqref{bbig} over $0\le a<m$. With $a+1$ renamed as $a$, the contributions \eqref{bbig} are $2an\varepsilon G\,\Ts_1(m,a)$ for $1\le a\le m$. They cancel the last terms in \eqref{b0} exactly. This proves \eqref{q2red}, and with it \eqref{q2}. \qed
+
+\section{Numerical data and open problems}\label{sec:num}
+
+\subsection{Numerical checks}
+The proofs do not depend on computation beyond the polynomial identities \eqref{poly1} and \eqref{poly2}. As a safeguard, the statements were also tested by computer in exact rational arithmetic:
+\begin{itemize}
+\item Theorem \ref{thm:closed} for $m\le79$, and Theorem \ref{thm:p3} with Corollary \ref{cor:pi} for all primes $5\le p\le199$;
+\item Theorem \ref{thm:dwork} and Corollary \ref{cor:limit} for primes $3\le p<380$ and indices up to $760$ (for $r=1$ only with $m\le60$);
+\item the congruence \eqref{q1} at a primitive $n$th root of unity in a suitable finite field, for $n\in\{3,5,7,9,11,15,21\}$ and $m\le6$, and \eqref{q2} for $n\in\{3,5,7,9,15\}$ and $m\le4$.
+\end{itemize}
+
+\subsection{The limits \texorpdfstring{$L_p$}{L\_p}}
+By \eqref{D3}, the term $\chi^rp^r\pi_{p^r-1}$ agrees with $L_p$ modulo $p^{2r+2}$. Table \ref{tab:L} lists the first $p$-adic digits. The digits $3,0$ at the beginning, for $p>3$, and the third digit reflect the congruence $L_p\equiv3-\chi p^2E_{p-3}\pmod{p^3}$.
+
+\begin{table}[ht]
+\centering
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}rl@{\qquad\qquad}rl@{}}
+\toprule
+$p$&digits of $L_p$&$p$&digits of $L_p$\\
+\midrule
+$3$&$0,1,1,0,2,2,0,0,\dots$&$13$&$3,0,3,7,11,2,12,1,\dots$\\
+$5$&$3,0,1,3,1,1,4,2,\dots$&$17$&$3,0,9,14,16,10,\dots$\\
+$7$&$3,0,5,6,2,1,0,5,\dots$&$19$&$3,0,7,1,15,13,\dots$\\
+$11$&$3,0,10,0,0,2,3,8,\dots$&$23$&$3,0,22,7,9,14,\dots$\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{The expansion $L_p=d_0+d_1p+d_2p^2+\cdots$, with digits $d_0,d_1,d_2,\dots$}\label{tab:L}
+\end{table}
+
+\begin{problem}
+Identify the $p$-adic number $L_p$.
+\end{problem}
+The Euler number in the third digit suggests a relation with values of $p$-adic $L$-functions. The simplest guess is that $L_p$ equals $3-\chi p^2$ times the $p$-adic limit of the Euler numbers $E_{p^s(p-1)-2}$ as $s\to\infty$. It already fails modulo $p^4$ for $p=7,11,13$.
+
+\subsection{Further questions}
+\begin{problem}
+Find the next term in \eqref{D1}. Is there a formula modulo $p^{2r+1}$ for general $m$ and $r$, which for $m=r=1$ reduces to \eqref{T1}?
+\end{problem}
+For $r=1$, numerical experiments suggest that
+\[
+U_{mp-1}\equiv\chi\,8^{m(p-1)}U_{m-1}+\gamma_m\,p^2E_{p-3}\pmod{p^3},
+\]
+with rational numbers $\gamma_m$ that do not depend on $p$, the first ones being $\gamma_1=-5$, $\gamma_2=-326$ and $\gamma_3=-\frac{26793}2$.
+
+\begin{problem}
+Find a conceptual reason for the two cancellations of $G$ in Section \ref{sec:qproof}. Do other continued fractions in the same conservative matrix field have convergents that satisfy Dwork-type supercongruences?
+\end{problem}
+
+% Acknowledgements / declaration on the use of AI tools: to be completed by the author
+% in the form required by the chosen journal.
+
+\begin{thebibliography}{99}
+\bibitem{AZ} G.~Almkvist and D.~Zeilberger, \emph{The method of differentiating under the integral sign}, J. Symbolic Comput. \textbf{10} (1990), 571--591.
+\bibitem{Andrews} G.~E.~Andrews, \emph{$q$-analogs of the binomial coefficient congruences of Babbage, Wolstenholme and Glaisher}, Discrete Math. \textbf{204} (1999), 15--25.
+\bibitem{AAR} G.~E.~Andrews, R.~Askey and R.~Roy, \emph{Special Functions}, Encyclopedia Math. Appl. 71, Cambridge Univ. Press, Cambridge, 1999.
+\bibitem{Apery} R.~Ap\'ery, \emph{Irrationalit\'e de $\zeta(2)$ et $\zeta(3)$}, Ast\'erisque \textbf{61} (1979), 11--13.
+\bibitem{Beukers1} F.~Beukers, \emph{Some congruences for the Ap\'ery numbers}, J. Number Theory \textbf{21} (1985), 141--155.
+\bibitem{Beukers2} F.~Beukers, \emph{Another congruence for the Ap\'ery numbers}, J. Number Theory \textbf{25} (1987), 201--210.
+\bibitem{BeukersPi} F.~Beukers, \emph{A rational approach to $\pi$}, Nieuw Arch. Wiskd. (5) \textbf{1} (2000), 372--379.
+\bibitem{CS} M.~Chamberland and A.~Straub, \emph{Ap\'ery limits: experiments and proofs}, Amer. Math. Monthly \textbf{128} (2021), 811--824.
+\bibitem{CCC} S.~Chowla, J.~Cowles and M.~Cowles, \emph{Congruence properties of Ap\'ery numbers}, J. Number Theory \textbf{12} (1980), 188--190.
+\bibitem{Clark} W.~E.~Clark, \emph{$q$-analogue of a binomial coefficient congruence}, Internat. J. Math. Math. Sci. \textbf{18} (1995), 197--200.
+\bibitem{Dalzell} D.~P.~Dalzell, \emph{On $22/7$}, J. London Math. Soc. \textbf{19} (1944), 133--134.
+\bibitem{Dilcher} K.~Dilcher, \emph{Some $q$-series identities related to divisor functions}, Discrete Math. \textbf{145} (1995), 83--93.
+\bibitem{DBZ} R.~Dougherty-Bliss and D.~Zeilberger, \emph{Automatic conjecturing and proving of exact values of some infinite families of infinite continued fractions}, Ramanujan J. \textbf{61} (2023), 31--47.
+\bibitem{Dwork} B.~Dwork, \emph{$p$-adic cycles}, Inst. Hautes \'Etudes Sci. Publ. Math. \textbf{37} (1969), 27--115.
+\bibitem{Elimelech} R.~Elimelech, O.~David, C.~De la Cruz Mengual, R.~Kalisch, W.~Berndt, M.~Shalyt, M.~Silberstein, Y.~Hadad and I.~Kaminer, \emph{Algorithm-assisted discovery of an intrinsic order among mathematical constants}, Proc. Natl. Acad. Sci. USA \textbf{121} (2024), no.~25, e2321440121.
+\bibitem{GR} G.~Gasper and M.~Rahman, \emph{Basic Hypergeometric Series}, 2nd ed., Encyclopedia Math. Appl. 96, Cambridge Univ. Press, Cambridge, 2004.
+\bibitem{Gessel} I.~Gessel, \emph{Some congruences for Ap\'ery numbers}, J. Number Theory \textbf{14} (1982), 362--368.
+\bibitem{Gor} O.~Gorodetsky, \emph{$q$-congruences, with applications to supercongruences and the cyclic sieving phenomenon}, Int. J. Number Theory \textbf{15} (2019), 1919--1968.
+\bibitem{GorNew} O.~Gorodetsky, \emph{New representations for all sporadic Ap\'ery-like sequences, with applications to congruences}, Exp. Math. \textbf{32} (2023), 641--656.
+\bibitem{GuoDwork} V.~J.~W.~Guo, \emph{$q$-analogues of Dwork-type supercongruences}, J. Math. Anal. Appl. \textbf{487} (2020), 124022.
+\bibitem{GuoZeng} V.~J.~W.~Guo and J.~Zeng, \emph{Some $q$-analogues of supercongruences of Rodriguez-Villegas}, J. Number Theory \textbf{145} (2014), 301--316.
+\bibitem{GZ1} V.~J.~W.~Guo and W.~Zudilin, \emph{A $q$-microscope for supercongruences}, Adv. Math. \textbf{346} (2019), 329--358.
+\bibitem{GZ2} V.~J.~W.~Guo and W.~Zudilin, \emph{Dwork-type supercongruences through a creative $q$-microscope}, J. Combin. Theory Ser. A \textbf{178} (2021), 105362.
+\bibitem{Hata} M.~Hata, \emph{Rational approximations to $\pi$ and some other numbers}, Acta Arith. \textbf{63} (1993), 335--349.
+\bibitem{Lehmer} E.~Lehmer, \emph{On congruences involving Bernoulli numbers and the quotients of Fermat and Wilson}, Ann. of Math. (2) \textbf{39} (1938), 350--360.
+\bibitem{Lucas} S.~K.~Lucas, \emph{Approximations to $\pi$ derived from integrals with nonnegative integrands}, Amer. Math. Monthly \textbf{116} (2009), 166--172.
+\bibitem{Morley} F.~Morley, \emph{Note on the congruence $2^{4n}\equiv(-)^n(2n)!/(n!)^2$, where $2n+1$ is a prime}, Ann. of Math. \textbf{9} (1894/95), 168--170.
+\bibitem{Mortenson} E.~Mortenson, \emph{A supercongruence conjecture of Rodriguez-Villegas for a certain truncated hypergeometric function}, J. Number Theory \textbf{99} (2003), 139--147.
+\bibitem{Ni} H.-X.~Ni, \emph{A $q$-Dwork-type generalization of Rodriguez-Villegas' supercongruences}, Rocky Mountain J. Math. \textbf{51} (2021), 2179--2184.
+\bibitem{OSS} R.~Osburn, B.~Sahu and A.~Straub, \emph{Supercongruences for sporadic sequences}, Proc. Edinb. Math. Soc. (2) \textbf{59} (2016), 503--518.
+\bibitem{OZ} R.~Osburn and W.~Zudilin, \emph{On the (K.2) supercongruence of Van Hamme}, J. Math. Anal. Appl. \textbf{433} (2016), 706--711.
+\bibitem{vdP} A.~van der Poorten, \emph{A proof that Euler missed \dots\ Ap\'ery's proof of the irrationality of $\zeta(3)$}, Math. Intelligencer \textbf{1} (1979), 195--203.
+\bibitem{Raayoni} G.~Raayoni, S.~Gottlieb, Y.~Manor, G.~Pisha, Y.~Harris, U.~Mendlovic, D.~Haviv, Y.~Hadad and I.~Kaminer, \emph{Generating conjectures on fundamental constants with the Ramanujan Machine}, Nature \textbf{590} (2021), 67--73.
+\bibitem{RCP} Ramanujan Machine Group, \emph{Ramanujan Challenge proofs}, August 2026, available at \url{https://www.ramanujanmachine.com}.
+\bibitem{RCR} \emph{Ramanujan Challenge results: AI-assisted evaluation pipeline for multi-format proofs}, preprint, 2026, \href{https://arxiv.org/abs/2610.40551}{arXiv:2610.40551}.
+\bibitem{Raz} T.~Raz et al., \emph{From Euler to AI: unifying formulas for mathematical constants}, Advances in Neural Information Processing Systems 38 (NeurIPS 2025), \href{https://arxiv.org/abs/2502.17533}{arXiv:2502.17533}.
+\bibitem{RV} F.~Rodriguez-Villegas, \emph{Hypergeometric families of Calabi--Yau manifolds}, in: Calabi--Yau Varieties and Mirror Symmetry (Toronto, ON, 2001), Fields Inst. Commun. 38, Amer. Math. Soc., Providence, RI, 2003, pp.~223--231.
+\bibitem{Salikhov} V.~Kh.~Salikhov, \emph{On the irrationality measure of $\pi$}, Russian Math. Surveys \textbf{63} (2008), 570--572.
+\bibitem{RC} M.~Shalyt et al., \emph{The Ramanujan Challenge for AI}, preprint, 2026, \href{https://arxiv.org/abs/2607.09721}{arXiv:2607.09721}.
+\bibitem{StraubLj} A.~Straub, \emph{A $q$-analog of Ljunggren's binomial congruence}, Discrete Math. Theor. Comput. Sci. Proc. AO (FPSAC 2011), 897--902.
+\bibitem{Straub1} A.~Straub, \emph{Multivariate Ap\'ery numbers and supercongruences of rational functions}, Algebra Number Theory \textbf{8} (2014), 1985--2008.
+\bibitem{StraubPoly} A.~Straub, \emph{Supercongruences for polynomial analogs of the Ap\'ery numbers}, Proc. Amer. Math. Soc. \textbf{147} (2019), 1023--1036.
+\bibitem{SZ} A.~Straub and W.~Zudilin, \emph{Sums of powers of binomials, their Ap\'ery limits, and Franel's suspicions}, Int. Math. Res. Not. IMRN \textbf{2023}, no.~11, 9861--9879.
+\bibitem{Sun} Z.-W.~Sun, \emph{Super congruences and Euler numbers}, Sci. China Math. \textbf{54} (2011), 2509--2535.
+\bibitem{Swisher} H.~Swisher, \emph{On the supercongruence conjectures of van Hamme}, Res. Math. Sci. \textbf{2} (2015), Art.~18.
+\bibitem{Tauraso} R.~Tauraso, \emph{More congruences for central binomial coefficients}, J. Number Theory \textbf{130} (2010), 2639--2649.
+\bibitem{VH} L.~Van Hamme, \emph{Some conjectures concerning partial sums of generalized hypergeometric series}, in: $p$-adic Functional Analysis (Nijmegen, 1996), Lecture Notes in Pure and Appl. Math. 192, Dekker, New York, 1997, pp.~223--236.
+\bibitem{Wol} J.~Wolstenholme, \emph{On certain properties of prime numbers}, Quart. J. Pure Appl. Math. \textbf{5} (1862), 35--39.
+\bibitem{Yamamoto} S.~Yamamoto, \emph{Proof and generalization of conjectures of Ramanujan Machine}, preprint, 2024, \href{https://arxiv.org/abs/2403.09729}{arXiv:2403.09729}.
+\bibitem{Zeil} D.~Zeilberger, \emph{The method of creative telescoping}, J. Symbolic Comput. \textbf{11} (1991), 195--204.
+\bibitem{ZZ} D.~Zeilberger and W.~Zudilin, \emph{The irrationality measure of $\pi$ is at most $7.103205334137\dots$}, Mosc. J. Comb. Number Theory \textbf{9} (2020), 407--419.
+\bibitem{Zudilin} W.~Zudilin, \emph{Ramanujan-type supercongruences}, J. Number Theory \textbf{129} (2009), 1848--1857.
+\bibitem{ZudilinB} W.~Zudilin, \emph{Congruences for $q$-binomial coefficients}, Ann. Comb. \textbf{23} (2019), 1123--1135.
+\end{thebibliography}
+\end{document}
